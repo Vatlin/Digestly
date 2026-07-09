@@ -10,4 +10,8 @@
 *.apk
 *.ap_
 *.aab
+*.idsig
+*.7z
+debug-*.log
+.cursor/debug-*.log
 app/build/
