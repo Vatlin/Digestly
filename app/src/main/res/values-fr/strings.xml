@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Guide FODMAP</string>
+
+    <!-- Navigation -->
+    <string name="tab_diary">Journal</string>
+    <string name="tab_analysis">Analyse</string>
+    <string name="tab_ingredients">Ingrédients</string>
+    <string name="tab_fodmap">FODMAP</string>
+    <string name="tab_more">Plus</string>
+
+    <!-- Language -->
+    <string name="language_title">Langue</string>
+    <string name="language_english">English</string>
+    <string name="language_french">Français</string>
+
+    <!-- Theme -->
+    <string name="appearance_title">Apparence</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="theme_system">Système</string>
+
+    <!-- More screen -->
+    <string name="more_title">Plus</string>
+    <string name="analysis_settings_title">Paramètres d\'analyse</string>
+    <string name="analysis_settings_subtitle">Fenêtre, seuils, période, rappels</string>
+    <string name="export_data_title">Exporter les données</string>
+    <string name="export_data_subtitle">Rapports CSV et PDF</string>
+    <string name="clear_diary_title">Effacer tout le journal</string>
+    <string name="clear_diary_subtitle">Supprimer tous les repas et symptômes enregistrés</string>
+    <string name="clear_diary_dialog_title">Effacer tout le journal ?</string>
+    <string name="clear_diary_dialog_body">Cette action supprime définitivement tous les repas et symptômes de votre journal. Action irréversible.</string>
+    <string name="clear_confirm">Oui, tout effacer</string>
+    <string name="clear_dismiss">Non</string>
+    <string name="diary_cleared">Journal effacé.</string>
+    <string name="privacy_note">Toutes les données restent sur votre appareil. Aucun accès réseau.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Paramètres</string>
+    <string name="analysis_window">Fenêtre d\'analyse : %1$dh</string>
+    <string name="symptom_threshold_label">Compter comme symptôme à partir de</string>
+    <string name="symptom_threshold_hint">L\'analyse signale les repas liés aux symptômes à ce niveau ou au-dessus.</string>
+    <string name="gas_threshold_title">Seuil de symptômes gazeux</string>
+    <string name="bristol_threshold">Seuil Bristol : &gt;= %1$d</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
+
+    <!-- Diary -->
+    <string name="diary_title">Journal</string>
+    <string name="diary_empty_title">Aucune entrée</string>
+    <string name="diary_empty_body">Utilisez le bouton + ci-dessus pour enregistrer des repas ou des symptômes.</string>
+    <string name="no_ingredients">Aucun ingrédient</string>
+    <string name="cd_edit_meal">Modifier le repas</string>
+    <string name="cd_edit_symptoms">Modifier les symptômes</string>
+    <string name="cd_delete_entry">Supprimer l\'entrée</string>
+    <string name="cd_add_entry">Ajouter une entrée</string>
+    <string name="logging_tip_title">Conseil de saisie</string>
+    <string name="logging_tip_body">Enregistrez un symptôme par épisode (pas chaque heure). Cela améliore la précision statistique.</string>
+    <string name="got_it">Compris</string>
+    <string name="symptoms">Symptômes</string>
+    <string name="gas_level">Gaz : %1$s</string>
+    <string name="bristol_type">Bristol : %1$d</string>
+
+    <!-- Log meal -->
+    <string name="log_meal_title">Enregistrer un repas</string>
+    <string name="edit_meal_title">Modifier le repas</string>
+    <string name="date_time_label">Date et heure</string>
+    <string name="date_label">Date</string>
+    <string name="time_label">Heure</string>
+    <string name="select_time">Sélectionner l\'heure</string>
+    <string name="meal_type_label">Type de repas</string>
+    <string name="quick_picks">Sélection rapide</string>
+    <string name="tap_ingredients_hint">Ajouter à ce repas</string>
+    <string name="search_ingredients">Rechercher</string>
+    <string name="notes_optional">Notes (facultatif)</string>
+    <string name="add_one_ingredient">Ajoutez au moins un</string>
+    <string name="save_meal">Enregistrer le repas</string>
+    <string name="save_changes">Enregistrer les modifications</string>
+    <string name="cd_remove_ingredient">Retirer %1$s</string>
+    <string name="cd_added">Ajouté</string>
+
+    <!-- Log outcome -->
+    <string name="log_symptoms_title">Enregistrer les symptômes</string>
+    <string name="edit_symptoms_title">Modifier les symptômes</string>
+    <string name="log_mode_label">Mode de saisie</string>
+    <string name="bristol_scale_label">Échelle de Bristol</string>
+    <string name="save_symptoms">Enregistrer les symptômes</string>
+    <string name="log_mode_combined">Combiné</string>
+    <string name="log_mode_gas_only">Gaz uniquement</string>
+    <string name="log_mode_bristol_only">Bristol uniquement</string>
+
+    <!-- Meal types -->
+    <string name="meal_breakfast">Petit-déjeuner</string>
+    <string name="meal_lunch">Déjeuner</string>
+    <string name="meal_dinner">Dîner</string>
+    <string name="meal_other">Autre</string>
+
+    <!-- Add chooser -->
+    <string name="new_event_title">Nouvel événement</string>
+    <string name="events_label">ÉVÉNEMENTS</string>
+    <string name="outcomes_label">SYMPTÔMES</string>
+    <string name="log_meal_with_ingredients">Enregistrer un repas avec ingrédients</string>
+    <string name="log_gas_bristol">Enregistrer gaz et/ou selles de Bristol</string>
+
+    <!-- Analysis -->
+    <string name="analysis_title">Analyse</string>
+    <string name="disclaimer_correlation">La corrélation n\'implique pas la causalité. Les résultats sont des estimations statistiques.</string>
+    <string name="intensity_trend_title">Tendance d\'intensité</string>
+    <string name="gas_trend_title">Tendance gaz</string>
+    <string name="bristol_trend_title">Tendance Bristol</string>
+    <string name="intensity_trend_y_gas">Sévérité moy. (1–3)</string>
+    <string name="intensity_trend_y_bristol">Type Bristol moy. (1–7)</string>
+    <string name="trend_range_auto">Auto</string>
+    <string name="trend_range_3mo">3 mois</string>
+    <string name="trend_range_6mo">6 mois</string>
+    <string name="trend_range_12mo">12 mois</string>
+    <string name="trend_range_all">Tout</string>
+    <string name="loading_trend">Chargement des données…</string>
+    <string name="no_trend_data">Pas encore de données de tendance.</string>
+    <string name="gas_trend_hint">Sévérité moyenne par semaine (1 = Minimum, 3 = Excessif)</string>
+    <string name="top_suspects_for">PRINCIPAUX SUSPECTS POUR %1$s</string>
+    <string name="update">METTRE À JOUR</string>
+    <string name="sort_scores">SCORES</string>
+    <string name="sort_ratio">RATIO</string>
+    <string name="search">RECHERCHER</string>
+    <string name="no_suspects_title">Pas encore de suspects</string>
+    <string name="no_suspects_body">Enregistrez des repas et des symptômes pour voir les suspects ici.</string>
+    <string name="score_confidence">Score %1$s · Confiance %2$s</string>
+    <string name="suspects_clear">Suspects : %1$d · Clairs : %2$d</string>
+    <string name="baseline_summary">Avec : %1$d %% symptômes · Sans : %2$d %%</string>
+    <string name="top_combinations">PRINCIPALES COMBINAISONS SUSPECTES</string>
+    <string name="combinations_hint">Paires d\'ingrédients présentes ensemble dans les repas liés aux symptômes plus souvent que dans les repas clairs.</string>
+    <string name="no_combinations_title">Pas encore de combinaisons suspectes</string>
+    <string name="no_combinations_body">Enregistrez des repas avec plusieurs ingrédients pour voir les combinaisons ici.</string>
+    <string name="outcome_gas">Gaz</string>
+    <string name="outcome_bristol">Bristol</string>
+
+    <!-- Analysis detail -->
+    <string name="summary_title">Résumé</string>
+    <string name="summary_card_title">RÉSUMÉ</string>
+    <string name="summary_item">ÉLÉMENT</string>
+    <string name="summary_outcome">RÉSULTAT</string>
+    <string name="summary_intensity">INTENSITÉ</string>
+    <string name="summary_analysis">ANALYSE</string>
+    <string name="summary_hours">24 heures</string>
+    <string name="summary_hours_format">%1$d heures</string>
+    <string name="summary_score">SCORE</string>
+    <string name="summary_confidence">CONFIANCE</string>
+    <string name="summary_confidence_events">%1$s (%2$d événements)</string>
+    <string name="summary_suspect_ratio">RATIO SUSPECT</string>
+    <string name="summary_outcome_appears">APPARITION DU SYMPTÔME</string>
+    <string name="outcome_appears_hours">%.1f heures plus tard (moyenne)</string>
+    <string name="onset_title">DÉBUT %1$s après %2$s</string>
+    <string name="no_onset_data">Aucune donnée de début disponible.</string>
+    <string name="trends_title">TENDANCES SYMPTÔME ET ÉLÉMENT</string>
+    <string name="trends_legend">Rouge : symptôme · Vert : ingrédient</string>
+    <string name="analysis_detail_settings_title">PARAMÈTRES D\'ANALYSE</string>
+    <string name="analysis_settings_window">FENÊTRE</string>
+    <string name="analysis_settings_threshold">SEUIL</string>
+    <string name="analysis_settings_total_meals">TOTAL REPAS</string>
+    <string name="analysis_settings_excluded">EXCLUS</string>
+    <string name="analysis_settings_excluded_value">%1$d (confondus)</string>
+    <string name="baseline_title">AVEC vs SANS %1$s</string>
+    <string name="baseline_with">Avec %1$s</string>
+    <string name="baseline_without">Sans %1$s</string>
+    <string name="baseline_not_enough_data">Pas assez de données pour comparer avec vs sans (au moins 3 repas par groupe).</string>
+    <string name="baseline_disclaimer">Compare les repas avec vs sans cet ingrédient — ce n\'est pas un essai contrôlé.</string>
+    <string name="baseline_rate_hint">%% de repas suivis de %1$s à %2$s dans la fenêtre d\'analyse.</string>
+    <string name="onset_y_axis">Repas</string>
+    <string name="suspect_clear_trend_title">SUSPECT vs CLAIR DANS LE TEMPS</string>
+    <string name="suspect_clear_trend_y">Repas avec l\'ingrédient</string>
+    <string name="suspect_clear_trend_legend">■ Repas suspects · ░ Repas clairs</string>
+
+    <!-- Confidence & scores -->
+    <string name="confidence_high">Élevée</string>
+    <string name="confidence_medium">Moyenne</string>
+    <string name="confidence_low">Faible</string>
+    <string name="score_very_high">Très élevé</string>
+    <string name="score_high">Élevé</string>
+    <string name="score_moderate">Modéré</string>
+    <string name="score_low">Faible</string>
+    <string name="score_very_low">Très faible</string>
+
+    <!-- Gas severity -->
+    <string name="gas_minimum">Minimum</string>
+    <string name="gas_average">Moyen</string>
+    <string name="gas_excessive">Excessif</string>
+    <string name="gas_minimum_hint">Gaz quotidien normal. Peu ou pas de ballonnements, de pression ou de distension visible.</string>
+    <string name="gas_average_hint">Ballonnements ou plénitude perceptibles. Un peu de pression ou de distension, mais gérable.</string>
+    <string name="gas_excessive_hint">Ballonnements importants, crampes ou gonflement visible. Consultez un médecin si persistant ou avec douleur sévère, perte de poids ou sang dans les selles.</string>
+    <string name="gas_threshold_at">À partir de %1$s</string>
+    <string name="gas_severity_title">Sévérité des gaz</string>
+
+    <!-- Bristol -->
+    <string name="bristol_1_label">Morceaux durs</string>
+    <string name="bristol_2_label">Grumeleux</string>
+    <string name="bristol_3_label">Fissuré</string>
+    <string name="bristol_4_label">Lisse</string>
+    <string name="bristol_5_label">Morceaux mous</string>
+    <string name="bristol_6_label">Pâteux</string>
+    <string name="bristol_7_label">Liquide</string>
+    <string name="bristol_1_hint">Morceaux séparés, difficiles à évacuer</string>
+    <string name="bristol_2_hint">En forme de saucisse avec grumeaux</string>
+    <string name="bristol_3_hint">Saucisse avec fissures en surface</string>
+    <string name="bristol_4_hint">Saucisse molle — plage saine</string>
+    <string name="bristol_5_hint">Morceaux mous aux bords nets</string>
+    <string name="bristol_6_hint">Morceaux duveteux, texture lâche</string>
+    <string name="bristol_7_hint">Liquide, sans morceaux solides</string>
+
+    <!-- Ingredient categories -->
+    <string name="category_vegetable">Légumes</string>
+    <string name="category_fruit">Fruits</string>
+    <string name="category_legume">Légumineuses</string>
+    <string name="category_grain">Céréales</string>
+    <string name="category_nut_seed">Noix et graines</string>
+    <string name="category_condiment">Condiments</string>
+    <string name="category_animal">Viandes</string>
+    <string name="category_dairy">Produits laitiers</string>
+    <string name="category_beverage">Boissons</string>
+
+    <!-- FODMAP levels -->
+    <string name="fodmap_all">Tous</string>
+    <string name="fodmap_low">Faible</string>
+    <string name="fodmap_moderate">Modéré</string>
+    <string name="fodmap_high">Élevé</string>
+    <string name="fodmap_level_label">Niveau FODMAP</string>
+    <string name="fodmap_level_value">FODMAP : %1$s</string>
+
+    <!-- Ingredients -->
+    <string name="ingredients_title">Ingrédients</string>
+    <string name="ingredient_default_title">Ingrédient</string>
+    <string name="disclaimer_fodmap_ratings">Les classifications FODMAP sont des estimations éducatives, pas des valeurs de laboratoire.</string>
+    <string name="add_custom_ingredient">Ajouter un ingrédient personnalisé</string>
+    <string name="add_custom_ingredient_title">Ajouter un ingrédient personnalisé</string>
+    <string name="ingredient_name_label">Nom de l\'ingrédient</string>
+    <string name="category_label">Catégorie</string>
+    <string name="add_ingredient_button">Ajouter l\'ingrédient</string>
+    <string name="loading">Chargement…</string>
+    <string name="ingredient_not_found">Ingrédient introuvable.</string>
+    <string name="category_prefix">Catégorie : %1$s</string>
+    <string name="groups_prefix">Groupes : %1$s</string>
+    <string name="serving_prefix">Portion : %1$s</string>
+    <string name="sources_prefix">Sources : %1$s</string>
+    <string name="favorite_active">★ Favori</string>
+    <string name="favorite_add">☆ Ajouter aux favoris</string>
+    <string name="low_fodmap_only">FODMAP faible uniquement</string>
+
+    <!-- FODMAP protocol -->
+    <string name="fodmap_advisor_title">Conseiller FODMAP</string>
+    <string name="fodmap_disclaimer">Outil éducatif uniquement. Le régime pauvre en FODMAP est une thérapie de deuxième ligne — consultez un diététicien agréé.</string>
+    <string name="current_phase_title">Phase actuelle</string>
+    <string name="step_label">Étape : %1$s</string>
+    <string name="days_in_phase">Jours dans la phase : %1$d</string>
+    <string name="days_remaining_in_phase">Jours restants dans la phase : %1$d</string>
+    <string name="food_chart_button">Tableau alimentaire</string>
+    <string name="start_eligibility">Commencer la vérification d\'éligibilité</string>
+    <string name="education_hub">Centre d\'éducation</string>
+    <string name="begin_step1">Commencer l\'étape 1 : Restriction</string>
+    <string name="open_step1">Ouvrir le suivi de l\'étape 1</string>
+    <string name="view_step2">Voir l\'étape 2</string>
+    <string name="view_step3">Voir l\'étape 3</string>
+    <string name="open_step2">Ouvrir la réintroduction de l\'étape 2</string>
+    <string name="open_step3">Ouvrir la personnalisation de l\'étape 3</string>
+    <string name="exited_fodmap_path">Vous avez quitté le parcours FODMAP. Consultez l\'éducation pour les alternatives.</string>
+    <string name="food_chart_title">Tableau alimentaire FODMAP</string>
+    <string name="food_chart_disclaimer">Tableau de référence simplifié. La taille des portions affecte la classification FODMAP — données non testées en laboratoire.</string>
+    <string name="eat_freely">Manger librement</string>
+    <string name="avoid_completely">Éviter complètement</string>
+    <string name="eligibility_title">Éligibilité</string>
+    <string name="onboarding_intro">Avant de commencer le régime pauvre en FODMAP :</string>
+    <string name="onboarding_q1">• Avez-vous été évalué pour un SII ou des symptômes digestifs par un clinicien ?</string>
+    <string name="onboarding_q2">• Avez-vous d\'abord essayé des conseils alimentaires généraux ?</string>
+    <string name="onboarding_q3">• Avez-vous des antécédents de trouble alimentaire actif ? (Si oui, ne continuez pas.)</string>
+    <string name="onboarding_q4">• Signes d\'alerte : perte de poids, sang dans les selles, douleur nocturne — consultez un médecin.</string>
+    <string name="onboarding_disclaimer">Cette application ne fournit pas de conseils médicaux.</string>
+    <string name="onboarding_continue">Je comprends — continuer</string>
+    <string name="onboarding_exit">Non éligible / quitter</string>
+    <string name="education_title">Éducation</string>
+    <string name="step1_start_now">Commencer maintenant</string>
+    <string name="step1_started_on">Début : %1$s</string>
+    <string name="step1_not_started_hint">Appuyez sur Commencer maintenant pour débuter l\'élimination pauvre en FODMAP.</string>
+    <string name="step1_gate_warning">Les recommandations cliniques préconisent au moins 14 jours et une amélioration nette des symptômes avant la réintroduction. Vous pouvez tout de même continuer.</string>
+    <string name="step1_symptoms_improved">Mes symptômes se sont améliorés</string>
+    <string name="step1_proceed_confirm_title">Continuer plus tôt ?</string>
+    <string name="step1_proceed_confirm_body">Vous n\'avez pas atteint le minimum recommandé de 14 jours ou n\'avez pas confirmé l\'amélioration des symptômes. Passer à l\'étape 2 quand même ?</string>
+    <string name="step1_proceed_anyway">Continuer quand même</string>
+    <string name="step1_reset_confirm_title">Réinitialiser le chronomètre ?</string>
+    <string name="step1_reset_confirm_body">Cela efface la date de début et le compteur de jours. Vos entrées du journal ne sont pas affectées.</string>
+    <string name="reset_fodmap_program">Réinitialiser le programme FODMAP</string>
+    <string name="reset_fodmap_program_confirm_title">Réinitialiser le programme FODMAP ?</string>
+    <string name="reset_fodmap_program_confirm_body">Cela efface la progression de l\'intégration, les trois étapes, les défis de réintroduction, vos réglages de tolérance et les rappels programmés. Vos entrées du journal ne sont pas affectées.</string>
+    <string name="reset_fodmap_program_confirm">Oui, réinitialiser le programme</string>
+    <string name="step1_exit_confirm_title">Quitter le protocole FODMAP ?</string>
+    <string name="step1_exit_confirm_body">Vous pouvez toujours utiliser le journal et le navigateur d\'ingrédients. Les articles restent disponibles.</string>
+    <string name="step1_title">Étape 1 : Restriction</string>
+    <string name="step1_card_title">Phase pauvre en FODMAP (2–6 semaines)</string>
+    <string name="step1_day_hint">Jour %1$d · Utilisez surtout des ingrédients classés verts.</string>
+    <string name="step1_substitution">C\'est un régime de substitution — remplacez les aliments riches en FODMAP par des alternatives pauvres en FODMAP.</string>
+    <string name="step1_source">Source : Régime FODMAP en 3 étapes de Monash</string>
+    <string name="step1_proceed">Symptômes améliorés — passer à l\'étape 2</string>
+    <string name="step1_exit">Pas d\'amélioration après 6 semaines — quitter</string>
+    <string name="step2_title">Étape 2 : Réintroduction</string>
+    <string name="step2_intro">Testez un sous-groupe FODMAP à la fois sur 8 à 12 semaines. Restez sur une base pauvre en FODMAP. Reposez-vous 2–3 jours entre les groupes.</string>
+    <string name="challenge_sequence_day">Jour %1$d · %2$s (dose %3$d/3)</string>
+    <string name="challenge_skipped">Ignoré — sous-groupe arrêté plus tôt</string>
+    <string name="step2_washout">Jours de repos %1$d–%2$d — revenez à une base pauvre en FODMAP</string>
+    <string name="challenge_day">%1$s — Jour %2$d</string>
+    <string name="reset">Réinitialiser</string>
+    <string name="tolerated">Toléré</string>
+    <string name="not_tolerated">Non toléré</string>
+    <string name="all_challenges_done">Tous les tests terminés — Étape 3</string>
+    <string name="step3_title">Étape 3 : Personnalisation</string>
+    <string name="step3_intro">Passez en revue vos résultats de test et ajustez chaque sous-groupe FODMAP. Les résultats suggérés sont préremplis depuis l\'étape 2.</string>
+    <string name="step3_sync_from_challenges">Synchroniser depuis les tests</string>
+    <string name="step3_suggested_result">Suggéré : %1$s (d\'après les tests)</string>
+    <string name="step3_suggested_from_days">Suggéré : %1$s (jours %2$d–%3$d)</string>
+    <string name="step3_show_ingredients">Afficher les ingrédients à limiter ou éviter</string>
+    <string name="step3_hide_ingredients">Masquer les ingrédients</string>
+    <string name="step3_ingredients_avoid">Éviter ces ingrédients</string>
+    <string name="step3_ingredients_limit">Limiter ces ingrédients</string>
+    <string name="tolerance_limit">Limiter</string>
+    <string name="tolerance_avoid">Éviter</string>
+    <string name="tolerance_tolerated">Toléré</string>
+    <string name="tolerance_unknown">Inconnu</string>
+
+    <!-- FODMAP steps -->
+    <string name="fodmap_step_not_started">Non commencé</string>
+    <string name="fodmap_step_first_line">Première ligne</string>
+    <string name="fodmap_step1">Étape 1 restriction</string>
+    <string name="fodmap_step2">Étape 2 réintroduction</string>
+    <string name="fodmap_step3">Étape 3 personnalisation</string>
+    <string name="fodmap_step1_short">Étape 1</string>
+    <string name="fodmap_step2_short">Étape 2</string>
+    <string name="fodmap_step3_short">Étape 3</string>
+    <string name="hub_cta_start_elimination">Commencer l\'élimination</string>
+    <string name="hub_cta_continue_step1">Continuer l\'étape 1</string>
+    <string name="hub_cta_continue_challenge_day">Continuer le test jour %1$d</string>
+    <string name="hub_cta_open_step2">Ouvrir l\'étape 2 réintroduction</string>
+    <string name="hub_cta_review_plan">Revoir votre plan personnalisé</string>
+    <string name="fodmap_step_exited">Quitté</string>
+
+    <!-- FODMAP subgroups -->
+    <string name="subgroup_lactose">Lactose</string>
+    <string name="subgroup_excess_fructose">Excès de fructose</string>
+    <string name="subgroup_sorbitol">Sorbitol</string>
+    <string name="subgroup_mannitol">Mannitol</string>
+    <string name="subgroup_gos">GOS</string>
+    <string name="subgroup_fructans">Fructanes</string>
+
+    <!-- Education article titles -->
+    <string name="edu_first_line_advice">Conseils de première ligne (NICE)</string>
+    <string name="edu_what_are_fodmaps">Que sont les FODMAP ?</string>
+    <string name="edu_why_three_steps">Pourquoi 3 étapes comptent</string>
+    <string name="edu_substitution_vs_elimination">Substitution vs élimination</string>
+    <string name="edu_portion_size">La taille des portions compte</string>
+    <string name="edu_when_to_stop">Quand arrêter sans amélioration</string>
+
+    <!-- Export -->
+    <string name="export_title">Exporter</string>
+    <string name="export_disclaimer">Les exports contiennent des données de santé personnelles. Partagez uniquement avec des cliniciens de confiance.</string>
+    <string name="export_csv">Exporter en CSV</string>
+    <string name="export_pdf">Exporter le rapport PDF</string>
+    <string name="share_export">Partager l\'export</string>
+    <string name="export_pdf_title">Rapport Guide FODMAP</string>
+    <string name="export_generated">Généré le : %1$s</string>
+    <string name="export_fodmap_phase">Phase FODMAP : %1$s</string>
+    <string name="export_not_started">Non commencé</string>
+    <string name="export_top_gas">Principaux suspects (gaz)</string>
+    <string name="export_top_bristol">Principaux suspects (Bristol)</string>
+    <string name="export_disclaimer_1">Avertissement : La corrélation n\'implique pas la causalité.</string>
+    <string name="export_disclaimer_2">Ce rapport est à des fins éducatives uniquement.</string>
+    <string name="export_disclaimer_3">Consultez un diététicien agréé ou un professionnel de santé.</string>
+    <string name="export_no_data">Aucune donnée disponible.</string>
+    <string name="export_suspect_line">%1$d. %2$s — Score %3$d, Ratio %4$d%%, Confiance %5$s</string>
+    <string name="export_csv_meals">=== REPAS ===</string>
+    <string name="export_csv_outcomes">=== SYMPTÔMES ===</string>
+    <string name="export_csv_fodmap">=== PROGRESSION FODMAP ===</string>
+    <string name="import_csv">Importer CSV</string>
+    <string name="import_csv_warning_title">Remplacer les données du journal ?</string>
+    <string name="import_csv_warning_body">L\'importation supprimera tous les repas et symptômes existants, puis restaurera les données du fichier. Cette action est irréversible.</string>
+    <string name="import_confirm">Oui, importer</string>
+    <string name="import_cancel">Annuler</string>
+    <string name="import_success">%1$d repas et %2$d symptômes importés</string>
+    <string name="import_error">Échec de l\'importation : %1$s</string>
+    <string name="import_warnings_title">Importation terminée avec des avertissements</string>
+    <string name="export_success">%1$d repas et %2$d symptômes exportés</string>
+    <string name="export_error">Échec de l\'exportation : %1$s</string>
+
+    <!-- Notification channels -->
+    <string name="channel_challenge_name">Rappels de test</string>
+    <string name="channel_challenge_description">Rappels quotidiens pour les jours de réintroduction FODMAP</string>
+    <string name="channel_phase_name">Suivi d\'élimination</string>
+    <string name="channel_phase_description">Rappels d\'étapes pendant la phase pauvre en FODMAP</string>
+
+    <!-- Challenge notifications -->
+    <string name="notif_challenge_title">Test FODMAP aujourd\'hui</string>
+    <string name="notif_challenge_body">%1$s — Jour %2$d : %3$s (%4$s)</string>
+
+    <!-- Phase notifications -->
+    <string name="notif_phase_title">Suivi d\'élimination FODMAP</string>
+    <string name="notif_phase_body">Jour %1$d de votre phase pauvre en FODMAP — consultez vos symptômes dans l\'app</string>
+
+    <!-- Permission UI -->
+    <string name="permission_notifications_title">Activer les rappels</string>
+    <string name="permission_notifications_rationale">Les rappels quotidiens vous aident à terminer chaque test de 3 jours à temps. Manquer un jour peut invalider le test.</string>
+    <string name="permission_notifications_confirm">Activer</string>
+    <string name="permission_notifications_dismiss">Pas maintenant</string>
+    <string name="exact_alarm_denied_banner">L\'autorisation d\'alarme exacte est désactivée. Les rappels peuvent être retardés. Appuyez pour corriger dans les paramètres système.</string>
+    <string name="step2_reminder_card_title">Prochain test</string>
+    <string name="step2_reminder_at">Rappel : 8h00 le %1$s</string>
+    <string name="step2_no_pending_challenge">Aucun test en attente</string>
+
+    <!-- Daily meal reminders -->
+    <string name="daily_reminder_notification_title">Enregistrez vos repas</string>
+    <string name="daily_reminder_notification_body">Prenez un moment pour noter ce que vous avez mangé aujourd\'hui.</string>
+    <string name="daily_reminder_channel_name">Rappels de repas</string>
+    <string name="daily_reminders_title">Rappels quotidiens de repas</string>
+    <string name="daily_reminders_subtitle">Recevez un rappel quotidien pour enregistrer vos repas</string>
+    <string name="daily_reminder_time_label">Heure du rappel</string>
+    <string name="daily_reminder_permission_denied">L\'autorisation de notification est requise pour les rappels quotidiens.</string>
+
+    <!-- Analysis detail (route validation) -->
+    <string name="analysis_detail_invalid_outcome_type">Type d’analyse invalide.</string>
+    <string name="analysis_detail_invalid_args">Arguments d’analyse invalides.</string>
+</resources>

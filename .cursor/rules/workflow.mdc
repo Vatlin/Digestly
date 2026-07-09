@@ -1,0 +1,13 @@
+---
+description: Code in Cursor only; user builds and installs via Android Studio
+alwaysApply: true
+---
+
+# Workflow
+
+- **Code changes only in Cursor** — edit source files here; do not treat this environment as the build/deploy pipeline.
+- **Do not run full APK builds after every change** — `assembleDebug` / `assembleRelease` are slow; skip them unless the user explicitly asks for a one-off build.
+- **Do not run** `gradlew`, `adb install`, APK builds, or phone installs by default. Never use a Gradle build as routine “verification” after edits.
+- **User builds and installs in Android Studio only** — after code changes, tell them to use Run ▶ in Android Studio (incremental install is much faster than a full APK build here).
+- If they need deploy steps, give short Android Studio instructions (open project root, wait for Gradle sync, select device, Run) — do not run those steps from the terminal here.
+- If compile verification is truly needed and the user asked for it, prefer a lightweight check (e.g. `:app:compileDebugKotlin`) over a full APK — still only when explicitly requested.

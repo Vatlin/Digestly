@@ -1,0 +1,126 @@
+package com.intolerance.tracker.ui.organizer
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.intolerance.tracker.R
+import com.intolerance.tracker.ui.common.AppTopBar
+import com.intolerance.tracker.ui.common.AppTopBarBackButton
+import com.intolerance.tracker.ui.common.DisclaimerBanner
+import com.intolerance.tracker.ui.common.FodmapLevelDot
+import com.intolerance.tracker.ui.common.IngredientCategories
+import com.intolerance.tracker.ui.common.LocalizedLabels
+import com.intolerance.tracker.ui.common.fodmapColor
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddCustomIngredientScreen(
+    onDone: () -> Unit,
+    onBack: () -> Unit,
+    viewModel: AddCustomIngredientViewModel = hiltViewModel()
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    Scaffold(
+        topBar = {
+            AppTopBar(
+                title = stringResource(R.string.add_custom_ingredient_title),
+                navigationIcon = { AppTopBarBackButton(onClick = onBack) }
+            )
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            DisclaimerBanner(stringResource(R.string.disclaimer_fodmap_ratings))
+
+            OutlinedTextField(
+                value = state.name,
+                onValueChange = viewModel::setName,
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.ingredient_name_label)) },
+                singleLine = true
+            )
+
+            Text(stringResource(R.string.category_label), style = MaterialTheme.typography.labelLarge)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                IngredientCategories.all.forEach { category ->
+                    FilterChip(
+                        selected = state.category == category.id,
+                        onClick = { viewModel.setCategory(category.id) },
+                        label = {
+                            Text("${category.emoji} ${LocalizedLabels.categoryLabel(category.id)}")
+                        }
+                    )
+                }
+            }
+
+            Text(stringResource(R.string.fodmap_level_label), style = MaterialTheme.typography.labelLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("LOW", "MODERATE", "HIGH").forEach { level ->
+                    FilterChip(
+                        selected = state.fodmapLevel == level,
+                        onClick = { viewModel.setFodmapLevel(level) },
+                        label = { Text(LocalizedLabels.fodmapLevel(level)) }
+                    )
+                }
+            }
+
+            if (state.fodmapLevel != null) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    FodmapLevelDot(state.fodmapLevel!!)
+                    Text(
+                        text = stringResource(
+                            R.string.fodmap_level_value,
+                            LocalizedLabels.fodmapLevel(state.fodmapLevel)
+                        ),
+                        color = fodmapColor(state.fodmapLevel!!),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+
+            Button(
+                onClick = { viewModel.save(onDone) },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = state.canSave
+            ) {
+                Text(stringResource(R.string.add_ingredient_button))
+            }
+        }
+    }
+}

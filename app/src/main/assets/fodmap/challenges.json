@@ -1,0 +1,58 @@
+{
+  "challenges": [
+    {
+      "subgroup": "LACTOSE",
+      "displayName": "Lactose",
+      "days": [
+        { "dayNumber": 1, "food": "Cow's milk", "portion": "60 ml (1/4 cup)" },
+        { "dayNumber": 2, "food": "Cow's milk", "portion": "125 ml (1/2 cup)" },
+        { "dayNumber": 3, "food": "Cow's milk", "portion": "250 ml (1 cup)" }
+      ]
+    },
+    {
+      "subgroup": "EXCESS_FRUCTOSE",
+      "displayName": "Excess fructose",
+      "days": [
+        { "dayNumber": 1, "food": "Honey", "portion": "1 teaspoon" },
+        { "dayNumber": 2, "food": "Honey", "portion": "1 tablespoon" },
+        { "dayNumber": 3, "food": "Mango", "portion": "1/2 cup diced" }
+      ]
+    },
+    {
+      "subgroup": "SORBITOL",
+      "displayName": "Sorbitol",
+      "days": [
+        { "dayNumber": 1, "food": "Avocado", "portion": "1/8 avocado" },
+        { "dayNumber": 2, "food": "Avocado", "portion": "1/4 avocado" },
+        { "dayNumber": 3, "food": "Apricot (fresh)", "portion": "2 small fruits" }
+      ]
+    },
+    {
+      "subgroup": "MANNITOL",
+      "displayName": "Mannitol",
+      "days": [
+        { "dayNumber": 1, "food": "Sweet potato", "portion": "1/2 cup diced" },
+        { "dayNumber": 2, "food": "Mushrooms", "portion": "2 button mushrooms" },
+        { "dayNumber": 3, "food": "Celery", "portion": "1 stalk" }
+      ]
+    },
+    {
+      "subgroup": "GOS",
+      "displayName": "GOS",
+      "days": [
+        { "dayNumber": 1, "food": "Canned butter beans", "portion": "1 tablespoon" },
+        { "dayNumber": 2, "food": "Canned butter beans", "portion": "1/4 cup" },
+        { "dayNumber": 3, "food": "Chickpeas (canned, rinsed)", "portion": "1/4 cup" }
+      ]
+    },
+    {
+      "subgroup": "FRUCTANS",
+      "displayName": "Fructans",
+      "days": [
+        { "dayNumber": 1, "food": "Garlic clove (challenge)", "portion": "Small portion cooked garlic" },
+        { "dayNumber": 2, "food": "Onion (white)", "portion": "2 tablespoons chopped" },
+        { "dayNumber": 3, "food": "Wheat bread", "portion": "1 slice" }
+      ]
+    }
+  ]
+}

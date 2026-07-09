@@ -1,0 +1,54 @@
+[versions]
+composeBom = "2024.10.01"
+appcompat = "1.7.0"
+coreKtx = "1.15.0"
+lifecycleRuntimeKtx = "2.8.7"
+activityCompose = "1.9.3"
+room = "2.8.4"
+datastorePreferences = "1.1.1"
+workRuntimeKtx = "2.10.0"
+hilt = "2.60"
+hiltNavigationCompose = "1.2.0"
+hiltWork = "1.2.0"
+errorProneAnnotations = "2.50.0"
+vico = "2.0.0-alpha.28"
+junit = "4.13.2"
+coroutinesTest = "1.9.0"
+androidxJunitExt = "1.2.1"
+espressoCore = "3.6.1"
+detekt = "1.23.7"
+
+[libraries]
+composeBom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+
+appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+coreKtx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+lifecycleRuntimeKtx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
+
+activityCompose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+
+roomRuntime = { module = "androidx.room:room-runtime", version.ref = "room" }
+roomKtx = { module = "androidx.room:room-ktx", version.ref = "room" }
+roomCompiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+
+datastorePreferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
+workRuntimeKtx = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntimeKtx" }
+
+hiltAndroid = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hiltCompiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
+hiltNavigationCompose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+hiltWork = { module = "androidx.hilt:hilt-work", version.ref = "hiltWork" }
+
+errorProneAnnotations = { module = "com.google.errorprone:error_prone_annotations", version.ref = "errorProneAnnotations" }
+
+vicoCompose = { module = "com.patrykandpatrick.vico:compose", version.ref = "vico" }
+vicoComposeM3 = { module = "com.patrykandpatrick.vico:compose-m3", version.ref = "vico" }
+vicoCore = { module = "com.patrykandpatrick.vico:core", version.ref = "vico" }
+
+junit = { module = "junit:junit", version.ref = "junit" }
+kotlinxCoroutinesTest = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutinesTest" }
+androidxJunitExt = { module = "androidx.test.ext:junit", version.ref = "androidxJunitExt" }
+espressoCore = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCore" }
+
+detektFormatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
+

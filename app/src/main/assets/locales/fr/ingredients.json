@@ -1,0 +1,3302 @@
+﻿{
+    "ingredients":  [
+                        {
+                            "id":  "spinach",
+                            "name":  "Épinards",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "carrot",
+                            "name":  "Carotte",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 medium",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "zucchini",
+                            "name":  "Courgette",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup sliced",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "eggplant",
+                            "name":  "Aubergine",
+                            "synonyms":  [
+                                             "aubergine"
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup cubed",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "tomato",
+                            "name":  "Tomate",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 medium",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "cucumber",
+                            "name":  "Concombre",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup sliced",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "bell_pepper_red",
+                            "name":  "Poivron rouge",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "broccoli",
+                            "name":  "Brocoli",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "green_beans",
+                            "name":  "Haricots verts",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "lettuce_romaine",
+                            "name":  "Laitue romaine",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "2 cups",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "onion_white",
+                            "name":  "Oignon blanc",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "garlic",
+                            "name":  "Ail",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1 clove",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "cauliflower",
+                            "name":  "Chou-fleur",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "mannitol"
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "mushrooms_button",
+                            "name":  "Champignons de Paris",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "mannitol"
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "asparagus",
+                            "name":  "Asperges",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "5 spears",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "artichoke",
+                            "name":  "Artichaut",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "leek_bulb",
+                            "name":  "Poireau (bulbe)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "snow_peas",
+                            "name":  "Pois mange-tout",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "GOS"
+                                             ],
+                            "servingNote":  "5 pods",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "beetroot",
+                            "name":  "Betterave",
+                            "synonyms":  [
+                                             "beet"
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "GOS"
+                                             ],
+                            "servingNote":  "2 slices",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "sweet_potato",
+                            "name":  "Patate douce",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "celery",
+                            "name":  "Céleri",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 stalk",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "avocado",
+                            "name":  "Avocat",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "sorbitol"
+                                             ],
+                            "servingNote":  "1/8 fruit",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "pumpkin",
+                            "name":  "Courge",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "potato_white",
+                            "name":  "Pomme de terre (blanche)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 medium",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "kale",
+                            "name":  "Chou kale",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "bok_choy",
+                            "name":  "Bok choy",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "cabbage_green",
+                            "name":  "Chou vert",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup shredded",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "radish",
+                            "name":  "Radis",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "4 slices",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "turnip",
+                            "name":  "Navet",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "swede",
+                            "name":  "Rutabaga",
+                            "synonyms":  [
+                                             "rutabaga"
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "okra",
+                            "name":  "Gombo",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "bitter_melon",
+                            "name":  "Margose",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "water_spinach",
+                            "name":  "Épinards d\u0027eau",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "napa_cabbage",
+                            "name":  "Chou napa",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "daikon_radish",
+                            "name":  "Radis daikon",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "lotus_root",
+                            "name":  "Racine de lotus",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "amaranth_leaves",
+                            "name":  "Feuilles d\u0027amarante",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "taro_root",
+                            "name":  "Taro",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "yuca",
+                            "name":  "Manioc",
+                            "synonyms":  [
+                                             "cassava"
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "enoki_mushroom",
+                            "name":  "Champignon enoki",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "shiitake_mushroom",
+                            "name":  "Champignon shiitaké",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "oyster_mushroom",
+                            "name":  "Pleurote",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "seaweed_nori",
+                            "name":  "Algue nori",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 sheet",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "wakame",
+                            "name":  "Wakamé",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "vegetable",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "chickpeas",
+                            "name":  "Pois chiches",
+                            "synonyms":  [
+                                             "garbanzo"
+                                         ],
+                            "category":  "legume",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "GOS"
+                                             ],
+                            "servingNote":  "1/4 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "lentils",
+                            "name":  "Lentilles",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "legume",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "GOS"
+                                             ],
+                            "servingNote":  "1/4 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "black_beans",
+                            "name":  "Haricots noirs",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "legume",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "GOS"
+                                             ],
+                            "servingNote":  "1/4 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "kidney_beans",
+                            "name":  "Haricots rouges",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "legume",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "GOS"
+                                             ],
+                            "servingNote":  "1/4 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "butter_beans",
+                            "name":  "Haricots beurre",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "legume",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "GOS"
+                                             ],
+                            "servingNote":  "1/4 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "tofu_firm",
+                            "name":  "Tofu ferme",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "legume",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "170 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "tempeh",
+                            "name":  "Tempeh",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "legume",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "100 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "peanuts",
+                            "name":  "Cacahuètes",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "legume",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "32 nuts",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "salt",
+                            "name":  "Sel",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "to taste",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "black_pepper",
+                            "name":  "Poivre noir",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "to taste",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "basil",
+                            "name":  "Basilic",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "parsley",
+                            "name":  "Persil",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "coriander",
+                            "name":  "Coriandre",
+                            "synonyms":  [
+                                             "cilantro"
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "mint",
+                            "name":  "Menthe",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "oregano",
+                            "name":  "Origan",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "thyme",
+                            "name":  "Thym",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "rosemary",
+                            "name":  "Romarin",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "cumin",
+                            "name":  "Cumin",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "paprika",
+                            "name":  "Paprika",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "turmeric",
+                            "name":  "Curcuma",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "ginger",
+                            "name":  "Gingembre",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tsp grated",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "chives",
+                            "name":  "Ciboulette",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "garlic_infused_oil",
+                            "name":  "Huile infusée à l\u0027ail",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "olive_oil",
+                            "name":  "Huile d\u0027olive",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "coconut_oil",
+                            "name":  "Huile de coco",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "vegetable_oil",
+                            "name":  "Huile végétale",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "sunflower_oil",
+                            "name":  "Huile de tournesol",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "canola_oil",
+                            "name":  "Huile de colza",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "ghee",
+                            "name":  "Ghee",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "miso_paste",
+                            "name":  "Pâte miso",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "tamari",
+                            "name":  "Tamari",
+                            "synonyms":  [
+                                             "gluten-free soy sauce"
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "nutritional_yeast",
+                            "name":  "Levure nutritionnelle",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "sugar_white",
+                            "name":  "Sucre blanc",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "maple_syrup",
+                            "name":  "Sirop d\u0027érable",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "honey",
+                            "name":  "Miel",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructose"
+                                             ],
+                            "servingNote":  "1 tsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "agave_syrup",
+                            "name":  "Sirop d\u0027agave",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructose"
+                                             ],
+                            "servingNote":  "1 tsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "stevia",
+                            "name":  "Stévia",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "condiment",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "to taste",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "chicken_breast",
+                            "name":  "Blanc de poulet",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "animal",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "100 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "beef_steak_lean",
+                            "name":  "Steak de bœuf (maigre)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "animal",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "100 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "pork_chop_lean",
+                            "name":  "Côtelette de porc (maigre)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "animal",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "100 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "turkey_breast",
+                            "name":  "Blanc de dinde",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "animal",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "100 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "lamb_leg",
+                            "name":  "Gigot d\u0027agneau",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "animal",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "100 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "salmon",
+                            "name":  "Saumon",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "animal",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "100 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "tuna",
+                            "name":  "Thon",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "animal",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "95 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "cod",
+                            "name":  "Cabillaud",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "animal",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "100 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "shrimp",
+                            "name":  "Crevettes",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "animal",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "100 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "egg",
+                            "name":  "Œuf",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "animal",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 large",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "almonds",
+                            "name":  "Amandes",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "GOS"
+                                             ],
+                            "servingNote":  "10 nuts",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "walnuts",
+                            "name":  "Noix",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "10 halves",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "macadamias",
+                            "name":  "Noix de macadamia",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "10 nuts",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "pecans",
+                            "name":  "Noix de pécan",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "10 halves",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "cashews",
+                            "name":  "Noix de cajou",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "GOS"
+                                             ],
+                            "servingNote":  "10 nuts",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "pistachios",
+                            "name":  "Pistaches",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "GOS",
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "15 nuts",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "pine_nuts",
+                            "name":  "Pignons de pin",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "GOS"
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "chia_seeds",
+                            "name":  "Graines de chia",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "2 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "flax_seeds",
+                            "name":  "Graines de lin",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "pumpkin_seeds",
+                            "name":  "Graines de courge",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "2 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "sunflower_seeds",
+                            "name":  "Graines de tournesol",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "2 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "sesame_seeds",
+                            "name":  "Graines de sésame",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "2 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "psyllium_husk",
+                            "name":  "Enveloppe de psyllium",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "nut_seed",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "rice_white",
+                            "name":  "Riz blanc",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "rice_brown",
+                            "name":  "Riz brun",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "quinoa",
+                            "name":  "Quinoa",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "oats_rolled",
+                            "name":  "Flocons d\u0027avoine",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "corn_polenta",
+                            "name":  "Maïs (polenta)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "millet",
+                            "name":  "Millet",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "buckwheat",
+                            "name":  "Sarrasin",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "sorghum",
+                            "name":  "Sorgho",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "wheat_bread",
+                            "name":  "Pain de blé",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1 slice",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "wheat_pasta",
+                            "name":  "Pâtes de blé",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "rye_bread",
+                            "name":  "Pain de seigle",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1 slice",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "barley",
+                            "name":  "Orge",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "spelt_sourdough_bread",
+                            "name":  "Pain au levain d\u0027épeautre",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1 slice",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "gluten_free_bread",
+                            "name":  "Pain sans gluten",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 slice",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "gluten_free_pasta",
+                            "name":  "Pâtes sans gluten",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "rice_noodles",
+                            "name":  "Nouilles de riz",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "udon_noodles",
+                            "name":  "Nouilles udon",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "soba_noodles",
+                            "name":  "Nouilles soba",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "corn_tortilla",
+                            "name":  "Tortilla de maïs",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tortilla",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "rice_paper",
+                            "name":  "Papier de riz",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "2 sheets",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "couscous_gluten_free",
+                            "name":  "Couscous (sans gluten)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "teff",
+                            "name":  "Teff",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "farro",
+                            "name":  "Épeautre",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "freekeh",
+                            "name":  "Freekeh",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "bulgur_wheat",
+                            "name":  "Boulgour",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "semolina",
+                            "name":  "Semoule",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "tapioca",
+                            "name":  "Tapioca",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/4 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "arrowroot",
+                            "name":  "Arrow-root",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "grain",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "hard_cheese_cheddar",
+                            "name":  "Fromage à pâte dure (cheddar)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "dairy",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "40 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "brie_cheese",
+                            "name":  "Fromage brie",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "dairy",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "40 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "feta_cheese",
+                            "name":  "Fromage feta",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "dairy",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "40 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "mozzarella_cheese",
+                            "name":  "Fromage mozzarella",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "dairy",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "40 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "parmesan_cheese",
+                            "name":  "Fromage parmesan",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "dairy",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "20 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "greek_yoghurt_lactose_free",
+                            "name":  "Yaourt grec (sans lactose)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "dairy",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "170 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "natural_yoghurt_regular",
+                            "name":  "Yaourt nature",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "dairy",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "lactose"
+                                             ],
+                            "servingNote":  "170 g",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "cream",
+                            "name":  "Crème",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "dairy",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "lactose"
+                                             ],
+                            "servingNote":  "2 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "butter",
+                            "name":  "Beurre",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "dairy",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 tbsp",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "water",
+                            "name":  "Eau",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "black_tea",
+                            "name":  "Thé noir",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "green_tea",
+                            "name":  "Thé vert",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "peppermint_tea",
+                            "name":  "Thé à la menthe poivrée",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "coffee",
+                            "name":  "Café",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "orange_juice",
+                            "name":  "Jus d\u0027orange",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructose"
+                                             ],
+                            "servingNote":  "125 ml",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "apple_juice",
+                            "name":  "Jus de pomme",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructose"
+                                             ],
+                            "servingNote":  "125 ml",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "cow_s_milk",
+                            "name":  "Lait de vache",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "lactose"
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "lactose_free_milk",
+                            "name":  "Lait sans lactose",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "coconut_milk",
+                            "name":  "Lait de coco",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/4 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "almond_milk_unsweetened",
+                            "name":  "Lait d\u0027amande (non sucré)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "soy_milk_soy_protein",
+                            "name":  "Lait de soja (protéine de soja)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "beverage",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "banana_unripe",
+                            "name":  "Banane (non mûre)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 medium",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "banana_ripe",
+                            "name":  "Banane (mûre)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "fructans"
+                                             ],
+                            "servingNote":  "1 medium",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "blueberries",
+                            "name":  "Myrtilles",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/4 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "strawberries",
+                            "name":  "Fraises",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "5 medium",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "orange",
+                            "name":  "Orange",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 medium",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "grapes",
+                            "name":  "Raisins",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "6 fruits",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "kiwi",
+                            "name":  "Kiwi",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "2 small",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "pineapple",
+                            "name":  "Ananas",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "honeydew_melon",
+                            "name":  "Melon miel",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "apple",
+                            "name":  "Pomme",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructose",
+                                                 "sorbitol"
+                                             ],
+                            "servingNote":  "1 medium",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "pear",
+                            "name":  "Poire",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructose",
+                                                 "sorbitol"
+                                             ],
+                            "servingNote":  "1 medium",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "mango",
+                            "name":  "Mangue",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "fructose"
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "watermelon",
+                            "name":  "Pastèque",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "fructose"
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "cherries",
+                            "name":  "Cerises",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "fructose",
+                                                 "sorbitol"
+                                             ],
+                            "servingNote":  "10 fruits",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "peach",
+                            "name":  "Pêche",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "sorbitol"
+                                             ],
+                            "servingNote":  "1 medium",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "plum",
+                            "name":  "Prune",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "sorbitol"
+                                             ],
+                            "servingNote":  "2 small",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "apricot",
+                            "name":  "Abricot",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "sorbitol"
+                                             ],
+                            "servingNote":  "2 fruits",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "dates",
+                            "name":  "Dattes",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+                                                 "fructose"
+                                             ],
+                            "servingNote":  "3 fruits",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "prunes",
+                            "name":  "Pruneaux",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "HIGH",
+                            "fodmapGroups":  [
+                                                 "sorbitol"
+                                             ],
+                            "servingNote":  "3 fruits",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "coconut",
+                            "name":  "Noix de coco",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/4 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "plantain",
+                            "name":  "Plantain",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 medium",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "breadfruit",
+                            "name":  "Fruit à pain",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "jackfruit_ripe",
+                            "name":  "Jacquier (mûr)",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1/2 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "lychee",
+                            "name":  "Litchi",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "5 fruits",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "passion_fruit",
+                            "name":  "Fruit de la passion",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "2 fruits",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "papaya",
+                            "name":  "Papaye",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "guava",
+                            "name":  "Goyave",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 fruit",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "dragon_fruit",
+                            "name":  "Fruit du dragon",
+                            "synonyms":  [
+                                             "pitaya"
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "LOW",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 cup",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "persimmon",
+                            "name":  "Kaki",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "1 fruit",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        },
+                        {
+                            "id":  "fig",
+                            "name":  "Figue",
+                            "synonyms":  [
+
+                                         ],
+                            "category":  "fruit",
+                            "fodmapLevel":  "MODERATE",
+                            "fodmapGroups":  [
+
+                                             ],
+                            "servingNote":  "2 fruits",
+                            "sources":  [
+                                            "USDA FDC",
+                                            "BDA IBS factsheet"
+                                        ],
+                            "confidence":  "moderate"
+                        }
+                    ]
+}

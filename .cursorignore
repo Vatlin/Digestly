@@ -1,0 +1,11 @@
+﻿# Cursor AI context: exclude generated/build/IDE metadata.
+
+.gradle/**
+**/build/**
+**/.idea/**
+**/.kotlin/**
+**/kspCaches/**
+**/app/build/**
+**/.caches/**
+
+# Keep Cursor plans/rules themselves visible.

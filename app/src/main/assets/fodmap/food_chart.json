@@ -1,0 +1,202 @@
+{
+  "categories": [
+    {
+      "id": "vegetable",
+      "label": "Vegetables",
+      "emoji": "🥬",
+      "eatFreely": [
+        { "id": "spinach" },
+        { "id": "carrot" },
+        { "id": "zucchini" },
+        { "id": "eggplant" },
+        { "id": "tomato" },
+        { "id": "cucumber" },
+        { "id": "bell_pepper_red" },
+        { "id": "broccoli" },
+        { "id": "green_beans" },
+        { "id": "lettuce_romaine" },
+        { "id": "pumpkin" },
+        { "id": "potato_white" },
+        { "id": "kale" },
+        { "id": "bok_choy" },
+        { "id": "cabbage_green" },
+        { "id": "radish" },
+        { "id": "turnip" },
+        { "id": "swede" },
+        { "id": "okra" },
+        { "id": "celery" },
+        { "id": "sweet_potato" },
+        { "id": "chives" },
+        { "id": "ginger" },
+        { "id": "corn_polenta" },
+        { "id": "taro_root" },
+        { "id": "yuca" }
+      ],
+      "avoid": [
+        { "id": "onion_white" },
+        { "id": "garlic" },
+        { "id": "cauliflower" },
+        { "id": "mushrooms_button" },
+        { "id": "asparagus" },
+        { "id": "artichoke" },
+        { "id": "leek_bulb" },
+        { "id": "avocado" },
+        { "id": "beetroot" }
+      ]
+    },
+    {
+      "id": "fruit",
+      "label": "Fruits",
+      "emoji": "🍎",
+      "eatFreely": [
+        { "id": "banana_unripe" },
+        { "id": "blueberries" },
+        { "id": "strawberries" },
+        { "id": "orange" },
+        { "id": "grapes" },
+        { "id": "kiwi" },
+        { "id": "pineapple" },
+        { "id": "honeydew_melon" },
+        { "id": "passion_fruit" },
+        { "id": "papaya" },
+        { "id": "coconut" },
+        { "id": "dragon_fruit" },
+        { "id": "guava" }
+      ],
+      "avoid": [
+        { "id": "apple" },
+        { "id": "pear" },
+        { "id": "mango" },
+        { "id": "watermelon" },
+        { "id": "cherries" },
+        { "id": "peach" },
+        { "id": "plum" },
+        { "id": "apricot" },
+        { "id": "prunes" },
+        { "id": "lychee" },
+        { "id": "persimmon" }
+      ]
+    },
+    {
+      "id": "legume",
+      "label": "Legumes",
+      "emoji": "🫘",
+      "eatFreely": [
+        { "id": "tofu_firm" },
+        { "id": "tempeh" },
+        { "id": "peanuts" }
+      ],
+      "avoid": [
+        { "id": "chickpeas" },
+        { "id": "lentils" },
+        { "id": "black_beans" },
+        { "id": "kidney_beans" },
+        { "id": "butter_beans" }
+      ]
+    },
+    {
+      "id": "animal",
+      "label": "Animal",
+      "emoji": "🥩",
+      "eatFreely": [
+        { "id": "chicken_breast" },
+        { "id": "beef_steak_lean" },
+        { "id": "pork_chop_lean" },
+        { "id": "turkey_breast" },
+        { "id": "lamb_leg" },
+        { "id": "salmon" },
+        { "id": "tuna" },
+        { "id": "cod" },
+        { "id": "shrimp" },
+        { "id": "egg" }
+      ],
+      "avoid": []
+    },
+    {
+      "id": "grain",
+      "label": "Grains",
+      "emoji": "🌾",
+      "eatFreely": [
+        { "id": "rice_white" },
+        { "id": "rice_brown" },
+        { "id": "quinoa" },
+        { "id": "oats_rolled" },
+        { "id": "gluten_free_bread" },
+        { "id": "gluten_free_pasta" },
+        { "id": "rice_noodles" },
+        { "id": "corn_tortilla" },
+        { "id": "millet" },
+        { "id": "buckwheat" },
+        { "id": "sorghum" }
+      ],
+      "avoid": [
+        { "id": "wheat_bread" },
+        { "id": "wheat_pasta" },
+        { "id": "rye_bread" },
+        { "id": "barley" },
+        { "id": "farro" },
+        { "id": "freekeh" },
+        { "id": "bulgur_wheat" },
+        { "id": "semolina" }
+      ]
+    },
+    {
+      "id": "nut_seed",
+      "label": "Nuts & seeds",
+      "emoji": "🥜",
+      "eatFreely": [
+        { "id": "almonds" },
+        { "id": "walnuts" },
+        { "id": "macadamias" },
+        { "id": "pecans" },
+        { "id": "pumpkin_seeds" },
+        { "id": "sunflower_seeds" },
+        { "id": "chia_seeds" },
+        { "id": "flax_seeds" }
+      ],
+      "avoid": [
+        { "id": "cashews" },
+        { "id": "pistachios" }
+      ]
+    },
+    {
+      "id": "dairy",
+      "label": "Dairy",
+      "emoji": "🥛",
+      "eatFreely": [
+        { "id": "butter" },
+        { "id": "hard_cheese_cheddar" },
+        { "id": "brie_cheese" },
+        { "id": "feta_cheese" },
+        { "id": "mozzarella_cheese" },
+        { "id": "parmesan_cheese" },
+        { "id": "greek_yoghurt_lactose_free" }
+      ],
+      "avoid": [
+        { "id": "natural_yoghurt_regular" },
+        { "id": "cream" }
+      ]
+    },
+    {
+      "id": "beverage",
+      "label": "Beverages",
+      "emoji": "🥤",
+      "eatFreely": [
+        { "id": "water" },
+        { "id": "coffee" },
+        { "id": "black_tea" },
+        { "id": "green_tea" },
+        { "id": "peppermint_tea" },
+        { "id": "lactose_free_milk" },
+        { "id": "coconut_milk" },
+        { "id": "almond_milk_unsweetened" },
+        { "id": "soy_milk_soy_protein" }
+      ],
+      "avoid": [
+        { "id": "orange_juice" },
+        { "id": "apple_juice" },
+        { "id": "cow_s_milk" }
+      ]
+    }
+  ]
+}

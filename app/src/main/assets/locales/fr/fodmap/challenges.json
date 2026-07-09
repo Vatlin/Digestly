@@ -1,0 +1,58 @@
+{
+  "challenges": [
+    {
+      "subgroup": "LACTOSE",
+      "displayName": "Lactose",
+      "days": [
+        { "dayNumber": 1, "food": "Lait de vache", "portion": "60 ml (1/4 tasse)" },
+        { "dayNumber": 2, "food": "Lait de vache", "portion": "125 ml (1/2 tasse)" },
+        { "dayNumber": 3, "food": "Lait de vache", "portion": "250 ml (1 tasse)" }
+      ]
+    },
+    {
+      "subgroup": "EXCESS_FRUCTOSE",
+      "displayName": "Excès de fructose",
+      "days": [
+        { "dayNumber": 1, "food": "Miel", "portion": "1 cuillère à café" },
+        { "dayNumber": 2, "food": "Miel", "portion": "1 cuillère à soupe" },
+        { "dayNumber": 3, "food": "Mangue", "portion": "1/2 tasse en dés" }
+      ]
+    },
+    {
+      "subgroup": "SORBITOL",
+      "displayName": "Sorbitol",
+      "days": [
+        { "dayNumber": 1, "food": "Avocat", "portion": "1/8 d'avocat" },
+        { "dayNumber": 2, "food": "Avocat", "portion": "1/4 d'avocat" },
+        { "dayNumber": 3, "food": "Abricot (frais)", "portion": "2 petits fruits" }
+      ]
+    },
+    {
+      "subgroup": "MANNITOL",
+      "displayName": "Mannitol",
+      "days": [
+        { "dayNumber": 1, "food": "Patate douce", "portion": "1/2 tasse en dés" },
+        { "dayNumber": 2, "food": "Champignons", "portion": "2 champignons de Paris" },
+        { "dayNumber": 3, "food": "Céleri", "portion": "1 branche" }
+      ]
+    },
+    {
+      "subgroup": "GOS",
+      "displayName": "GOS",
+      "days": [
+        { "dayNumber": 1, "food": "Haricots beurre en conserve", "portion": "1 cuillère à soupe" },
+        { "dayNumber": 2, "food": "Haricots beurre en conserve", "portion": "1/4 tasse" },
+        { "dayNumber": 3, "food": "Pois chiches (en conserve, rincés)", "portion": "1/4 tasse" }
+      ]
+    },
+    {
+      "subgroup": "FRUCTANS",
+      "displayName": "Fructanes",
+      "days": [
+        { "dayNumber": 1, "food": "Gousse d'ail (test)", "portion": "Petite portion d'ail cuit" },
+        { "dayNumber": 2, "food": "Oignon (blanc)", "portion": "2 cuillères à soupe hachées" },
+        { "dayNumber": 3, "food": "Pain de blé", "portion": "1 tranche" }
+      ]
+    }
+  ]
+}

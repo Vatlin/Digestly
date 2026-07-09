@@ -1,0 +1,20 @@
+package com.intolerance.tracker.data.local.entity
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "ingredients")
+data class IngredientEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val externalId: String,
+    val name: String,
+    val synonyms: String = "",
+    val category: String,
+    val fodmapLevel: String,
+    val fodmapGroups: String = "",
+    val servingNote: String = "",
+    val sources: String = "",
+    val confidence: String = "moderate",
+    val isCustom: Boolean = false,
+    val isFavorite: Boolean = false
+)

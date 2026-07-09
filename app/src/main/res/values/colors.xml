@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_laurel_green">#FF008200</color>
+    <color name="brand_forest_green">#FF004119</color>
+    <color name="brand_toxic_green">#FF4BD200</color>
+    <color name="brand_acid_green">#FF9BF019</color>
+    <color name="brand_fluorescent_yellow">#FFD2FF28</color>
+    <color name="ic_launcher_background">@color/brand_laurel_green</color>
+    <color name="notification_icon_tint">#FFFFFFFF</color>
+</resources>
