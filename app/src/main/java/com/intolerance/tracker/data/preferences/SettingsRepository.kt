@@ -9,6 +9,9 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.intolerance.tracker.domain.analysis.AnalysisSettingsSnapshot
+import com.intolerance.tracker.domain.analysis.AnalysisWindowDefaults
+import com.intolerance.tracker.domain.analysis.TimeBand
 import com.intolerance.tracker.domain.model.GasSeverity
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -59,6 +62,8 @@ class SettingsRepository @Inject constructor(
 ) {
     private object Keys {
         val analysisWindowHours = intPreferencesKey("analysis_window_hours")
+        val gasWindowMinHours = intPreferencesKey("gas_window_min_hours")
+        val gasWindowMaxHours = intPreferencesKey("gas_window_max_hours")
         val gasThreshold = intPreferencesKey("gas_threshold")
         val bristolThreshold = intPreferencesKey("bristol_threshold")
         val dateRangeFilter = stringPreferencesKey("date_range_filter")
@@ -74,6 +79,9 @@ class SettingsRepository @Inject constructor(
         val dailyReminderHour = intPreferencesKey("daily_reminder_hour")
         val dailyReminderMinute = intPreferencesKey("daily_reminder_minute")
         val gasScaleVersion = intPreferencesKey("gas_scale_version")
+
+        fun bristolWindowMinHours(type: Int) = intPreferencesKey("bristol_window_min_hours_$type")
+        fun bristolWindowMaxHours(type: Int) = intPreferencesKey("bristol_window_max_hours_$type")
     }
 
     companion object {
@@ -85,6 +93,14 @@ class SettingsRepository @Inject constructor(
 
     val analysisWindowHours: Flow<Int> = context.dataStore.data.map {
         it[Keys.analysisWindowHours] ?: 24
+    }
+
+    val gasBand: Flow<TimeBand> = context.dataStore.data.map { prefs ->
+        readGasBand(prefs)
+    }
+
+    val bristolBands: Flow<Array<TimeBand>> = context.dataStore.data.map { prefs ->
+        readBristolBands(prefs)
     }
 
     val gasThreshold: Flow<Int> = context.dataStore.data.map {
@@ -125,6 +141,86 @@ class SettingsRepository @Inject constructor(
 
     suspend fun setAnalysisWindowHours(hours: Int) {
         context.dataStore.edit { it[Keys.analysisWindowHours] = hours.coerceIn(1, 24) }
+    }
+
+    suspend fun getGasBand(): TimeBand = gasBand.first()
+
+    suspend fun setGasBand(band: TimeBand) {
+        val validated = AnalysisWindowDefaults.validateGasBand(band)
+        context.dataStore.edit {
+            it[Keys.gasWindowMinHours] = validated.minHours
+            it[Keys.gasWindowMaxHours] = validated.maxHours
+        }
+    }
+
+    suspend fun getBristolBands(): Array<TimeBand> = bristolBands.first()
+
+    suspend fun setBristolBands(bands: Array<TimeBand>) {
+        val validated = AnalysisWindowDefaults.validateBristolBands(bands)
+        context.dataStore.edit { prefs ->
+            for (type in AnalysisWindowDefaults.BRISTOL_TYPE_MIN..AnalysisWindowDefaults.BRISTOL_TYPE_MAX) {
+                prefs[Keys.bristolWindowMinHours(type)] = validated[type].minHours
+                prefs[Keys.bristolWindowMaxHours(type)] = validated[type].maxHours
+            }
+        }
+    }
+
+    suspend fun setBristolBand(type: Int, band: TimeBand) {
+        val current = getBristolBands()
+        val index = type.coerceIn(
+            AnalysisWindowDefaults.BRISTOL_TYPE_MIN,
+            AnalysisWindowDefaults.BRISTOL_TYPE_MAX
+        )
+        current[index] = band
+        setBristolBands(current)
+    }
+
+    suspend fun resetAnalysisSettingsToDefaults() {
+        val defaults = AnalysisWindowDefaults.defaultAnalysisSettings()
+        context.dataStore.edit { prefs ->
+            prefs[Keys.gasWindowMinHours] = defaults.gasBand.minHours
+            prefs[Keys.gasWindowMaxHours] = defaults.gasBand.maxHours
+            prefs[Keys.gasThreshold] = defaults.gasThreshold
+            prefs[Keys.bristolThreshold] = defaults.bristolThreshold
+            for (type in AnalysisWindowDefaults.BRISTOL_TYPE_MIN..AnalysisWindowDefaults.BRISTOL_TYPE_MAX) {
+                val band = defaults.bristolBands[type]
+                prefs[Keys.bristolWindowMinHours(type)] = band.minHours
+                prefs[Keys.bristolWindowMaxHours(type)] = band.maxHours
+            }
+        }
+    }
+
+    suspend fun getAnalysisSettingsSnapshot(): AnalysisSettingsSnapshot {
+        val gas = getGasBand()
+        val bristol = getBristolBands()
+        return AnalysisSettingsSnapshot(
+            gasBand = gas,
+            gasThreshold = gasThreshold.first(),
+            bristolThreshold = bristolThreshold.first(),
+            bristolBands = bristol
+        )
+    }
+
+    private fun readGasBand(prefs: Preferences): TimeBand {
+        val defaults = AnalysisWindowDefaults.DEFAULT_GAS_BAND
+        val legacyMax = prefs[Keys.analysisWindowHours]
+        val max = prefs[Keys.gasWindowMaxHours]
+            ?: legacyMax?.coerceIn(AnalysisWindowDefaults.GAS_MAX_HOURS_RANGE)
+            ?: defaults.maxHours
+        val min = prefs[Keys.gasWindowMinHours] ?: defaults.minHours
+        return AnalysisWindowDefaults.validateGasBand(TimeBand(min, max))
+    }
+
+    private fun readBristolBands(prefs: Preferences): Array<TimeBand> {
+        val defaults = AnalysisWindowDefaults.defaultBristolBands()
+        val bands = Array(AnalysisWindowDefaults.BRISTOL_TYPE_MAX + 1) { TimeBand(0, 0) }
+        for (type in AnalysisWindowDefaults.BRISTOL_TYPE_MIN..AnalysisWindowDefaults.BRISTOL_TYPE_MAX) {
+            val defaultBand = defaults[type]
+            val min = prefs[Keys.bristolWindowMinHours(type)] ?: defaultBand.minHours
+            val max = prefs[Keys.bristolWindowMaxHours(type)] ?: defaultBand.maxHours
+            bands[type] = TimeBand(min, max)
+        }
+        return AnalysisWindowDefaults.validateBristolBands(bands)
     }
 
     suspend fun setGasThreshold(threshold: Int) {

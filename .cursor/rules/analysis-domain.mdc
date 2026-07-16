@@ -1,0 +1,41 @@
+---
+description: correlation engine, onset histogram, time bands, gas window, Bristol scale, suspect ranking, confounding, intensity trend, AnalysisWindowDefaults
+alwaysApply: false
+---
+
+# Analysis domain
+
+Association only — not causation. Pure logic in `domain/analysis/`; orchestration in `AnalysisRepository`.
+
+## Time bands
+- Gas: `mealTime + min ≤ outcomeTime ≤ mealTime + max` (defaults 3–12h) — `AnalysisWindowDefaults`, `TimeBand`
+- Bristol: band from **logged** Bristol type 1–7 (per-type min/max)
+
+## Outcome-primary attribution (`buildOutcomeAttributions`)
+1. Qualifying outcomes → candidate meals in band
+2. Primary meal = closest to band midpoint (tie → earlier)
+3. Primary meal ingredients → **SUSPECT** (one per `outcomeId`)
+4. Other candidate meals → **CONFOUNDING**
+5. Confounding excluded from clear counts
+
+## Scoring (per ingredient)
+Suspect ratio → `score = ratio * ln(total+1) * 100` clamped 0..100; confidence from exposures.
+
+Defaults: gas threshold `≥ 2`, Bristol threshold `≥ 5` (`SettingsRepository`).
+
+## Outputs
+- `SuspectResult`: score, ratio, confidence, onset hours, 26-bin histogram, confounding/excluded, baseline
+- Pairs: `analyzePairs` → UI top 10 (`AnalysisPairListSection`)
+- Trends: `CorrelationTrendEngine.computeDailyIntensityTrend` (repo path, min 14 days); weekly helper unused by repo
+
+## Onset histogram
+`OnsetHistogramBinner`: 26 bins — 1h (0–12), 2h (12–24), 6h (24–72).
+
+## Mode
+`OutcomeAnalysisType` + `parseOrNull` at nav boundaries.
+
+## Files
+- Domain: `CorrelationEngine.kt`, `AnalysisWindowDefaults.kt`, `OnsetHistogramBinner.kt`, `CorrelationTrendEngine.kt`, `OutcomeAnalysisType.kt`
+- Data: `AnalysisRepository.kt`
+- UI: `ui/analysis/*` + README; bands UI: `AnalysisBandSettingsSection`
+- Tests: `CorrelationEngineTest`, `AnalysisWindowDefaultsTest`, `OnsetHistogramBinnerTest`

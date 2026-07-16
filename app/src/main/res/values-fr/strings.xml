@@ -38,6 +38,19 @@
     <!-- Settings -->
     <string name="settings_title">Paramètres</string>
     <string name="analysis_window">Fenêtre d\'analyse : %1$dh</string>
+    <string name="analysis_reset_settings">Réinitialiser les paramètres d\'analyse</string>
+    <string name="analysis_reset_confirm_title">Réinitialiser les paramètres d\'analyse ?</string>
+    <string name="analysis_reset_confirm_message">Restaurer toutes les fenêtres et seuils d\'analyse aux valeurs recommandées.</string>
+    <string name="analysis_gas_window_title">Fenêtre d\'analyse gaz</string>
+    <string name="analysis_gas_window_hint">Les symptômes apparaissent généralement plusieurs heures après le repas. Le minimum filtre le gaz réflexe immédiat.</string>
+    <string name="analysis_gas_min_hours">Délai minimum : %1$dh</string>
+    <string name="analysis_gas_max_hours">Délai maximum : %1$dh</string>
+    <string name="analysis_window_band">Bande active : %1$d–%2$dh après le repas</string>
+    <string name="analysis_bristol_windows_title">Fenêtres Bristol par type</string>
+    <string name="analysis_bristol_type_window">Type %1$d : %2$d–%3$dh</string>
+    <string name="analysis_confounding_count">Expositions confondantes : %1$d</string>
+    <string name="analysis_window_band_summary">%1$d–%2$dh après le repas</string>
+    <string name="analysis_bristol_window_summary">Variable selon le type Bristol (ex. type 7 : 1–12 h)</string>
     <string name="symptom_threshold_label">Compter comme symptôme à partir de</string>
     <string name="symptom_threshold_hint">L\'analyse signale les repas liés aux symptômes à ce niveau ou au-dessus.</string>
     <string name="gas_threshold_title">Seuil de symptômes gazeux</string>
@@ -51,6 +64,8 @@
     <string name="diary_empty_body">Utilisez le bouton + ci-dessus pour enregistrer des repas ou des symptômes.</string>
     <string name="no_ingredients">Aucun ingrédient</string>
     <string name="cd_edit_meal">Modifier le repas</string>
+    <string name="cd_copy_meal">Copier le repas</string>
+    <string name="cd_discard_duplicated_meal">Annuler le repas dupliqué</string>
     <string name="cd_edit_symptoms">Modifier les symptômes</string>
     <string name="cd_delete_entry">Supprimer l\'entrée</string>
     <string name="cd_add_entry">Ajouter une entrée</string>
@@ -117,7 +132,6 @@
     <string name="trend_range_all">Tout</string>
     <string name="loading_trend">Chargement des données…</string>
     <string name="no_trend_data">Pas encore de données de tendance.</string>
-    <string name="gas_trend_hint">Sévérité moyenne par semaine (1 = Minimum, 3 = Excessif)</string>
     <string name="top_suspects_for">PRINCIPAUX SUSPECTS POUR %1$s</string>
     <string name="update">METTRE À JOUR</string>
     <string name="sort_scores">SCORES</string>
@@ -236,6 +250,7 @@
     <string name="category_label">Catégorie</string>
     <string name="add_ingredient_button">Ajouter l\'ingrédient</string>
     <string name="loading">Chargement…</string>
+    <string name="error_generic">Une erreur s\'est produite. Veuillez réessayer.</string>
     <string name="ingredient_not_found">Ingrédient introuvable.</string>
     <string name="category_prefix">Catégorie : %1$s</string>
     <string name="groups_prefix">Groupes : %1$s</string>

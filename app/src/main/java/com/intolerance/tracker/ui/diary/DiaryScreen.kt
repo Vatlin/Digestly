@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -45,6 +46,7 @@ import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.InfoCard
 import com.intolerance.tracker.ui.common.LocalizedLabels
 import com.intolerance.tracker.ui.common.fodmapColor
+import com.intolerance.tracker.ui.theme.appSemanticColors
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -57,6 +59,7 @@ private val CompactIconButtonSize = 36.dp
 fun DiaryScreen(
     onAddClick: () -> Unit,
     onEditMeal: (Long) -> Unit,
+    onEditDuplicatedMeal: (Long) -> Unit,
     onEditOutcome: (Long) -> Unit,
     viewModel: DiaryViewModel = hiltViewModel()
 ) {
@@ -104,6 +107,21 @@ fun DiaryScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
+                                        IconButton(
+                                            onClick = {
+                                                viewModel.copyMeal(item.id) { newMealId ->
+                                                    onEditDuplicatedMeal(newMealId)
+                                                }
+                                            },
+                                            modifier = Modifier.size(CompactIconButtonSize),
+                                            colors = IconButtonDefaults.iconButtonColors()
+                                        ) {
+                                            Icon(
+                                                Icons.Default.ContentCopy,
+                                                contentDescription = stringResource(R.string.cd_copy_meal),
+                                                modifier = Modifier.size(20.dp)
+                                            )
+                                        }
                                         IconButton(
                                             onClick = { onEditMeal(item.id) },
                                             modifier = Modifier.size(CompactIconButtonSize),
@@ -215,7 +233,7 @@ private fun OutcomeSubtitle(
     modifier: Modifier = Modifier
 ) {
     val errorColor = MaterialTheme.colorScheme.error
-    val normalColor = MaterialTheme.colorScheme.onSurface
+    val belowThresholdColor = appSemanticColors().success
     val text = buildAnnotatedString {
         var first = true
         item.outcomeGasLevel?.let { level ->
@@ -225,7 +243,7 @@ private fun OutcomeSubtitle(
             withStyle(
                 SpanStyle(
                     fontWeight = FontWeight.Bold,
-                    color = if (level >= gasThreshold) errorColor else normalColor
+                    color = if (level >= gasThreshold) errorColor else belowThresholdColor
                 )
             ) {
                 append(part)
@@ -237,7 +255,7 @@ private fun OutcomeSubtitle(
             withStyle(
                 SpanStyle(
                     fontWeight = FontWeight.Bold,
-                    color = if (type >= bristolThreshold) errorColor else normalColor
+                    color = if (type >= bristolThreshold) errorColor else belowThresholdColor
                 )
             ) {
                 append(part)

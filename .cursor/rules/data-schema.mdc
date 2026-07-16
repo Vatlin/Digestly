@@ -1,0 +1,65 @@
+---
+description: Room schema, entities, DataStore preferences, CSV v2, DiaryCsvFormat, ingredients.json shape, challenges.json shape, AssetModels
+alwaysApply: false
+---
+
+# Data schema
+
+DB: `intolerance_tracker.db`, Room **v2**, schema export under `app/schemas/` (cursorignored). Parsers: `data/model/AssetModels.kt`.
+
+## Room tables
+
+### `ingredients`
+`id`, `externalId`, `name`, `synonyms`, `category`, `fodmapLevel`, `fodmapGroups`, `servingNote`, `sources`, `confidence`, `isCustom`, `isFavorite`
+
+### `meal_events`
+`id`, `occurredAt`, `mealType`, `notes`  
+`MealType`: BREAKFAST, LUNCH, DINNER, OTHER (legacy SNACK/DRINK → OTHER on read)
+
+### `meal_ingredients`
+PK `(mealId, ingredientId)` + `quantityNote`
+
+### `outcome_events`
+`id`, `occurredAt`, `gasLevel` (1–3), `bristolType`, `logMode` (COMBINED / GAS_ONLY / BRISTOL_ONLY), `notes`
+
+### `fodmap_progress`
+Single row `id=1`: step, onboarding flags, per-subgroup tolerances, `lastRetestReminderAt`
+
+### `challenge_sessions`
+`id`, `fodmapSubgroup`, `dayNumber`, `sequenceDay`, `scheduledAt`, `completedAt`, `status`, `challengeFood`, `portionText`, `gasLevel`, `bristolType`, `symptomNotes`
+
+## DataStore (`SettingsRepository`)
+
+| Key | Default | Notes |
+|-----|---------|-------|
+| `gas_window_min_hours` / `gas_window_max_hours` | 3 / 12 | max > min; migrates from legacy `analysis_window_hours` |
+| `bristol_window_min_hours_1..7` / `max_…` | per-type | monotonic non-increasing across types |
+| `gas_threshold` / `bristol_threshold` | 2 / 5 | ranges 1–3 / 1–7 |
+| `date_range_filter` | ALL | ALL, THREE_MONTHS, SIX_MONTHS, TWELVE_MONTHS |
+| `theme_mode` | SYSTEM | LIGHT, DARK, SYSTEM |
+| `app_language` | ENGLISH | ENGLISH, FRENCH |
+| `daily_reminders_enabled` | false | + hour/minute (default 20:00) |
+| `onboarding_shown`, `diary_logging_tip_shown` | false | UI flags |
+| `ingredient_seed_version` | 0 | seed migration (`INGREDIENT_SEED_VERSION = 5`) |
+| `meals_clear_version` | 0 | required `2` |
+| `gas_scale_version` | 0 | required `1` |
+| `last_analysis_update` | — | timestamp |
+
+## CSV (`DiaryCsvFormat.VERSION = 2`)
+Sections: `[MEALS]`, `[OUTCOMES]`, `[FODMAP_PROGRESS]`. V2 adds `timestamp_epoch`. Import = **replace-existing**. Files: `DiaryCsvFormat.kt`, `ExportRepository`, `ImportRepository`, `DiaryCsvTest`.
+
+## Bundled JSON shapes (full `ingredients*.json` cursorignored)
+
+**ingredients.json** — array of:
+```json
+{ "id", "name", "synonyms[]", "category", "fodmapLevel", "fodmapGroups[]", "servingNote", "sources[]", "confidence" }
+```
+
+**challenges.json** — array of:
+```json
+{ "subgroup", "displayName", "days": [{ "dayNumber", "food", "portion" }] }
+```
+
+**food_chart.json** categories: `{ id, label, emoji, eatFreely[], avoid[] }` — items are `string` id **or** `{ id, label }` (`FoodChartItem.fromJson`).
+
+After regenerating ingredients: bump `IngredientRepository.INGREDIENT_SEED_VERSION`. Script: `scripts/generate_ingredients.ps1`.

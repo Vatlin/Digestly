@@ -25,11 +25,14 @@ import com.intolerance.tracker.R
 import com.intolerance.tracker.data.local.entity.IngredientEntity
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
+import com.intolerance.tracker.ui.common.DefaultErrorContent
 import com.intolerance.tracker.ui.common.DisclaimerBanner
 import com.intolerance.tracker.ui.common.FodmapLevelDot
 import com.intolerance.tracker.ui.common.InfoCard
 import com.intolerance.tracker.ui.common.IngredientCategories
 import com.intolerance.tracker.ui.common.LocalizedLabels
+import com.intolerance.tracker.ui.common.UiState
+import com.intolerance.tracker.ui.common.UiStateContent
 import com.intolerance.tracker.ui.common.fodmapColor
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -39,11 +42,15 @@ fun IngredientDetailScreen(
     viewModel: IngredientDetailViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val title = when (val current = state) {
+        is UiState.Content -> current.value.name
+        else -> stringResource(R.string.ingredient_default_title)
+    }
 
     Scaffold(
         topBar = {
             AppTopBar(
-                title = state.ingredient?.name ?: stringResource(R.string.ingredient_default_title),
+                title = title,
                 navigationIcon = { AppTopBarBackButton(onClick = onBack) }
             )
         }
@@ -57,14 +64,23 @@ fun IngredientDetailScreen(
                 DisclaimerBanner(stringResource(R.string.disclaimer_fodmap_ratings))
             }
             item {
-                when {
-                    state.isLoading -> Text(stringResource(R.string.loading))
-                    state.ingredient == null -> Text(stringResource(R.string.ingredient_not_found))
-                    else -> IngredientDetailBody(
-                        ingredient = state.ingredient!!,
-                        onToggleFavorite = viewModel::toggleFavorite
-                    )
-                }
+                UiStateContent(
+                    state = state,
+                    error = { message, contentModifier ->
+                        val text = when (message) {
+                            IngredientDetailViewModel.NOT_FOUND_MESSAGE_KEY ->
+                                stringResource(R.string.ingredient_not_found)
+                            else -> message
+                        }
+                        DefaultErrorContent(message = text, modifier = contentModifier)
+                    },
+                    content = { ingredient, _ ->
+                        IngredientDetailBody(
+                            ingredient = ingredient,
+                            onToggleFavorite = viewModel::toggleFavorite
+                        )
+                    }
+                )
             }
         }
     }

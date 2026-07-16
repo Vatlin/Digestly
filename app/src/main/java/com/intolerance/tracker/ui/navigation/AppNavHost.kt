@@ -59,6 +59,9 @@ fun AppNavHost(
             DiaryScreen(
                 onAddClick = onAddClick,
                 onEditMeal = { mealId -> navController.navigate(Routes.editMeal(mealId)) },
+                onEditDuplicatedMeal = { mealId ->
+                    navController.navigate(Routes.editMeal(mealId, duplicate = true))
+                },
                 onEditOutcome = { outcomeId -> navController.navigate(Routes.editOutcome(outcomeId)) }
             )
         }
@@ -116,9 +119,19 @@ fun AppNavHost(
         }
         composable(
             route = Routes.EDIT_MEAL,
-            arguments = listOf(navArgument("mealId") { type = NavType.LongType })
-        ) {
-            LogMealScreen(onDone = { navController.popBackStack() })
+            arguments = listOf(
+                navArgument("mealId") { type = NavType.LongType },
+                navArgument("duplicate") {
+                    type = NavType.BoolType
+                    defaultValue = false
+                }
+            )
+        ) { backStack ->
+            val isDuplicate = backStack.arguments?.getBoolean("duplicate") == true
+            LogMealScreen(
+                onDone = { navController.popBackStack() },
+                isDuplicate = isDuplicate
+            )
         }
         composable(Routes.LOG_OUTCOME) {
             LogOutcomeScreen(onDone = { navController.popBackStack(Routes.DIARY, false) })

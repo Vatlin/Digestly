@@ -1,4 +1,4 @@
-﻿# Cursor AI context: exclude generated/build/IDE metadata.
+﻿# Cursor AI context: exclude generated/build/IDE metadata and large non-code artifacts.
 
 .gradle/**
 **/build/**
@@ -7,5 +7,17 @@
 **/kspCaches/**
 **/app/build/**
 **/.caches/**
+
+# Research / scrape dumps (huge single-line JSON)
+.firecrawl/**
+
+# Personal notes (not product docs)
+/Notes *
+
+# Bundled ingredient DBs (~140KB each) — load via code / AssetModels, not AI context
+**/ingredients*.json
+
+# Room schema history dumps
+app/schemas/**
 
 # Keep Cursor plans/rules themselves visible.

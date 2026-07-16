@@ -43,6 +43,8 @@ import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
 import com.intolerance.tracker.ui.common.DisclaimerBanner
 import com.intolerance.tracker.ui.common.InfoCard
+import com.intolerance.tracker.ui.common.UiState
+import com.intolerance.tracker.ui.common.isLoading
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -52,7 +54,7 @@ import javax.inject.Inject
 
 @Immutable
 data class ExportUiState(
-    val isLoading: Boolean = false,
+    val action: UiState<Unit> = UiState.Content(Unit),
     val pendingImportUri: Uri? = null,
     val showReplaceConfirmDialog: Boolean = false,
     val importWarnings: List<String> = emptyList(),
@@ -67,10 +69,6 @@ class ExportViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(ExportUiState())
     val uiState = _uiState.asStateFlow()
 
-    suspend fun exportCsv(): CsvExportResult = exportRepository.exportCsv()
-
-    suspend fun exportPdf() = exportRepository.exportPdf()
-
     fun onImportFileSelected(uri: Uri) {
         _uiState.update { it.copy(pendingImportUri = uri, showReplaceConfirmDialog = true) }
     }
@@ -83,19 +81,55 @@ class ExportViewModel @Inject constructor(
         _uiState.update { it.copy(showWarningsDialog = false, importWarnings = emptyList()) }
     }
 
+    fun exportCsv(
+        onSuccess: (CsvExportResult) -> Unit,
+        onError: (String) -> Unit
+    ) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(action = UiState.Loading) }
+            runCatching { exportRepository.exportCsv() }
+                .onSuccess { result ->
+                    _uiState.update { it.copy(action = UiState.Content(Unit)) }
+                    onSuccess(result)
+                }
+                .onFailure { error ->
+                    _uiState.update { it.copy(action = UiState.Content(Unit)) }
+                    onError(error.message ?: "Unknown error")
+                }
+        }
+    }
+
+    fun exportPdf(
+        onSuccess: (java.io.File) -> Unit,
+        onError: (String) -> Unit
+    ) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(action = UiState.Loading) }
+            runCatching { exportRepository.exportPdf() }
+                .onSuccess { file ->
+                    _uiState.update { it.copy(action = UiState.Content(Unit)) }
+                    onSuccess(file)
+                }
+                .onFailure { error ->
+                    _uiState.update { it.copy(action = UiState.Content(Unit)) }
+                    onError(error.message ?: "Unknown error")
+                }
+        }
+    }
+
     fun confirmImport(
         onSuccess: (ImportResult) -> Unit,
         onError: (String) -> Unit
     ) {
         val uri = _uiState.value.pendingImportUri ?: return
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, showReplaceConfirmDialog = false) }
+            _uiState.update { it.copy(action = UiState.Loading, showReplaceConfirmDialog = false) }
             runCatching {
                 importRepository.importCsv(uri, replaceExisting = true)
             }.onSuccess { result ->
                 _uiState.update {
                     it.copy(
-                        isLoading = false,
+                        action = UiState.Content(Unit),
                         pendingImportUri = null,
                         importWarnings = result.warnings,
                         showWarningsDialog = result.warnings.isNotEmpty()
@@ -104,7 +138,7 @@ class ExportViewModel @Inject constructor(
                 onSuccess(result)
             }.onFailure { error ->
                 _uiState.update {
-                    it.copy(isLoading = false, pendingImportUri = null)
+                    it.copy(action = UiState.Content(Unit), pendingImportUri = null)
                 }
                 val message = when (error) {
                     is ImportException -> error.message ?: "Import failed"
@@ -113,10 +147,6 @@ class ExportViewModel @Inject constructor(
                 onError(message)
             }
         }
-    }
-
-    fun setLoading(loading: Boolean) {
-        _uiState.update { it.copy(isLoading = loading) }
     }
 }
 
@@ -130,6 +160,7 @@ fun ExportScreen(
     val scope = rememberCoroutineScope()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val isBusy = uiState.action.isLoading
 
     val shareExportTitle = stringResource(R.string.share_export)
 
@@ -224,15 +255,14 @@ fun ExportScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 12.dp)
                 )
-                if (uiState.isLoading) {
+                if (isBusy) {
                     CircularProgressIndicator(modifier = Modifier.padding(vertical = 8.dp))
                 }
                 Button(
                     onClick = {
-                        scope.launch {
-                            viewModel.setLoading(true)
-                            runCatching { viewModel.exportCsv() }
-                                .onSuccess { result ->
+                        viewModel.exportCsv(
+                            onSuccess = { result ->
+                                scope.launch {
                                     shareFile(result.file, "text/csv")
                                     snackbarHostState.showSnackbar(
                                         context.getString(
@@ -242,45 +272,44 @@ fun ExportScreen(
                                         )
                                     )
                                 }
-                                .onFailure { error ->
+                            },
+                            onError = { message ->
+                                scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(
-                                            R.string.export_error,
-                                            error.message ?: "Unknown error"
-                                        )
+                                        context.getString(R.string.export_error, message)
                                     )
                                 }
-                            viewModel.setLoading(false)
-                        }
+                            }
+                        )
                     },
-                    enabled = !uiState.isLoading,
+                    enabled = !isBusy,
                     modifier = Modifier.fillMaxWidth()
                 ) { Text(stringResource(R.string.export_csv)) }
                 Button(
                     onClick = {
                         importLauncher.launch(arrayOf("text/*", "text/csv", "application/csv"))
                     },
-                    enabled = !uiState.isLoading,
+                    enabled = !isBusy,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                 ) { Text(stringResource(R.string.import_csv)) }
                 Button(
                     onClick = {
-                        scope.launch {
-                            viewModel.setLoading(true)
-                            runCatching { viewModel.exportPdf() }
-                                .onSuccess { file -> shareFile(file, "application/pdf") }
-                                .onFailure { error ->
+                        viewModel.exportPdf(
+                            onSuccess = { file ->
+                                scope.launch {
+                                    shareFile(file, "application/pdf")
+                                }
+                            },
+                            onError = { message ->
+                                scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(
-                                            R.string.export_error,
-                                            error.message ?: "Unknown error"
-                                        )
+                                        context.getString(R.string.export_error, message)
                                     )
                                 }
-                            viewModel.setLoading(false)
-                        }
+                            }
+                        )
                     },
-                    enabled = !uiState.isLoading,
+                    enabled = !isBusy,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                 ) { Text(stringResource(R.string.export_pdf)) }
             }

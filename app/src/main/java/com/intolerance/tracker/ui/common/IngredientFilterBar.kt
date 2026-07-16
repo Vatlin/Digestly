@@ -21,22 +21,6 @@ import androidx.compose.ui.unit.dp
 import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.theme.appSemanticColors
 
-@Composable
-fun LowFodmapSwitchRow(
-    lowFodmapOnly: Boolean,
-    onLowFodmapOnlyChanged: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(stringResource(R.string.low_fodmap_only), style = MaterialTheme.typography.labelMedium)
-        Switch(checked = lowFodmapOnly, onCheckedChange = onLowFodmapOnlyChanged)
-    }
-}
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun IngredientFilterBar(

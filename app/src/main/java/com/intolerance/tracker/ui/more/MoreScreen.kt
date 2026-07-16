@@ -31,7 +31,9 @@ import com.intolerance.tracker.data.preferences.ThemeMode
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.InfoCard
 import com.intolerance.tracker.ui.common.LocalizedLabels
+import com.intolerance.tracker.ui.locale.AppLocaleState
 import com.intolerance.tracker.ui.locale.LocaleViewModel
+import com.intolerance.tracker.ui.theme.AppliedThemeState
 import com.intolerance.tracker.ui.theme.ThemeViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -45,8 +47,12 @@ fun MoreScreen(
 ) {
     var showClearDiaryDialog by rememberSaveable { mutableStateOf(false) }
     var diaryClearedMessage by rememberSaveable { mutableStateOf(false) }
-    val themeMode by themeViewModel.themeMode.collectAsStateWithLifecycle(initialValue = ThemeMode.SYSTEM)
-    val appLanguage by localeViewModel.appLanguage.collectAsStateWithLifecycle(initialValue = AppLanguage.ENGLISH)
+    val themeMode by themeViewModel.themeMode.collectAsStateWithLifecycle(
+        initialValue = AppliedThemeState.mode
+    )
+    val appLanguage by localeViewModel.appLanguage.collectAsStateWithLifecycle(
+        initialValue = AppLocaleState.language
+    )
 
     if (showClearDiaryDialog) {
         AlertDialog(

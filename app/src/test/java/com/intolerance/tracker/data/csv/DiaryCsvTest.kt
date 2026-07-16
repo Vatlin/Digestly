@@ -1,9 +1,10 @@
+@file:Suppress("SpellCheckingInspection")
+
 package com.intolerance.tracker.data.csv
 
 import com.intolerance.tracker.data.local.entity.FodmapStep
 import com.intolerance.tracker.data.local.entity.FodmapTolerance
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -123,19 +124,19 @@ class DiaryCsvTest {
             }
         }
 
-        assertNotNull(mealFields)
-        assertEquals("1", mealFields!![0])
-        assertEquals("1717654320000", mealFields!![1])
-        val ingredients = DiaryCsvFormat.parseIngredientEntries(mealFields!![5])
+        val meals = requireNotNull(mealFields)
+        assertEquals("1", meals[0])
+        assertEquals("1717654320000", meals[1])
+        val ingredients = DiaryCsvFormat.parseIngredientEntries(meals[5])
         assertEquals("Apple", ingredients.single().name)
 
-        assertNotNull(outcomeFields)
-        assertEquals("2", outcomeFields!![0])
-        assertEquals("COMBINED", outcomeFields!![5])
+        val outcomes = requireNotNull(outcomeFields)
+        assertEquals("2", outcomes[0])
+        assertEquals("COMBINED", outcomes[5])
 
-        assertNotNull(fodmapFields)
-        assertEquals(FodmapStep.STEP1_RESTRICTION.name, fodmapFields!![0])
-        assertEquals(FodmapTolerance.TOLERATED.name, fodmapFields!![6])
+        val fodmap = requireNotNull(fodmapFields)
+        assertEquals(FodmapStep.STEP1_RESTRICTION.name, fodmap[0])
+        assertEquals(FodmapTolerance.TOLERATED.name, fodmap[6])
     }
 
     @Test

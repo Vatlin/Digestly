@@ -1,13 +1,13 @@
 # FODMAP Guide
 
-Local-only Android app to track meals by ingredient, log gas (1–10) and Bristol stool scale (1–7), run statistical correlation analysis (up to 24h delayed symptoms), and follow an evidence-based FODMAP 3-step protocol.
+Local-only Android app to track meals by ingredient, log gas (**1–3**) and Bristol stool scale (1–7), run local correlation analysis with **physiological min–max time bands**, and follow an evidence-based FODMAP 3-step protocol.
 
 ## Features
 
 - **Diary** — log meals with ingredients; combined or separate gas/Bristol entries
 - **FODMAP Advisor** — eligibility check, education hub, 3-step protocol with reintroduction challenges
-- **Ingredient database** — ~150 curated raw ingredients with FODMAP traffic-light estimates
-- **Analysis** — Top Suspects ranking (score, confidence, suspect ratio), onset histogram, trend charts
+- **Ingredient database** — ~180 curated raw ingredients with FODMAP traffic-light estimates
+- **Analysis** — Top Suspects ranking (score, confidence, suspect ratio), onset histogram, intensity trends; gas default band 3–12h; Bristol bands per stool type
 - **Export** — CSV and PDF via Android share sheet
 
 ## Requirements
@@ -41,6 +41,8 @@ powershell -ExecutionPolicy Bypass -File scripts/generate_ingredients.ps1
 - Hilt dependency injection
 - Vico charts for analysis visualizations
 - No network permission — fully offline
+
+AI assistants: see [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) and always-on rules in [`.cursor/rules/`](.cursor/rules/) (`core-constraints.mdc`, `workflow.mdc`).
 
 ## Medical disclaimer
 

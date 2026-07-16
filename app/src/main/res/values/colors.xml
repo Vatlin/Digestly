@@ -7,4 +7,6 @@
     <color name="brand_fluorescent_yellow">#FFD2FF28</color>
     <color name="ic_launcher_background">@color/brand_laurel_green</color>
     <color name="notification_icon_tint">#FFFFFFFF</color>
+    <color name="window_background_light">#FFFFFFFF</color>
+    <color name="window_background_dark">#FF000000</color>
 </resources>

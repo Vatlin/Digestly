@@ -16,8 +16,8 @@ android {
         applicationId = "com.intolerance.tracker"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -66,6 +66,7 @@ dependencies {
 
     implementation(libs.appcompat)
     implementation(libs.coreKtx)
+    implementation("androidx.core:core-splashscreen:1.0.1")
     implementation(libs.lifecycleRuntimeKtx)
     implementation(libs.activityCompose)
     implementation("androidx.compose.ui:ui")

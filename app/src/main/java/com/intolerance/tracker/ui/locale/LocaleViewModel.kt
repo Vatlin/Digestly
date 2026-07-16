@@ -14,18 +14,20 @@ import javax.inject.Inject
 class LocaleViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val ingredientRepository: IngredientRepository,
-    private val fodmapRepository: FodmapRepository,
-    private val activityRecreator: ActivityRecreator
+    private val fodmapRepository: FodmapRepository
 ) : ViewModel() {
     val appLanguage = settingsRepository.appLanguage
 
     fun setLanguage(language: AppLanguage) {
         viewModelScope.launch {
+            val current = settingsRepository.getAppLanguage()
+            if (current == language) {
+                return@launch
+            }
             settingsRepository.setAppLanguage(language)
+            AppLocaleState.language = language
             ingredientRepository.refreshBundledLocale(language)
             fodmapRepository.clearLocaleCache()
-            LocaleHelper.apply(language)
-            activityRecreator.recreate()
         }
     }
 }

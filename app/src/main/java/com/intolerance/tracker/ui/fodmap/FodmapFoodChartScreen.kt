@@ -17,22 +17,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
 import com.intolerance.tracker.ui.common.DisclaimerBanner
 import com.intolerance.tracker.ui.common.InfoCard
+import com.intolerance.tracker.ui.common.UiStateContent
 import com.intolerance.tracker.ui.theme.appSemanticColors
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -40,15 +40,10 @@ import com.intolerance.tracker.ui.theme.appSemanticColors
 fun FodmapFoodChartScreen(
     onBack: () -> Unit,
     onIngredientClick: (String) -> Unit,
-    viewModel: FodmapViewModel = hiltViewModel()
+    viewModel: FodmapFoodChartViewModel = hiltViewModel()
 ) {
-    var categories by remember { mutableStateOf<List<ResolvedFoodChartCategory>>(emptyList()) }
-    var selectedIndex by remember { mutableIntStateOf(0) }
-    val selected = categories.getOrNull(selectedIndex)
-
-    LaunchedEffect(Unit) {
-        categories = viewModel.loadResolvedFoodChart()
-    }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    var selectedIndex by rememberSaveable { mutableIntStateOf(0) }
 
     Scaffold(
         topBar = {
@@ -58,47 +53,53 @@ fun FodmapFoodChartScreen(
             )
         }
     ) { padding ->
-        val semantic = appSemanticColors()
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            item {
-                DisclaimerBanner(stringResource(R.string.food_chart_disclaimer))
-            }
-            item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    categories.forEachIndexed { index, category ->
-                        FilterChip(
-                            selected = selectedIndex == index,
-                            onClick = { selectedIndex = index },
-                            label = { Text("${category.emoji} ${category.label}") }
-                        )
+        UiStateContent(
+            state = state,
+            modifier = Modifier.fillMaxSize().padding(padding)
+        ) { categories, contentModifier ->
+            val selected = categories.getOrNull(selectedIndex.coerceIn(0, (categories.size - 1).coerceAtLeast(0)))
+            val semantic = appSemanticColors()
+            LazyColumn(
+                modifier = contentModifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                item {
+                    DisclaimerBanner(stringResource(R.string.food_chart_disclaimer))
+                }
+                item {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        categories.forEachIndexed { index, category ->
+                            FilterChip(
+                                selected = selectedIndex == index,
+                                onClick = { selectedIndex = index },
+                                label = { Text("${category.emoji} ${category.label}") }
+                            )
+                        }
                     }
                 }
-            }
-            selected?.let { category ->
-                item {
-                    FoodChartSection(
-                        title = stringResource(R.string.eat_freely),
-                        items = category.eatFreely,
-                        headerColor = semantic.success,
-                        onIngredientClick = onIngredientClick
-                    )
-                }
-                item {
-                    FoodChartSection(
-                        title = stringResource(R.string.avoid_completely),
-                        items = category.avoid,
-                        headerColor = semantic.danger,
-                        onIngredientClick = onIngredientClick
-                    )
+                selected?.let { category ->
+                    item {
+                        FoodChartSection(
+                            title = stringResource(R.string.eat_freely),
+                            items = category.eatFreely,
+                            headerColor = semantic.success,
+                            onIngredientClick = onIngredientClick
+                        )
+                    }
+                    item {
+                        FoodChartSection(
+                            title = stringResource(R.string.avoid_completely),
+                            items = category.avoid,
+                            headerColor = semantic.danger,
+                            onIngredientClick = onIngredientClick
+                        )
+                    }
                 }
             }
         }
@@ -129,4 +130,3 @@ private fun FoodChartSection(
         }
     }
 }
-

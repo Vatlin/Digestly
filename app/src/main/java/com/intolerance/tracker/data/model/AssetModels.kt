@@ -58,13 +58,6 @@ data class ChallengeDayAsset(
     val portion: String
 )
 
-data class EducationArticle(
-    val id: String,
-    val title: String,
-    val content: String,
-    val sources: List<String>
-)
-
 data class FoodChartItem(
     val ingredientId: String,
     val label: String? = null

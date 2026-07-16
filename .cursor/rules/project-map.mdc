@@ -1,0 +1,45 @@
+---
+description: package layout, architecture MVVM, Hilt modules, where to edit, common tasks, file index, StartupInitializer, AppNavHost
+alwaysApply: false
+---
+
+# Project map
+
+## Architecture
+Compose UI → Hilt ViewModel (StateFlow) → Repository → DAO / Assets / DataStore / Scheduler → Domain (pure Kotlin)
+
+Hilt: `DatabaseModule`, `DomainModule` (`CorrelationEngine`), `WorkerModule`.
+
+Root: `MainActivity` → `FodmapGuideThemeHost` → `FodmapGuideAppRoot` → `AppNavHost`.
+
+Startup: `StartupInitializer` (mutex, once per retained scope) → seed ingredients, locale refresh, FODMAP init, `calculateStartupPlan`, reminder reschedule.
+
+## Packages
+`data/` (csv, local, model, preferences, repository) · `domain/` (analysis, fodmap, model, startup) · `di/` · `notification/` · `worker/` · `ui/` (add, analysis, common, diary, export, fodmap, locale, more, navigation, organizer, startup, theme)
+
+## Key files
+- DB: `data/local/AppDatabase.kt` (v2)
+- Settings: `data/preferences/SettingsRepository.kt`
+- Repos: `DiaryRepository`, `AnalysisRepository`, `IngredientRepository`, `FodmapRepository`, `ExportRepository`, `ImportRepository`
+- Domain: `CorrelationEngine`, `AnalysisWindowDefaults`, `OnsetHistogramBinner`, `FodmapPhaseManager`, `GasSeverity`, `StartupPlan`
+- Nav: `Routes.kt`, `AppNavHost.kt`, `DeepLink.kt`, `AppRoot.kt`
+- UI shared: `ui/common/UiState.kt`, `ChartComponents.kt`
+
+## Rule index (when to consult the on-demand rules)
+- `core-constraints.mdc` / `workflow.mdc`: baseline safety, boundaries, and process.
+- `analysis-domain.mdc`: analysis time bands, suspect/confounding attribution, scoring & outputs.
+- `fodmap-domain.mdc`: phase gates, tolerances, subgroups, and challenge protocol.
+- `data-schema.mdc`: Room/DataStore/CSV contracts and bundled JSON shapes.
+- `navigation-notifications.mdc`: route/deep-link contracts plus reminder/notification scheduling wiring.
+
+## Common tasks
+| Task | Where |
+|------|--------|
+| Add screen | `Routes.kt`, `AppNavHost.kt`, screen + VM |
+| Analysis logic | `domain/analysis/*`, `AnalysisRepository` |
+| Bands UI | `AnalysisBandSettingsSection`, `SettingsRepository` |
+| FODMAP phases | `FodmapPhaseManager`, `FodmapRepository` |
+| Reminders | schedulers + `notification/` + `worker/` |
+| CSV | `DiaryCsvFormat`, Export/Import repos |
+| DB change | entities + `AppDatabase` + bump version |
+| Deep link | `DeepLink.kt`, `MainActivity`, helpers |

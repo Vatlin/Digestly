@@ -11,8 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.WindowCompat
 
 val AppShapes = Shapes(
@@ -77,6 +79,7 @@ private val DarkColorScheme = darkColorScheme(
     onErrorContainer = Color(0xFFFFDAD6)
 )
 
+@Suppress("SpellCheckingInspection")
 @Composable
 fun FodmapGuideTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -88,7 +91,11 @@ fun FodmapGuideTheme(
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
+            AppliedThemeState.resolvedDark = darkTheme
             val window = (view.context as Activity).window
+            val backgroundArgb = colorScheme.background.toArgb()
+            window.setBackgroundDrawable(backgroundArgb.toDrawable())
+            window.decorView.setBackgroundColor(backgroundArgb)
             WindowCompat.getInsetsController(window, view).apply {
                 isAppearanceLightStatusBars = !darkTheme
                 isAppearanceLightNavigationBars = !darkTheme

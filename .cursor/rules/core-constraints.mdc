@@ -1,0 +1,38 @@
+---
+description: Core FodmapGuide architecture, package boundaries, and safety constraints
+alwaysApply: true
+---
+
+# FodmapGuide Core Constraints
+
+## Non-negotiables
+- Offline-first only: no networking, HTTP clients, or INTERNET permission.
+- Stack only: Kotlin 2.2.10, Jetpack Compose, Hilt 2.60, Room 2.8.4 (KSP), Coroutines/Flow.
+- `domain/` must be Android-free and side-effect-free.
+
+## Change-location rules
+- Routes/deep links: `ui/navigation/Routes.kt`, `ui/navigation/AppNavHost.kt`, `ui/AppRoot.kt`, `ui/navigation/DeepLink.kt`, and `MainActivity.kt` via `DeepLink.parse(...)`.
+- Startup orchestration: `ui/startup/StartupInitializer.kt` (+ `StartupViewModel`) and pure decisions in `domain/startup/StartupPlan.kt`.
+- Reminders/schedulers: `DailyReminderScheduler`, `FodmapNotificationScheduler`, `notification/`, `worker/`.
+
+## Context safety
+- Validate before enum `valueOf()`; prefer `parseOrNull` / `fromStored`.
+- No `runBlocking` in production paths.
+- No new N+1 DAO loops — prefer bulk DAO APIs.
+- Prefer suspend + ViewModel StateFlow/UiState; no blocking calls in Compose.
+
+## Phase 3 package boundaries
+- `ui/<feature>/*`: Compose/UI state only — no DAOs, SQL, or scheduling orchestration.
+- `data/local/dao/*`: Room `@Dao` + SQL only — no Compose/UI types.
+- `data/repository/*`: orchestration only — no Compose UI types.
+- `domain/*`: pure Kotlin — no Android, Compose, Room, or Context.
+- Cross-feature: `ui/<A>/*` must not import `ui/<B>/*`; share via `domain/` or `ui/common/`.
+- Shared UI allowlist: `ui/common/*`, `ui/theme/*`, `ui/navigation/*`, `ui/locale/*`.
+
+## Sizing & naming
+- UI files ≤ 250 lines; non-UI core ≤ 350 lines; split when over.
+- `*ViewModel`: state/events only. `*Repository`: data + orchestration. `*Dao`: DB contract. `*Scheduler`/`*Worker`/`*Receiver`: platform/background only.
+
+## Errors & style
+- Prefer sealed `UiState` / `Result` (`Loading` / `Content` / `Error`); never guess error UI.
+- Catch/convert at repository → UI edge; do not swallow exceptions.

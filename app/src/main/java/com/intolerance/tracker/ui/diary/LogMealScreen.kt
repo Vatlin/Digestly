@@ -3,7 +3,6 @@ package com.intolerance.tracker.ui.diary
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -22,14 +21,14 @@ import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -37,9 +36,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -54,10 +51,13 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.data.local.entity.MealType
+import com.intolerance.tracker.ui.common.AppTimePickerDialog
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.FodmapLevelDot
 import com.intolerance.tracker.ui.common.IngredientCategories
 import com.intolerance.tracker.ui.common.LocalizedLabels
+import com.intolerance.tracker.ui.common.UiState
+import com.intolerance.tracker.ui.common.UiStateContent
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -68,18 +68,20 @@ import java.util.TimeZone
 @Composable
 fun LogMealScreen(
     onDone: () -> Unit,
+    isDuplicate: Boolean = false,
     viewModel: LogMealViewModel = hiltViewModel()
 ) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val screenState by viewModel.state.collectAsStateWithLifecycle()
+    val form = (screenState.form as? UiState.Content)?.value
     var showDatePicker by remember { mutableStateOf(false) }
     var showTimePicker by remember { mutableStateOf(false) }
 
     val dateFormat = remember { SimpleDateFormat("MMM d, yyyy", Locale.getDefault()) }
     val timeFormat = remember { SimpleDateFormat("HH:mm", Locale.getDefault()) }
 
-    if (showDatePicker) {
+    if (showDatePicker && form != null) {
         val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = state.occurredAt
+            initialSelectedDateMillis = form.occurredAt
         )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
@@ -88,7 +90,7 @@ fun LogMealScreen(
                     onClick = {
                         datePickerState.selectedDateMillis?.let { selectedDate ->
                             val cal = Calendar.getInstance().apply {
-                                timeInMillis = state.occurredAt
+                                timeInMillis = form.occurredAt
                                 val selected = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
                                     timeInMillis = selectedDate
                                 }
@@ -114,40 +116,23 @@ fun LogMealScreen(
         }
     }
 
-    if (showTimePicker) {
-        val cal = Calendar.getInstance().apply { timeInMillis = state.occurredAt }
-        val timePickerState = rememberTimePickerState(
+    if (showTimePicker && form != null) {
+        val cal = Calendar.getInstance().apply { timeInMillis = form.occurredAt }
+        AppTimePickerDialog(
+            title = stringResource(R.string.select_time),
             initialHour = cal.get(Calendar.HOUR_OF_DAY),
             initialMinute = cal.get(Calendar.MINUTE),
-            is24Hour = true
-        )
-        AlertDialog(
-            onDismissRequest = { showTimePicker = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        val updated = Calendar.getInstance().apply {
-                            timeInMillis = state.occurredAt
-                            set(Calendar.HOUR_OF_DAY, timePickerState.hour)
-                            set(Calendar.MINUTE, timePickerState.minute)
-                            set(Calendar.SECOND, 0)
-                            set(Calendar.MILLISECOND, 0)
-                        }
-                        viewModel.setOccurredAt(updated.timeInMillis)
-                        showTimePicker = false
-                    }
-                ) {
-                    Text(stringResource(R.string.ok))
+            onDismiss = { showTimePicker = false },
+            onConfirm = { hour, minute ->
+                val updated = Calendar.getInstance().apply {
+                    timeInMillis = form.occurredAt
+                    set(Calendar.HOUR_OF_DAY, hour)
+                    set(Calendar.MINUTE, minute)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = { showTimePicker = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
-            title = { Text(stringResource(R.string.select_time)) },
-            text = {
-                TimePicker(state = timePickerState)
+                viewModel.setOccurredAt(updated.timeInMillis)
+                showTimePicker = false
             }
         )
     }
@@ -156,12 +141,29 @@ fun LogMealScreen(
         topBar = {
             AppTopBar(
                 title = stringResource(
-                    if (state.isEditing) R.string.edit_meal_title else R.string.log_meal_title
-                )
+                    if (screenState.isEditing) R.string.edit_meal_title else R.string.log_meal_title
+                ),
+                actions = {
+                    if (isDuplicate && screenState.isEditing) {
+                        FilledIconButton(
+                            onClick = { viewModel.discardDuplicate(onDone) },
+                            colors = IconButtonDefaults.filledIconButtonColors(
+                                containerColor = MaterialTheme.colorScheme.error,
+                                contentColor = MaterialTheme.colorScheme.onError
+                            )
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = stringResource(R.string.cd_discard_duplicated_meal)
+                            )
+                        }
+                    }
+                }
             )
         },
         bottomBar = {
-            if (!state.isLoading) {
+            if (screenState.form is UiState.Content) {
+                val formState = (screenState.form as UiState.Content).value
                 Surface(tonalElevation = 2.dp) {
                     Column(
                         modifier = Modifier
@@ -171,14 +173,14 @@ fun LogMealScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         OutlinedTextField(
-                            value = state.notes,
+                            value = formState.notes,
                             onValueChange = viewModel::setNotes,
                             modifier = Modifier.fillMaxWidth(),
                             label = { Text(stringResource(R.string.notes_optional)) },
                             singleLine = true,
                             textStyle = MaterialTheme.typography.bodyMedium
                         )
-                        if (state.selectedIngredients.isEmpty()) {
+                        if (formState.selectedIngredients.isEmpty()) {
                             Text(
                                 text = stringResource(R.string.add_one_ingredient),
                                 style = MaterialTheme.typography.labelSmall,
@@ -188,11 +190,11 @@ fun LogMealScreen(
                         Button(
                             onClick = { viewModel.save(onDone) },
                             modifier = Modifier.fillMaxWidth(),
-                            enabled = state.selectedIngredients.isNotEmpty()
+                            enabled = formState.selectedIngredients.isNotEmpty()
                         ) {
                             Text(
                                 stringResource(
-                                    if (state.isEditing) R.string.save_changes else R.string.save_meal
+                                    if (screenState.isEditing) R.string.save_changes else R.string.save_meal
                                 )
                             )
                         }
@@ -201,18 +203,13 @@ fun LogMealScreen(
             }
         }
     ) { padding ->
-        if (state.isLoading) {
-            Box(
-                modifier = Modifier.fillMaxSize().padding(padding),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator()
-            }
-        } else {
+        UiStateContent(
+            state = screenState.form,
+            modifier = Modifier.fillMaxSize().padding(padding)
+        ) { formState, contentModifier ->
             Column(
-                modifier = Modifier
+                modifier = contentModifier
                     .fillMaxSize()
-                    .padding(padding)
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
@@ -221,13 +218,13 @@ fun LogMealScreen(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     CompactDateTimeField(
-                        value = dateFormat.format(Date(state.occurredAt)),
+                        value = dateFormat.format(Date(formState.occurredAt)),
                         onClick = { showDatePicker = true },
                         icon = Icons.Default.CalendarToday,
                         modifier = Modifier.weight(1f)
                     )
                     CompactDateTimeField(
-                        value = timeFormat.format(Date(state.occurredAt)),
+                        value = timeFormat.format(Date(formState.occurredAt)),
                         onClick = { showTimePicker = true },
                         icon = Icons.Default.Schedule,
                         modifier = Modifier.weight(1f)
@@ -239,7 +236,7 @@ fun LogMealScreen(
                 ) {
                     MealType.logMealOptions.forEach { type ->
                         FilterChip(
-                            selected = state.mealType == type,
+                            selected = formState.mealType == type,
                             onClick = { viewModel.setMealType(type) },
                             label = {
                                 Text(
@@ -251,7 +248,7 @@ fun LogMealScreen(
                         )
                     }
                 }
-                if (state.selectedIngredients.isEmpty()) {
+                if (formState.selectedIngredients.isEmpty()) {
                     Text(
                         text = stringResource(R.string.tap_ingredients_hint),
                         style = MaterialTheme.typography.labelLarge,
@@ -264,7 +261,7 @@ fun LogMealScreen(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        state.selectedIngredients.forEach { ingredient ->
+                        formState.selectedIngredients.forEach { ingredient ->
                             InputChip(
                                 selected = true,
                                 onClick = { viewModel.removeIngredient(ingredient.id) },
@@ -290,7 +287,7 @@ fun LogMealScreen(
                     }
                 }
                 OutlinedTextField(
-                    value = state.searchQuery,
+                    value = formState.searchQuery,
                     onValueChange = viewModel::search,
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.search_ingredients)) },
@@ -299,12 +296,12 @@ fun LogMealScreen(
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions()
                 )
-                if (state.favoriteLowIngredients.isNotEmpty()) {
+                if (formState.favoriteLowIngredients.isNotEmpty()) {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        state.favoriteLowIngredients.forEach { ingredient ->
+                        formState.favoriteLowIngredients.forEach { ingredient ->
                             FilterChip(
                                 selected = false,
                                 onClick = { viewModel.addIngredient(ingredient) },
@@ -323,8 +320,8 @@ fun LogMealScreen(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
-                    items(state.searchResults, key = { it.id }) { ingredient ->
-                        val selected = state.selectedIngredients.any { it.id == ingredient.id }
+                    items(formState.searchResults, key = { it.id }) { ingredient ->
+                        val selected = formState.selectedIngredients.any { it.id == ingredient.id }
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()

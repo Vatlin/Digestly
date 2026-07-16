@@ -1,0 +1,41 @@
+---
+description: routes, deep links, bottom bar, daily reminders, FODMAP notifications, WorkManager, AlarmManager, boot receiver
+alwaysApply: false
+---
+
+# Navigation & notifications
+
+## Bottom bar
+`diary` · `analysis` · `ingredients` · `fodmap` · `more`  
+`TopLevelRoute.Add` exists but is not in the bar (entered from Diary FAB).
+
+## Routes (constants in `Routes.kt`; wire in `AppNavHost.kt`)
+- Diary: `diary`, `add`, `log_meal`, `edit_meal/{mealId}`, `log_outcome`, `edit_outcome/{outcomeId}`
+- Analysis: `analysis`, `analysis/{ingredientId}/{outcomeType}`
+- Ingredients: `ingredients`, `ingredients/detail/{externalId}`, `ingredients/add_custom`
+- FODMAP: `fodmap`, `fodmap/onboarding`, `fodmap/education`, `fodmap/step1|step2|step3`, `fodmap/food_chart`
+- More: `more`, `settings`, `export`
+
+Root scaffold / deep-link navigation: `AppRoot.kt` (`FodmapGuideAppRoot`).
+
+## Deep links
+- Extras: `MainActivity.EXTRA_NAV_ROUTE`, optional `EXTRA_CHALLENGE_ID`
+- Parse: `DeepLink.parse(route, challengeId)` (pure; unit-tested) — called from `MainActivity.handleIntent()`
+- Consume + navigate in `FodmapGuideAppRoot`
+- Step 2 requires `challengeId > 0`
+- Helpers: `DeepLink.kt`, `RouteArgParsing.kt` (`parseOutcomeAnalysisTypeOrNull`)
+
+## Daily meal reminders
+`DailyReminderScheduler` → `DailyReminderWorker` → if no meal today → `NotificationHelper.showDailyMealReminder()`  
+User toggle/time: Settings / DataStore.
+
+## FODMAP reminders
+- `FodmapNotificationScheduler`: Step 1 days 14/21/28 (WorkManager); Step 2 challenge alarms
+- `FodmapChallengeAlarmReceiver`, `FodmapBootReceiver` (reschedule on boot/update)
+- `FodmapNotificationHelper` (channels + deep links), `FodmapReminderTime` (08:00 local)
+- Worker: `FodmapReminderWorker`
+
+Manifest: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `WAKE_LOCK`.
+
+## Tests
+`DeepLinkParserTest`, `FodmapReminderTimeTest`

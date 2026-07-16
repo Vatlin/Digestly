@@ -14,16 +14,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimePicker
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,7 +37,9 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
+import com.intolerance.tracker.domain.analysis.TimeBand
 import com.intolerance.tracker.domain.model.GasSeverity
+import com.intolerance.tracker.ui.common.AppTimePickerDialog
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
 import com.intolerance.tracker.ui.common.BRISTOL_SLIDER_STEPS
@@ -56,12 +53,10 @@ import java.util.Calendar
 import java.util.Locale
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    var window by rememberSaveable { mutableIntStateOf(24) }
     var gas by rememberSaveable { mutableIntStateOf(GasSeverity.DEFAULT_THRESHOLD) }
     var bristol by rememberSaveable { mutableIntStateOf(5) }
     var showTimePicker by rememberSaveable { mutableStateOf(false) }
@@ -70,6 +65,8 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMo
     val dailyRemindersEnabled by viewModel.dailyRemindersEnabled.collectAsStateWithLifecycle()
     val dailyReminderHour by viewModel.dailyReminderHour.collectAsStateWithLifecycle()
     val dailyReminderMinute by viewModel.dailyReminderMinute.collectAsStateWithLifecycle()
+    val gasBand by viewModel.gasBand.collectAsStateWithLifecycle()
+    val bristolBands by viewModel.bristolBands.collectAsStateWithLifecycle()
 
     val timeFormat = remember { SimpleDateFormat("HH:mm", Locale.getDefault()) }
     val formattedReminderTime = remember(dailyReminderHour, dailyReminderMinute) {
@@ -110,37 +107,19 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMo
     }
 
     LaunchedEffect(Unit) {
-        window = viewModel.loadWindow()
         gas = viewModel.loadGasThreshold()
         bristol = viewModel.loadBristolThreshold()
     }
 
     if (showTimePicker) {
-        val timePickerState = rememberTimePickerState(
+        AppTimePickerDialog(
+            title = stringResource(R.string.daily_reminder_time_label),
             initialHour = dailyReminderHour,
             initialMinute = dailyReminderMinute,
-            is24Hour = true
-        )
-        AlertDialog(
-            onDismissRequest = { showTimePicker = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        viewModel.setDailyReminderTime(timePickerState.hour, timePickerState.minute)
-                        showTimePicker = false
-                    }
-                ) {
-                    Text(stringResource(R.string.ok))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showTimePicker = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
-            title = { Text(stringResource(R.string.daily_reminder_time_label)) },
-            text = {
-                TimePicker(state = timePickerState)
+            onDismiss = { showTimePicker = false },
+            onConfirm = { hour, minute ->
+                viewModel.setDailyReminderTime(hour, minute)
+                showTimePicker = false
             }
         )
     }
@@ -204,15 +183,33 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMo
                     color = MaterialTheme.colorScheme.error
                 )
             }
-            Text(stringResource(R.string.analysis_window, window))
-            Slider(
-                value = window.toFloat(),
-                onValueChange = {
-                    window = it.toInt()
-                    scope.launch { viewModel.saveWindow(window) }
+            AnalysisBandSettingsSection(
+                gasMinHours = gasBand.minHours,
+                gasMaxHours = gasBand.maxHours,
+                bristolBands = bristolBands,
+                onGasMinChange = { min ->
+                    scope.launch {
+                        viewModel.saveGasBand(TimeBand(min, gasBand.maxHours.coerceAtLeast(min + 1)))
+                    }
                 },
-                valueRange = 1f..24f,
-                steps = 22
+                onGasMaxChange = { max ->
+                    scope.launch {
+                        viewModel.saveGasBand(TimeBand(gasBand.minHours, max.coerceAtLeast(gasBand.minHours + 1)))
+                    }
+                },
+                onBristolMinChange = { type, min ->
+                    val band = bristolBands[type]
+                    scope.launch {
+                        viewModel.saveBristolBand(type, TimeBand(min, band.maxHours.coerceAtLeast(min + 1)))
+                    }
+                },
+                onBristolMaxChange = { type, max ->
+                    val band = bristolBands[type]
+                    scope.launch {
+                        viewModel.saveBristolBand(type, TimeBand(band.minHours, max.coerceAtLeast(band.minHours + 1)))
+                    }
+                },
+                onResetClick = { viewModel.resetAnalysisSettings() }
             )
             Text(stringResource(R.string.symptom_threshold_label), style = MaterialTheme.typography.labelLarge)
             Text(

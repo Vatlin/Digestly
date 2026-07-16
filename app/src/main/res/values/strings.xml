@@ -38,6 +38,19 @@
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="analysis_window">Analysis window: %1$dh</string>
+    <string name="analysis_reset_settings">Reset analysis settings to defaults</string>
+    <string name="analysis_reset_confirm_title">Reset analysis settings?</string>
+    <string name="analysis_reset_confirm_message">Restore all analysis windows and thresholds to recommended values.</string>
+    <string name="analysis_gas_window_title">Gas analysis window</string>
+    <string name="analysis_gas_window_hint">Symptoms usually appear several hours after eating when food reaches the colon. The minimum filters immediate reflex gas.</string>
+    <string name="analysis_gas_min_hours">Minimum delay: %1$dh</string>
+    <string name="analysis_gas_max_hours">Maximum delay: %1$dh</string>
+    <string name="analysis_window_band">Active band: %1$d–%2$dh after meal</string>
+    <string name="analysis_bristol_windows_title">Bristol windows by stool type</string>
+    <string name="analysis_bristol_type_window">Type %1$d: %2$d–%3$dh</string>
+    <string name="analysis_confounding_count">Confounding exposures: %1$d</string>
+    <string name="analysis_window_band_summary">%1$d–%2$dh after meal</string>
+    <string name="analysis_bristol_window_summary">Varies by Bristol type (e.g. type 7: 1–12h)</string>
     <string name="symptom_threshold_label">Count as symptom when logged at or above</string>
     <string name="symptom_threshold_hint">Analysis flags meals linked to symptom logs at this level or higher.</string>
     <string name="gas_threshold_title">Gas symptom threshold</string>
@@ -51,6 +64,8 @@
     <string name="diary_empty_body">Use the + button above to log meals or symptoms.</string>
     <string name="no_ingredients">No ingredients</string>
     <string name="cd_edit_meal">Edit meal</string>
+    <string name="cd_copy_meal">Copy meal</string>
+    <string name="cd_discard_duplicated_meal">Discard duplicated meal</string>
     <string name="cd_edit_symptoms">Edit symptoms</string>
     <string name="cd_delete_entry">Delete entry</string>
     <string name="cd_add_entry">Add entry</string>
@@ -117,7 +132,6 @@
     <string name="trend_range_all">All</string>
     <string name="loading_trend">Loading trend data…</string>
     <string name="no_trend_data">No trend data yet.</string>
-    <string name="gas_trend_hint">Average severity per week (1 = Minimum, 3 = Excessive)</string>
     <string name="top_suspects_for">TOP SUSPECTS FOR %1$s</string>
     <string name="update">UPDATE</string>
     <string name="sort_scores">SCORES</string>
@@ -236,6 +250,7 @@
     <string name="category_label">Category</string>
     <string name="add_ingredient_button">Add ingredient</string>
     <string name="loading">Loading…</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
     <string name="ingredient_not_found">Ingredient not found.</string>
     <string name="category_prefix">Category: %1$s</string>
     <string name="groups_prefix">Groups: %1$s</string>

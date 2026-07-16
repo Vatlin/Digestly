@@ -39,7 +39,7 @@
 
             android:exported="true"
 
-            android:theme="@style/Theme.FodmapGuide">
+            android:theme="@style/Theme.FodmapGuide.Starting">
 
             <intent-filter>
 

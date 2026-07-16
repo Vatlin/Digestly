@@ -1,7 +1,7 @@
 # Analysis Feature
 
 ## Entry points
-- `AnalysisScreen.kt`: suspects list, weekly auto trend chart, filters
+- `AnalysisScreen.kt`: suspects list, daily auto trend chart, filters
 - `AnalysisViewModel.kt`: `AnalysisUiState`, diary-driven auto-refresh
 - `AnalysisDetailScreen.kt`: per-ingredient summary
 - `AnalysisViewModel.kt` (detail VM): `AnalysisDetailState`, diary-driven reload
@@ -11,7 +11,7 @@ Compose UI → `AnalysisViewModel` → `AnalysisRepository` → `CorrelationEngi
 
 ## Key invariants
 - `OutcomeAnalysisType` lives in `domain/analysis/`; parse via `parseOrNull` at nav boundaries.
-- Weekly intensity trend is auto-scoped from earliest/latest outcomes (min 2 weeks).
+- Daily intensity trend is auto-scoped from earliest/latest outcomes (min 14 days).
 - Analysis window + thresholds come from `SettingsRepository`.
 - Diary changes debounce-refresh suspects and trends via `DiaryRepository` flows.
 

@@ -15,3 +15,9 @@
 debug-*.log
 .cursor/debug-*.log
 app/build/
+
+# Local research scrapes (not product source)
+.firecrawl/
+
+# Local reference books / research extracts (copyrighted)
+Docs/

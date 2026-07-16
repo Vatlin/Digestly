@@ -152,12 +152,10 @@ fun FodmapHubScreen(
                 }
             }
             Spacer(modifier = Modifier.height(screenGap))
-            Button(onClick = onFoodChart, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.food_chart_button))
-            }
-            Button(onClick = onEducation, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.education_hub))
-            }
+            FodmapHubQuickAccessRow(
+                onFoodChart = onFoodChart,
+                onEducation = onEducation
+            )
             when (state.currentStep) {
                 FodmapStep.NOT_STARTED, FodmapStep.FIRST_LINE, FodmapStep.STEP1_RESTRICTION -> {}
                 FodmapStep.STEP2_REINTRODUCTION -> OutlinedButton(onClick = onStep2, modifier = Modifier.fillMaxWidth()) {

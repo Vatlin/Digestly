@@ -10,6 +10,7 @@ import com.intolerance.tracker.data.local.entity.IngredientEntity
 import com.intolerance.tracker.data.repository.DiaryRepository
 import com.intolerance.tracker.data.repository.IngredientRepository
 import com.intolerance.tracker.domain.model.GasSeverity
+import com.intolerance.tracker.ui.common.UiState
 import com.intolerance.tracker.ui.common.snapBristolSliderValue
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,9 +20,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @Immutable
-data class LogMealState(
-    val mealId: Long? = null,
-    val isLoading: Boolean = false,
+data class LogMealFormState(
     val mealType: MealType = MealType.LUNCH,
     val occurredAt: Long = System.currentTimeMillis(),
     val searchQuery: String = "",
@@ -29,18 +28,29 @@ data class LogMealState(
     val selectedIngredients: List<IngredientEntity> = emptyList(),
     val notes: String = "",
     val favoriteLowIngredients: List<IngredientEntity> = emptyList()
+)
+
+@Immutable
+data class LogMealState(
+    val mealId: Long? = null,
+    val form: UiState<LogMealFormState> = UiState.Content(LogMealFormState())
 ) {
     val isEditing: Boolean get() = mealId != null
 }
 
 @Immutable
-data class LogOutcomeState(
-    val outcomeId: Long? = null,
+data class LogOutcomeFormState(
     val occurredAt: Long = System.currentTimeMillis(),
     val logMode: OutcomeLogMode = OutcomeLogMode.COMBINED,
     val gasLevel: Int = GasSeverity.DEFAULT_LEVEL,
     val bristolType: Int = 4,
     val notes: String = ""
+)
+
+@Immutable
+data class LogOutcomeState(
+    val outcomeId: Long? = null,
+    val form: UiState<LogOutcomeFormState> = UiState.Content(LogOutcomeFormState())
 ) {
     val isEditing: Boolean get() = outcomeId != null
 }
@@ -53,7 +63,12 @@ class LogMealViewModel @Inject constructor(
 ) : ViewModel() {
     private val editMealId: Long? = savedStateHandle.get<Long>("mealId")?.takeIf { it > 0L }
 
-    private val _state = MutableStateFlow(LogMealState(mealId = editMealId))
+    private val _state = MutableStateFlow(
+        LogMealState(
+            mealId = editMealId,
+            form = if (editMealId != null) UiState.Loading else UiState.Content(LogMealFormState())
+        )
+    )
     val state = _state.asStateFlow()
 
     init {
@@ -62,36 +77,57 @@ class LogMealViewModel @Inject constructor(
         editMealId?.let { loadExistingMeal(it) }
     }
 
+    private fun updateForm(block: (LogMealFormState) -> LogMealFormState) {
+        _state.update { current ->
+            when (val form = current.form) {
+                is UiState.Content -> current.copy(form = UiState.Content(block(form.value)))
+                else -> current
+            }
+        }
+    }
+
     private fun loadFavoriteLow() {
         viewModelScope.launch {
             val favorites = ingredientRepository.getLowFavorites()
-            _state.update { it.copy(favoriteLowIngredients = favorites) }
+            updateForm { it.copy(favoriteLowIngredients = favorites) }
         }
     }
 
     private fun loadExistingMeal(mealId: Long) {
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true) }
-            val (meal, ingredients) = diaryRepository.getMealForEdit(mealId)
-            _state.update {
-                it.copy(
-                    isLoading = false,
-                    mealId = mealId,
-                    mealType = MealType.fromStored(meal.mealType),
-                    occurredAt = meal.occurredAt,
-                    notes = meal.notes,
-                    selectedIngredients = ingredients
-                )
+            _state.update { it.copy(form = UiState.Loading) }
+            runCatching {
+                diaryRepository.getMealForEdit(mealId)
+            }.onSuccess { (meal, ingredients) ->
+                _state.update {
+                    it.copy(
+                        mealId = mealId,
+                        form = UiState.Content(
+                            LogMealFormState(
+                                mealType = MealType.fromStored(meal.mealType),
+                                occurredAt = meal.occurredAt,
+                                notes = meal.notes,
+                                selectedIngredients = ingredients,
+                                favoriteLowIngredients = (it.form as? UiState.Content)?.value
+                                    ?.favoriteLowIngredients.orEmpty()
+                            )
+                        )
+                    )
+                }
+            }.onFailure { error ->
+                _state.update {
+                    it.copy(form = UiState.Error(error.message.orEmpty()))
+                }
             }
         }
     }
 
-    fun setMealType(type: MealType) = _state.update { it.copy(mealType = type) }
-    fun setNotes(notes: String) = _state.update { it.copy(notes = notes) }
-    fun setOccurredAt(timestamp: Long) = _state.update { it.copy(occurredAt = timestamp) }
+    fun setMealType(type: MealType) = updateForm { it.copy(mealType = type) }
+    fun setNotes(notes: String) = updateForm { it.copy(notes = notes) }
+    fun setOccurredAt(timestamp: Long) = updateForm { it.copy(occurredAt = timestamp) }
 
     fun search(query: String) {
-        _state.update { it.copy(searchQuery = query) }
+        updateForm { it.copy(searchQuery = query) }
         viewModelScope.launch {
             val results = ingredientRepository.searchFiltered(
                 query = query,
@@ -100,8 +136,9 @@ class LogMealViewModel @Inject constructor(
                 limit = 100
             )
             _state.update { current ->
-                if (current.searchQuery == query) {
-                    current.copy(searchResults = results)
+                val form = current.form as? UiState.Content ?: return@update current
+                if (form.value.searchQuery == query) {
+                    current.copy(form = UiState.Content(form.value.copy(searchResults = results)))
                 } else {
                     current
                 }
@@ -110,18 +147,15 @@ class LogMealViewModel @Inject constructor(
     }
 
     fun addIngredient(ingredient: IngredientEntity) {
-        val added = _state.value.selectedIngredients.none { it.id == ingredient.id }
-        _state.update { current ->
-            if (!added) return@update current
-            current.copy(selectedIngredients = current.selectedIngredients + ingredient)
-        }
-        if (added) {
-            search("")
-        }
+        val form = (_state.value.form as? UiState.Content)?.value ?: return
+        val added = form.selectedIngredients.none { it.id == ingredient.id }
+        if (!added) return
+        updateForm { it.copy(selectedIngredients = it.selectedIngredients + ingredient) }
+        search("")
     }
 
     fun removeIngredient(ingredientId: Long) {
-        _state.update { current ->
+        updateForm { current ->
             current.copy(
                 selectedIngredients = current.selectedIngredients.filter { it.id != ingredientId }
             )
@@ -131,23 +165,32 @@ class LogMealViewModel @Inject constructor(
     fun save(onDone: () -> Unit) {
         viewModelScope.launch {
             val current = _state.value
-            val ingredientIds = current.selectedIngredients.map { it.id }
+            val form = (current.form as? UiState.Content)?.value ?: return@launch
+            val ingredientIds = form.selectedIngredients.map { it.id }
             if (current.isEditing) {
                 diaryRepository.updateMeal(
                     mealId = current.mealId!!,
-                    occurredAt = current.occurredAt,
-                    mealType = current.mealType,
+                    occurredAt = form.occurredAt,
+                    mealType = form.mealType,
                     ingredientIds = ingredientIds,
-                    notes = current.notes
+                    notes = form.notes
                 )
             } else {
                 diaryRepository.logMeal(
-                    occurredAt = current.occurredAt,
-                    mealType = current.mealType,
+                    occurredAt = form.occurredAt,
+                    mealType = form.mealType,
                     ingredientIds = ingredientIds,
-                    notes = current.notes
+                    notes = form.notes
                 )
             }
+            onDone()
+        }
+    }
+
+    fun discardDuplicate(onDone: () -> Unit) {
+        viewModelScope.launch {
+            val mealId = _state.value.mealId ?: return@launch
+            diaryRepository.deleteMeal(mealId)
             onDone()
         }
     }
@@ -160,63 +203,90 @@ class LogOutcomeViewModel @Inject constructor(
 ) : ViewModel() {
     private val editOutcomeId: Long? = savedStateHandle.get<Long>("outcomeId")?.takeIf { it > 0L }
 
-    private val _state = MutableStateFlow(LogOutcomeState(outcomeId = editOutcomeId))
+    private val _state = MutableStateFlow(
+        LogOutcomeState(
+            outcomeId = editOutcomeId,
+            form = if (editOutcomeId != null) UiState.Loading else UiState.Content(LogOutcomeFormState())
+        )
+    )
     val state = _state.asStateFlow()
 
     init {
         editOutcomeId?.let { loadExistingOutcome(it) }
     }
 
-    private fun loadExistingOutcome(outcomeId: Long) {
-        viewModelScope.launch {
-            val outcome = diaryRepository.getOutcomeForEdit(outcomeId)
-            val mode = OutcomeLogMode.valueOf(outcome.logMode)
-            _state.update {
-                it.copy(
-                    outcomeId = outcomeId,
-                    occurredAt = outcome.occurredAt,
-                    logMode = mode,
-                    gasLevel = outcome.gasLevel ?: GasSeverity.DEFAULT_LEVEL,
-                    bristolType = outcome.bristolType ?: 4,
-                    notes = outcome.notes
-                )
+    private fun updateForm(block: (LogOutcomeFormState) -> LogOutcomeFormState) {
+        _state.update { current ->
+            when (val form = current.form) {
+                is UiState.Content -> current.copy(form = UiState.Content(block(form.value)))
+                else -> current
             }
         }
     }
 
-    fun setMode(mode: OutcomeLogMode) = _state.update { it.copy(logMode = mode) }
-    fun setOccurredAt(timestamp: Long) = _state.update { it.copy(occurredAt = timestamp) }
-    fun setGas(level: Int) = _state.update { it.copy(gasLevel = level.coerceIn(GasSeverity.MIN, GasSeverity.MAX)) }
-    fun setBristol(value: Float) = _state.update { it.copy(bristolType = snapBristolSliderValue(value)) }
-    fun setNotes(notes: String) = _state.update { it.copy(notes = notes) }
+    private fun loadExistingOutcome(outcomeId: Long) {
+        viewModelScope.launch {
+            _state.update { it.copy(form = UiState.Loading) }
+            runCatching {
+                diaryRepository.getOutcomeForEdit(outcomeId)
+            }.onSuccess { outcome ->
+                val mode = OutcomeLogMode.valueOf(outcome.logMode)
+                _state.update {
+                    it.copy(
+                        outcomeId = outcomeId,
+                        form = UiState.Content(
+                            LogOutcomeFormState(
+                                occurredAt = outcome.occurredAt,
+                                logMode = mode,
+                                gasLevel = outcome.gasLevel ?: GasSeverity.DEFAULT_LEVEL,
+                                bristolType = outcome.bristolType ?: 4,
+                                notes = outcome.notes
+                            )
+                        )
+                    )
+                }
+            }.onFailure { error ->
+                _state.update {
+                    it.copy(form = UiState.Error(error.message.orEmpty()))
+                }
+            }
+        }
+    }
+
+    fun setMode(mode: OutcomeLogMode) = updateForm { it.copy(logMode = mode) }
+    fun setOccurredAt(timestamp: Long) = updateForm { it.copy(occurredAt = timestamp) }
+    fun setGas(level: Int) = updateForm { it.copy(gasLevel = level.coerceIn(GasSeverity.MIN, GasSeverity.MAX)) }
+    fun setBristol(value: Float) = updateForm { it.copy(bristolType = snapBristolSliderValue(value)) }
+    fun setNotes(notes: String) = updateForm { it.copy(notes = notes) }
 
     fun save(onDone: () -> Unit) {
         viewModelScope.launch {
             val current = _state.value
-            val gas = when (current.logMode) {
+            val form = (current.form as? UiState.Content)?.value ?: return@launch
+            val gas = when (form.logMode) {
                 OutcomeLogMode.BRISTOL_ONLY -> null
-                else -> current.gasLevel
+                else -> form.gasLevel
             }
-            val bristol = when (current.logMode) {
+            val bristol = when (form.logMode) {
                 OutcomeLogMode.GAS_ONLY -> null
-                else -> current.bristolType
+                else -> form.bristolType
             }
             if (current.isEditing) {
                 diaryRepository.updateOutcome(
                     outcomeId = current.outcomeId!!,
-                    occurredAt = current.occurredAt,
+                    occurredAt = form.occurredAt,
                     gasLevel = gas,
                     bristolType = bristol,
-                    logMode = current.logMode,
-                    notes = current.notes
+                    logMode = form.logMode,
+                    notes = form.notes
                 )
             } else {
                 diaryRepository.logOutcome(
-                    occurredAt = current.occurredAt,
+                    occurredAt = form.occurredAt,
                     gasLevel = gas,
                     bristolType = bristol,
-                    logMode = current.logMode,
-                    notes = current.notes
+                    logMode = form.logMode,
+                    notes = form.notes
                 )
             }
             onDone()

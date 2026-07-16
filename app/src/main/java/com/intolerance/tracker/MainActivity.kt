@@ -2,11 +2,15 @@ package com.intolerance.tracker
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.locale.ActivityRecreator
+import com.intolerance.tracker.ui.theme.AppliedThemeState
 import com.intolerance.tracker.ui.theme.FodmapGuideThemeHost
 import com.intolerance.tracker.ui.navigation.DeepLink
 import dagger.hilt.android.AndroidEntryPoint
@@ -18,17 +22,55 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var activityRecreator: ActivityRecreator
 
     private val deepLink = mutableStateOf<DeepLink?>(null)
+    private var keepSplashOnScreen = true
+
+    private fun isDarkAppearance(): Boolean = AppliedThemeState.resolvedDark
+
+    private fun applyOpaqueWindowBackground() {
+        val backgroundRes = if (isDarkAppearance()) {
+            R.color.window_background_dark
+        } else {
+            R.color.window_background_light
+        }
+        window.setBackgroundDrawableResource(backgroundRes)
+        window.decorView.setBackgroundResource(backgroundRes)
+    }
+
+    private fun enableAppEdgeToEdge() {
+        if (isDarkAppearance()) {
+            enableEdgeToEdge(
+                statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+                navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+            )
+        } else {
+            enableEdgeToEdge(
+                statusBarStyle = SystemBarStyle.light(
+                    android.graphics.Color.TRANSPARENT,
+                    android.graphics.Color.TRANSPARENT
+                ),
+                navigationBarStyle = SystemBarStyle.light(
+                    android.graphics.Color.TRANSPARENT,
+                    android.graphics.Color.TRANSPARENT
+                )
+            )
+        }
+        applyOpaqueWindowBackground()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen().setKeepOnScreenCondition { keepSplashOnScreen }
         super.onCreate(savedInstanceState)
         activityRecreator.register(this)
-        enableEdgeToEdge()
+        enableAppEdgeToEdge()
         handleIntent(intent)
         setContent {
             FodmapGuideThemeHost(
                 deepLink = deepLink.value,
                 onDeepLinkConsumed = {
                     deepLink.value = null
+                },
+                onContentReady = {
+                    keepSplashOnScreen = false
                 }
             )
         }

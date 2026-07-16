@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
+import com.intolerance.tracker.domain.analysis.OnsetHistogramBinner
 import com.intolerance.tracker.domain.analysis.OutcomeAnalysisType
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
@@ -29,6 +30,7 @@ import com.intolerance.tracker.ui.common.InfoCard
 import com.intolerance.tracker.ui.common.LocalizedLabels
 import com.intolerance.tracker.ui.common.SafeColumnChart
 import com.intolerance.tracker.ui.common.SafeStackedColumnChart
+import com.intolerance.tracker.ui.common.UiStateContent
 import com.intolerance.tracker.ui.theme.appSemanticColors
 import kotlin.math.roundToInt
 
@@ -55,30 +57,44 @@ fun AnalysisDetailScreen(
             )
         }
     ) { padding ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            item {
-                InfoCard(title = stringResource(R.string.summary_card_title)) {
-                    val suspect = state.suspect
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        UiStateContent(
+            state = state,
+            modifier = Modifier.fillMaxSize().padding(padding)
+        ) { content, contentModifier ->
+            LazyColumn(
+                modifier = contentModifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                item {
+                    InfoCard(title = stringResource(R.string.summary_card_title)) {
+                        val suspect = content.suspect
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SummaryRow(
                             stringResource(R.string.summary_item),
-                            state.ingredientName
+                            content.ingredientName
                         )
                         SummaryRow(
                             stringResource(R.string.summary_outcome),
-                            LocalizedLabels.outcomeAnalysisType(state.outcomeType)
+                            LocalizedLabels.outcomeAnalysisType(content.outcomeType)
                         )
                         SummaryRow(
                             stringResource(R.string.summary_intensity),
-                            state.intensityLabel
+                            content.intensityLabel
                         )
                         SummaryRow(
                             stringResource(R.string.summary_analysis),
-                            stringResource(R.string.summary_hours_format, state.windowHours)
+                            when (content.outcomeType) {
+                                OutcomeAnalysisType.GAS -> content.gasBand?.let {
+                                    stringResource(
+                                        R.string.analysis_window_band_summary,
+                                        it.minHours,
+                                        it.maxHours
+                                    )
+                                } ?: content.windowLabel
+                                OutcomeAnalysisType.BRISTOL ->
+                                    stringResource(R.string.analysis_bristol_window_summary)
+                            }
                         )
                         if (suspect != null) {
                             SummaryRow(
@@ -119,29 +135,49 @@ fun AnalysisDetailScreen(
                                     stringResource(R.string.outcome_appears_hours, hours)
                                 )
                             }
+                            if (suspect.confoundingCount > 0) {
+                                Text(
+                                    stringResource(
+                                        R.string.analysis_confounding_count,
+                                        suspect.confoundingCount
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
                 }
-            }
+                }
 
             item {
                 InfoCard(title = stringResource(R.string.analysis_detail_settings_title)) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SummaryRow(
                             stringResource(R.string.analysis_settings_window),
-                            stringResource(R.string.summary_hours_format, state.windowHours)
+                            when (content.outcomeType) {
+                                OutcomeAnalysisType.GAS -> content.gasBand?.let {
+                                    stringResource(
+                                        R.string.analysis_window_band_summary,
+                                        it.minHours,
+                                        it.maxHours
+                                    )
+                                }.orEmpty()
+                                OutcomeAnalysisType.BRISTOL ->
+                                    stringResource(R.string.analysis_bristol_window_summary)
+                            }
                         )
                         SummaryRow(
                             stringResource(R.string.analysis_settings_threshold),
-                            state.intensityLabel
+                            content.intensityLabel
                         )
                         SummaryRow(
                             stringResource(R.string.analysis_settings_total_meals),
-                            state.totalMealsWithIngredient.toString()
+                            content.totalMealsWithIngredient.toString()
                         )
                         SummaryRow(
                             stringResource(R.string.analysis_settings_excluded),
-                            stringResource(R.string.analysis_settings_excluded_value, state.excludedCount)
+                            stringResource(R.string.analysis_settings_excluded_value, content.excludedCount)
                         )
                     }
                 }
@@ -151,10 +187,10 @@ fun AnalysisDetailScreen(
                 InfoCard(
                     title = stringResource(
                         R.string.baseline_title,
-                        state.ingredientName
+                        content.ingredientName
                     )
                 ) {
-                    val baseline = state.baseline
+                    val baseline = content.baseline
                     if (baseline == null) {
                         Text(
                             stringResource(R.string.baseline_not_enough_data),
@@ -164,11 +200,11 @@ fun AnalysisDetailScreen(
                         BaselineComparisonRow(
                             withLabel = stringResource(
                                 R.string.baseline_with,
-                                state.ingredientName
+                                content.ingredientName
                             ),
                             withoutLabel = stringResource(
                                 R.string.baseline_without,
-                                state.ingredientName
+                                content.ingredientName
                             ),
                             withRatePercent = (baseline.withSymptomRate * 100).roundToInt(),
                             withoutRatePercent = (baseline.withoutSymptomRate * 100).roundToInt()
@@ -182,8 +218,8 @@ fun AnalysisDetailScreen(
                         Text(
                             stringResource(
                                 R.string.baseline_rate_hint,
-                                LocalizedLabels.outcomeAnalysisType(state.outcomeType),
-                                state.intensityLabel
+                                LocalizedLabels.outcomeAnalysisType(content.outcomeType),
+                                content.intensityLabel
                             ),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -197,12 +233,12 @@ fun AnalysisDetailScreen(
                 InfoCard(
                     title = stringResource(
                         R.string.onset_title,
-                        LocalizedLabels.outcomeAnalysisType(state.outcomeType),
-                        state.ingredientName.uppercase()
+                        LocalizedLabels.outcomeAnalysisType(content.outcomeType),
+                        content.ingredientName.uppercase()
                     )
                 ) {
-                    val histogram = state.suspect?.onsetHistogram.orEmpty()
-                    val hourLabels = histogram.indices.map { "${it}h" }
+                    val histogram = content.suspect?.onsetHistogram.orEmpty()
+                    val hourLabels = OnsetHistogramBinner.binLabels()
                     SafeColumnChart(
                         values = histogram.map { it.toFloat() },
                         xLabels = hourLabels,
@@ -215,7 +251,7 @@ fun AnalysisDetailScreen(
 
             item {
                 InfoCard(title = stringResource(R.string.suspect_clear_trend_title)) {
-                    val trend = state.suspectClearTrend
+                    val trend = content.suspectClearTrend
                     SafeStackedColumnChart(
                         suspectValues = trend.map { it.suspectCount.toFloat() },
                         clearValues = trend.map { it.clearCount.toFloat() },
@@ -232,6 +268,7 @@ fun AnalysisDetailScreen(
                 }
             }
         }
+    }
     }
 }
 

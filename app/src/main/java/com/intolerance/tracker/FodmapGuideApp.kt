@@ -4,13 +4,11 @@ import android.app.Application
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.intolerance.tracker.data.preferences.SettingsRepository
-import com.intolerance.tracker.ui.locale.ActivityRecreator
-import com.intolerance.tracker.ui.locale.LocaleHelper
+import com.intolerance.tracker.ui.locale.AppLocaleState
+import com.intolerance.tracker.ui.theme.applyThemeMode
 import dagger.hilt.android.HiltAndroidApp
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -22,18 +20,15 @@ class FodmapGuideApp : Application(), Configuration.Provider {
     @Inject
     lateinit var settingsRepository: SettingsRepository
 
-    @Inject
-    lateinit var activityRecreator: ActivityRecreator
-
-    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-
     override fun onCreate() {
         super.onCreate()
-        // Apply locale asynchronously to avoid blocking Application.onCreate.
-        appScope.launch {
+        // Apply stored theme and locale before the first activity so cold start
+        // does not briefly render with system-night resources.
+        runBlocking {
+            val theme = settingsRepository.themeMode.first()
             val language = settingsRepository.getAppLanguage()
-            LocaleHelper.apply(language)
-            activityRecreator.recreate()
+            applyThemeMode(theme, this@FodmapGuideApp)
+            AppLocaleState.language = language
         }
     }
 

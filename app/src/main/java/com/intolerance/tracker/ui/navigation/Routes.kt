@@ -29,7 +29,7 @@ object Routes {
     const val ANALYSIS_DETAIL = "analysis/{ingredientId}/{outcomeType}"
     const val ADD = "add"
     const val LOG_MEAL = "log_meal"
-    const val EDIT_MEAL = "edit_meal/{mealId}"
+    const val EDIT_MEAL = "edit_meal/{mealId}?duplicate={duplicate}"
     const val LOG_OUTCOME = "log_outcome"
     const val EDIT_OUTCOME = "edit_outcome/{outcomeId}"
     const val INGREDIENTS = "ingredients"
@@ -49,7 +49,8 @@ object Routes {
     fun analysisDetail(ingredientId: Long, outcomeType: OutcomeAnalysisType) =
         "analysis/$ingredientId/${outcomeType.name}"
 
-    fun editMeal(mealId: Long) = "edit_meal/$mealId"
+    fun editMeal(mealId: Long, duplicate: Boolean = false) =
+        "edit_meal/$mealId?duplicate=$duplicate"
 
     fun editOutcome(outcomeId: Long) = "edit_outcome/$outcomeId"
 

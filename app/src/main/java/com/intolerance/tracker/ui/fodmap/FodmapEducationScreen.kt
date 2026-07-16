@@ -5,25 +5,22 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
 import com.intolerance.tracker.ui.common.InfoCard
 import com.intolerance.tracker.ui.common.LocalizedLabels
+import com.intolerance.tracker.ui.common.UiStateContent
 
 private val educationArticleIds = listOf(
     "first_line_advice",
@@ -38,16 +35,9 @@ private val educationArticleIds = listOf(
 @Composable
 fun FodmapEducationScreen(
     onBack: () -> Unit,
-    viewModel: FodmapViewModel = hiltViewModel()
+    viewModel: FodmapEducationViewModel = hiltViewModel()
 ) {
-    var articles by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
-    var isLoading by remember { mutableStateOf(true) }
-
-    LaunchedEffect(Unit) {
-        isLoading = true
-        articles = viewModel.educationArticles()
-        isLoading = false
-    }
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
@@ -57,14 +47,12 @@ fun FodmapEducationScreen(
             )
         }
     ) { padding ->
-        if (isLoading) {
-            Text(
-                text = stringResource(R.string.loading),
-                modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)
-            )
-        } else {
+        UiStateContent(
+            state = state,
+            modifier = Modifier.fillMaxSize().padding(padding)
+        ) { articles, contentModifier ->
             LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(padding),
+                modifier = contentModifier.fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -78,4 +66,3 @@ fun FodmapEducationScreen(
         }
     }
 }
-

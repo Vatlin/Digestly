@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.FodmapGuide" parent="Theme.AppCompat.Light.NoActionBar" />
+    <style name="Theme.FodmapGuide" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background_light</item>
+        <item name="android:windowAnimationStyle">@style/WindowAnimationNone</item>
+    </style>
+
+    <style name="Theme.FodmapGuide.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/window_background_light</item>
+        <item name="postSplashScreenTheme">@style/Theme.FodmapGuide</item>
+        <item name="android:windowAnimationStyle">@style/WindowAnimationNone</item>
+    </style>
+
+    <style name="WindowAnimationNone">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+    </style>
 </resources>

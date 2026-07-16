@@ -16,6 +16,7 @@ import com.intolerance.tracker.domain.analysis.SuspectClearPoint
 import com.intolerance.tracker.domain.analysis.SuspectResult
 import com.intolerance.tracker.domain.analysis.TrendPoint
 import com.intolerance.tracker.domain.analysis.TrendRange
+import com.intolerance.tracker.domain.analysis.TimeBand
 import kotlinx.coroutines.flow.first
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -39,7 +40,6 @@ class AnalysisRepository @Inject constructor(
 
     suspend fun runAnalysis(outcomeType: OutcomeAnalysisType): List<SuspectResult> {
         val inputs = loadAnalysisInputs(outcomeType)
-        settingsRepository.markAnalysisUpdated()
         return correlationEngine.analyze(
             inputs.mealsWithIngredients,
             inputs.outcomes,
@@ -63,7 +63,7 @@ class AnalysisRepository @Inject constructor(
         val (from, to) = dateRangeBounds(dateFilter)
         val outcomes = outcomeDao.getInRange(from, to)
         val earliest = outcomes.minOfOrNull { it.occurredAt } ?: to
-        return correlationEngine.computeWeeklyIntensityTrend(outcomes, outcomeType, earliest, to)
+        return correlationEngine.computeDailyIntensityTrend(outcomes, outcomeType, earliest, to)
     }
 
     suspend fun getBaselineComparison(
@@ -95,8 +95,11 @@ class AnalysisRepository @Inject constructor(
         )
     }
 
-    suspend fun getAnalysisWindowHours(): Int =
-        settingsRepository.analysisWindowHours.first()
+    suspend fun getGasBand(): TimeBand = settingsRepository.getGasBand()
+
+    suspend fun getBristolBands(): Array<TimeBand> = settingsRepository.getBristolBands()
+
+    suspend fun getAnalysisSettingsSnapshot() = settingsRepository.getAnalysisSettingsSnapshot()
 
     private suspend fun resolveTrendMonths(
         trendRange: TrendRange,
@@ -112,7 +115,8 @@ class AnalysisRepository @Inject constructor(
     }
 
     private suspend fun loadAnalysisInputs(outcomeType: OutcomeAnalysisType): AnalysisInputs {
-        val windowHours = settingsRepository.analysisWindowHours.first()
+        val gasBand = settingsRepository.getGasBand()
+        val bristolBands = settingsRepository.getBristolBands()
         val gasThreshold = settingsRepository.gasThreshold.first()
         val bristolThreshold = settingsRepository.bristolThreshold.first()
         val dateFilter = settingsRepository.dateRangeFilter.first()
@@ -134,7 +138,8 @@ class AnalysisRepository @Inject constructor(
         val names = ingredientDao.observeAll().first().associate { it.id to it.name }
 
         val params = AnalysisParams(
-            windowHours = windowHours,
+            gasBand = gasBand,
+            bristolBands = bristolBands,
             outcomeType = outcomeType,
             gasThreshold = gasThreshold,
             bristolThreshold = bristolThreshold,

@@ -3,6 +3,7 @@ package com.intolerance.tracker.ui.diary
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.intolerance.tracker.data.local.entity.IngredientEntity
 import com.intolerance.tracker.data.local.entity.MealType
 import com.intolerance.tracker.data.local.entity.MealEventEntity
 import com.intolerance.tracker.data.local.entity.OutcomeEventEntity
@@ -13,7 +14,7 @@ import com.intolerance.tracker.domain.model.GasSeverity
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.combineTransform
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -53,16 +54,20 @@ class DiaryViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            combine(
+            combineTransform(
                 diaryRepository.meals,
                 diaryRepository.outcomes,
                 settingsRepository.gasThreshold,
-                settingsRepository.bristolThreshold
-            ) { meals, outcomes, gasThreshold, bristolThreshold ->
-                DiaryUiState(
-                    items = buildTimeline(meals, outcomes),
-                    gasThreshold = gasThreshold,
-                    bristolThreshold = bristolThreshold
+                settingsRepository.bristolThreshold,
+                ingredientRepository.allIngredients
+            ) { meals, outcomes, gasThreshold, bristolThreshold, allIngredients ->
+                val ingredientsById = allIngredients.associateBy { it.id }
+                emit(
+                    DiaryUiState(
+                        items = buildTimeline(meals, outcomes, ingredientsById),
+                        gasThreshold = gasThreshold,
+                        bristolThreshold = bristolThreshold
+                    )
                 )
             }.collect { uiState ->
                 _state.value = uiState
@@ -72,13 +77,11 @@ class DiaryViewModel @Inject constructor(
 
     private suspend fun buildTimeline(
         meals: List<MealEventEntity>,
-        outcomes: List<OutcomeEventEntity>
+        outcomes: List<OutcomeEventEntity>,
+        ingredientsById: Map<Long, IngredientEntity>
     ): List<TimelineItem> {
         val mealIds = meals.map { it.id }
         val mealIngredients = diaryRepository.getMealIngredientsForMeals(mealIds)
-        val ingredientIds = mealIngredients.map { it.ingredientId }.distinct()
-        val ingredientsById = ingredientRepository.getByIds(ingredientIds)
-            .associateBy { it.id }
         val linksByMealId = mealIngredients.groupBy { it.mealId }
 
         val mealItems = meals.map { meal ->
@@ -107,6 +110,19 @@ class DiaryViewModel @Inject constructor(
             )
         }
         return (mealItems + outcomeItems).sortedByDescending { it.timestamp }
+    }
+
+    fun copyMeal(mealId: Long, onCopied: (Long) -> Unit) {
+        viewModelScope.launch {
+            val (meal, ingredients) = diaryRepository.getMealForEdit(mealId)
+            val newMealId = diaryRepository.logMeal(
+                occurredAt = System.currentTimeMillis(),
+                mealType = MealType.fromStored(meal.mealType),
+                ingredientIds = ingredients.map { it.id },
+                notes = meal.notes
+            )
+            onCopied(newMealId)
+        }
     }
 
     fun deleteItem(item: TimelineItem) {
