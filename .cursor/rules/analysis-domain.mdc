@@ -1,41 +1,43 @@
 ---
-description: correlation engine, onset histogram, time bands, gas window, Bristol scale, suspect ranking, confounding, intensity trend, AnalysisWindowDefaults
+description: correlation engine, onset histogram, time bands, gas window, Bristol scale, with-vs-without comparison, evidence level, Wilson interval, confounding, symptom trend, AnalysisWindowDefaults
 alwaysApply: false
 ---
 
 # Analysis domain
 
 Association only — not causation. Pure logic in `domain/analysis/`; orchestration in `AnalysisRepository`.
+Method: within-person with-vs-without comparison (case-crossover / N-of-1 style). Unit = **meal**.
 
 ## Time bands
 - Gas: `mealTime + min ≤ outcomeTime ≤ mealTime + max` (defaults 3–12h) — `AnalysisWindowDefaults`, `TimeBand`
 - Bristol: band from **logged** Bristol type 1–7 (per-type min/max)
 
-## Outcome-primary attribution (`buildOutcomeAttributions`)
-1. Qualifying outcomes → candidate meals in band
-2. Primary meal = closest to band midpoint (tie → earlier)
-3. Primary meal ingredients → **SUSPECT** (one per `outcomeId`)
-4. Other candidate meals → **CONFOUNDING**
-5. Confounding excluded from clear counts
+## Meal classification (`buildContext`, once per run)
+1. Qualifying outcomes → candidate meals in band; primary = closest to band midpoint (tie → earlier)
+2. Primary meal → **SYMPTOM**; other candidates → **EXCLUDED** (confounded)
+3. Sub-threshold outcome in band → **EXCLUDED**
+4. Otherwise **CLEAR** only if the window has elapsed (`toTimestamp`) **and** something was logged between window start and window end + 12h. Otherwise EXCLUDED (a missing log is not "no symptom").
 
-## Scoring (per ingredient)
-Suspect ratio → `score = ratio * ln(total+1) * 100` clamped 0..100; confidence from exposures.
+## Stats per ingredient / pair (`ExposureStats`)
+2×2 of meals: with/without × symptom/clear → `rateWith`, `rateWithout`, `lift = rateWith − rateWithout`, Wilson 95% `ciLow/ciHigh`.
+`EvidenceLevel`: INSUFFICIENT (<3 meals in either group) · EARLY (3–4 with) · STRONG (≥5, lift ≥ 20pts, `ciLow > rateWithout`) · NO_LINK (lift < 10pts) · EMERGING.
+Ranking: `rankScore = ciLow − rateWithout` (tiny samples shrink automatically). No 0–100 score.
 
 Defaults: gas threshold `≥ 2`, Bristol threshold `≥ 5` (`SettingsRepository`).
 
 ## Outputs
-- `SuspectResult`: score, ratio, confidence, onset hours, 26-bin histogram, confounding/excluded, baseline
-- Pairs: `analyzePairs` → UI top 10 (`AnalysisPairListSection`)
-- Trends: `CorrelationTrendEngine.computeDailyIntensityTrend` (repo path, min 14 days); weekly helper unused by repo
+- `SuspectResult`: `stats`, average onset hours, 13-bin onset histogram, excluded/confounding counts
+- Pairs: `analyzePairs` (min 3 exposures; dropped when a single ingredient explains them, pair lift ≤ best single + 10pts) → UI top 5
+- Trends: `computeWeeklySymptomTrend` = % of logged days with a qualifying symptom per week (unlogged weeks omitted); `computeMonthlyExposureTrend` = calendar months, symptom vs clear meals
 
 ## Onset histogram
-`OnsetHistogramBinner`: 26 bins — 1h (0–12), 2h (12–24), 6h (24–72).
+`OnsetHistogramBinner`: 13 uniform bins — 2h (0–24), then "24h+". `binRangeForWindow` highlights the analysis window.
 
 ## Mode
 `OutcomeAnalysisType` + `parseOrNull` at nav boundaries.
 
 ## Files
-- Domain: `CorrelationEngine.kt`, `AnalysisWindowDefaults.kt`, `OnsetHistogramBinner.kt`, `CorrelationTrendEngine.kt`, `OutcomeAnalysisType.kt`
+- Domain: `CorrelationEngine.kt`, `WilsonInterval.kt`, `AnalysisWindowDefaults.kt`, `OnsetHistogramBinner.kt`, `CorrelationTrendEngine.kt`, `OutcomeAnalysisType.kt`
 - Data: `AnalysisRepository.kt`
-- UI: `ui/analysis/*` + README; bands UI: `AnalysisBandSettingsSection`
-- Tests: `CorrelationEngineTest`, `AnalysisWindowDefaultsTest`, `OnsetHistogramBinnerTest`
+- UI: `ui/analysis/*` + README; shared widgets `ui/common/AnalysisComponents.kt`; bands UI: `AnalysisBandSettingsSection`
+- Tests: `CorrelationEngineTest`, `WilsonIntervalTest`, `AnalysisWindowDefaultsTest`, `OnsetHistogramBinnerTest`

@@ -6,6 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.intolerance.tracker.data.local.entity.IngredientEntity
 import com.intolerance.tracker.data.repository.IngredientRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -18,7 +21,10 @@ data class IngredientBrowserState(
     val results: List<IngredientEntity> = emptyList(),
     val filterLevel: String? = null,
     val filterCategory: String? = null,
-    val lowFodmapOnly: Boolean = false
+    val lowFodmapOnly: Boolean = false,
+    /** True until the first search finishes, so "loading" is not mistaken for "no results". */
+    val isLoading: Boolean = true,
+    val hasError: Boolean = false
 )
 
 @HiltViewModel
@@ -28,25 +34,39 @@ class IngredientBrowserViewModel @Inject constructor(
     private val _state = MutableStateFlow(IngredientBrowserState())
     val state = _state.asStateFlow()
 
-    init { search("") }
+    private var searchJob: Job? = null
 
+    init { runSearch(debounce = false) }
+
+    /** Called on every keystroke; results of the previous query stay visible while typing. */
     fun search(query: String) {
         _state.update { it.copy(query = query) }
-        viewModelScope.launch {
+        runSearch(debounce = true)
+    }
+
+    private fun runSearch(debounce: Boolean) {
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
+            if (debounce) delay(SEARCH_DEBOUNCE_MS)
             val current = _state.value
-            val results = if (current.filterLevel != null) {
-                ingredientRepository.getByFodmapLevel(current.filterLevel!!)
-                    .filter { matchesFilters(it, current) }
-                    .filter { it.name.contains(query, ignoreCase = true) }
-            } else {
-                ingredientRepository.searchFiltered(
-                    query = query,
-                    category = current.filterCategory,
-                    lowOnly = current.lowFodmapOnly,
-                    limit = 100
-                )
+            runCatching {
+                if (current.filterLevel != null) {
+                    ingredientRepository.getByFodmapLevel(current.filterLevel)
+                        .filter { matchesFilters(it, current) }
+                        .filter { it.name.contains(current.query, ignoreCase = true) }
+                } else {
+                    ingredientRepository.searchFilteredAll(
+                        query = current.query,
+                        category = current.filterCategory,
+                        lowOnly = current.lowFodmapOnly
+                    )
+                }
+            }.onSuccess { results ->
+                _state.update { it.copy(results = results, isLoading = false, hasError = false) }
+            }.onFailure { error ->
+                if (error is CancellationException) throw error
+                _state.update { it.copy(isLoading = false, hasError = true) }
             }
-            _state.update { it.copy(results = results) }
         }
     }
 
@@ -58,27 +78,31 @@ class IngredientBrowserViewModel @Inject constructor(
 
     fun setFilter(level: String?) {
         _state.update { it.copy(filterLevel = level) }
-        search(_state.value.query)
+        runSearch(debounce = false)
     }
 
     fun setCategory(category: String?) {
         _state.update { it.copy(filterCategory = category) }
-        search(_state.value.query)
+        runSearch(debounce = false)
     }
 
     fun setLowFodmapOnly(enabled: Boolean) {
         _state.update { it.copy(lowFodmapOnly = enabled) }
-        search(_state.value.query)
+        runSearch(debounce = false)
     }
 
     fun refresh() {
-        search(_state.value.query)
+        runSearch(debounce = false)
     }
 
     fun toggleFavorite(ingredient: IngredientEntity) {
         viewModelScope.launch {
             ingredientRepository.toggleFavorite(ingredient.id, !ingredient.isFavorite)
-            search(_state.value.query)
+            runSearch(debounce = false)
         }
+    }
+
+    private companion object {
+        const val SEARCH_DEBOUNCE_MS = 250L
     }
 }

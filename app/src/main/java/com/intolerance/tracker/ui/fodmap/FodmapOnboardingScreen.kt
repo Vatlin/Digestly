@@ -1,5 +1,7 @@
 package com.intolerance.tracker.ui.fodmap
 
+import com.intolerance.tracker.ui.common.AppButton
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,7 +37,7 @@ fun FodmapOnboardingScreen(
             Text(stringResource(R.string.onboarding_q3))
             Text(stringResource(R.string.onboarding_q4))
             DisclaimerBanner(stringResource(R.string.onboarding_disclaimer))
-            Button(
+            AppButton(
                 onClick = {
                     viewModel.completeOnboarding(true)
                     onComplete()
@@ -44,7 +46,7 @@ fun FodmapOnboardingScreen(
             ) {
                 Text(stringResource(R.string.onboarding_continue))
             }
-            Button(
+            AppButton(
                 onClick = {
                     viewModel.completeOnboarding(false)
                     onComplete()

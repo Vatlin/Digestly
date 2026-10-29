@@ -10,7 +10,7 @@ import com.intolerance.tracker.data.local.entity.MealType
 import com.intolerance.tracker.data.local.entity.OutcomeLogMode
 import com.intolerance.tracker.domain.analysis.OutcomeAnalysisType
 import com.intolerance.tracker.data.preferences.ThemeMode
-import com.intolerance.tracker.domain.analysis.ConfidenceLevel
+import com.intolerance.tracker.domain.analysis.EvidenceLevel
 
 object LocalizedLabels {
     @Composable
@@ -56,7 +56,8 @@ object LocalizedLabels {
         "LOW" -> stringResource(R.string.fodmap_low)
         "MODERATE" -> stringResource(R.string.fodmap_moderate)
         "HIGH" -> stringResource(R.string.fodmap_high)
-        else -> stringResource(R.string.fodmap_all)
+        null -> stringResource(R.string.fodmap_all)
+        else -> stringResource(R.string.fodmap_unknown)
     }
 
     @Composable
@@ -77,7 +78,20 @@ object LocalizedLabels {
         "MANNITOL" -> stringResource(R.string.subgroup_mannitol)
         "GOS" -> stringResource(R.string.subgroup_gos)
         "FRUCTANS" -> stringResource(R.string.subgroup_fructans)
+        "POLYOLS" -> stringResource(R.string.subgroup_polyols)
         else -> subgroup
+    }
+
+    @Composable
+    fun fodmapSubgroupHint(subgroup: String): String? = when (subgroup.uppercase()) {
+        "LACTOSE" -> stringResource(R.string.subgroup_hint_lactose)
+        "EXCESS_FRUCTOSE" -> stringResource(R.string.subgroup_hint_excess_fructose)
+        "SORBITOL" -> stringResource(R.string.subgroup_hint_sorbitol)
+        "MANNITOL" -> stringResource(R.string.subgroup_hint_mannitol)
+        "GOS" -> stringResource(R.string.subgroup_hint_gos)
+        "FRUCTANS" -> stringResource(R.string.subgroup_hint_fructans)
+        "POLYOLS" -> stringResource(R.string.subgroup_hint_polyols)
+        else -> null
     }
 
     @Composable
@@ -89,19 +103,12 @@ object LocalizedLabels {
     }
 
     @Composable
-    fun confidenceLevel(level: ConfidenceLevel): String = when (level) {
-        ConfidenceLevel.HIGH -> stringResource(R.string.confidence_high)
-        ConfidenceLevel.MEDIUM -> stringResource(R.string.confidence_medium)
-        ConfidenceLevel.LOW -> stringResource(R.string.confidence_low)
-    }
-
-    @Composable
-    fun scoreLabel(score: Int): String = when {
-        score >= 80 -> stringResource(R.string.score_very_high)
-        score >= 60 -> stringResource(R.string.score_high)
-        score >= 40 -> stringResource(R.string.score_moderate)
-        score >= 20 -> stringResource(R.string.score_low)
-        else -> stringResource(R.string.score_very_low)
+    fun evidence(level: EvidenceLevel): String = when (level) {
+        EvidenceLevel.STRONG -> stringResource(R.string.evidence_strong)
+        EvidenceLevel.EMERGING -> stringResource(R.string.evidence_emerging)
+        EvidenceLevel.EARLY -> stringResource(R.string.evidence_early)
+        EvidenceLevel.INSUFFICIENT -> stringResource(R.string.evidence_insufficient)
+        EvidenceLevel.NO_LINK -> stringResource(R.string.evidence_no_link)
     }
 
     @Composable

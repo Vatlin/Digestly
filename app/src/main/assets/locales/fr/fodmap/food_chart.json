@@ -3,7 +3,7 @@
     {
       "id": "vegetable",
       "label": "Légumes",
-      "emoji": "ðŸ¥¬",
+      "emoji": "🥬",
       "eatFreely": [
         { "id": "spinach" },
         { "id": "carrot" },
@@ -47,7 +47,7 @@
     {
       "id": "fruit",
       "label": "Fruits",
-      "emoji": "ðŸŽ",
+      "emoji": "🍎",
       "eatFreely": [
         { "id": "banana_unripe" },
         { "id": "blueberries" },
@@ -80,7 +80,7 @@
     {
       "id": "legume",
       "label": "Légumineuses",
-      "emoji": "ðŸ«˜",
+      "emoji": "🫘",
       "eatFreely": [
         { "id": "tofu_firm" },
         { "id": "tempeh" },
@@ -97,7 +97,7 @@
     {
       "id": "animal",
       "label": "Animal",
-      "emoji": "ðŸ¥©",
+      "emoji": "🥩",
       "eatFreely": [
         { "id": "chicken_breast" },
         { "id": "beef_steak_lean" },
@@ -115,7 +115,7 @@
     {
       "id": "grain",
       "label": "Céréales",
-      "emoji": "ðŸŒ¾",
+      "emoji": "🌾",
       "eatFreely": [
         { "id": "rice_white" },
         { "id": "rice_brown" },
@@ -143,7 +143,7 @@
     {
       "id": "nut_seed",
       "label": "Noix et graines",
-      "emoji": "ðŸ¥œ",
+      "emoji": "🥜",
       "eatFreely": [
         { "id": "almonds" },
         { "id": "walnuts" },
@@ -162,7 +162,7 @@
     {
       "id": "dairy",
       "label": "Produits laitiers",
-      "emoji": "ðŸ¥›",
+      "emoji": "🥛",
       "eatFreely": [
         { "id": "butter" },
         { "id": "hard_cheese_cheddar" },
@@ -173,14 +173,13 @@
         { "id": "greek_yoghurt_lactose_free" }
       ],
       "avoid": [
-        { "id": "natural_yoghurt_regular" },
-        { "id": "cream" }
+        { "id": "natural_yoghurt_regular" }
       ]
     },
     {
       "id": "beverage",
       "label": "Boissons",
-      "emoji": "ðŸ¥¤",
+      "emoji": "🥤",
       "eatFreely": [
         { "id": "water" },
         { "id": "coffee" },

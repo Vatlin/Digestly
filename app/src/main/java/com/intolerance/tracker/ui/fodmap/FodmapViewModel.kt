@@ -8,7 +8,6 @@ import com.intolerance.tracker.data.local.entity.FodmapStep
 import com.intolerance.tracker.data.local.entity.FodmapTolerance
 import com.intolerance.tracker.data.local.entity.IngredientEntity
 import com.intolerance.tracker.data.model.FoodChartCategory
-import com.intolerance.tracker.data.model.FoodChartItem
 import com.intolerance.tracker.data.repository.FodmapNotificationScheduler
 import com.intolerance.tracker.data.repository.FodmapRepository
 import com.intolerance.tracker.data.repository.IngredientRepository
@@ -34,14 +33,17 @@ data class FodmapHubState(
     val firstLineCompleted: Boolean = false,
     val stepStartedAt: Long? = null,
     val nextPendingSequenceDay: Int? = null,
-    val daysRemainingInPhase: Int? = null
+    val daysRemainingInPhase: Int? = null,
+    /** False until the first emission from the database, so the hub never flashes "not started". */
+    val isLoaded: Boolean = false
 )
 
 @Immutable
 data class ResolvedFoodChartItem(
     val ingredientId: String,
     val displayName: String,
-    val isLinked: Boolean
+    val isLinked: Boolean,
+    val fodmapLevel: String? = null
 )
 
 @Immutable
@@ -94,7 +96,8 @@ class FodmapViewModel @Inject constructor(
                         daysInStep = daysInStep,
                         stepStartedAt = p.stepStartedAt,
                         challenges = challengeList
-                    )
+                    ),
+                    isLoaded = true
                 )
             }.collect { state ->
                 _hubState.value = state
@@ -188,43 +191,6 @@ class FodmapViewModel @Inject constructor(
             }
         }
     }
-
-    suspend fun loadResolvedFoodChart(): List<ResolvedFoodChartCategory> {
-        val categories = fodmapRepository.loadFoodChart()
-        val externalIds = categories
-            .flatMap { it.eatFreely + it.avoid }
-            .map { it.ingredientId }
-            .distinct()
-
-        val entitiesByExternalId = ingredientRepository
-            .getByExternalIds(externalIds)
-            .associateBy { it.externalId }
-
-        return categories.map { category ->
-            ResolvedFoodChartCategory(
-                id = category.id,
-                label = category.label,
-                emoji = category.emoji,
-                eatFreely = category.eatFreely.map { resolveItem(it, entitiesByExternalId) },
-                avoid = category.avoid.map { resolveItem(it, entitiesByExternalId) }
-            )
-        }
-    }
-
-    private fun resolveItem(
-        item: FoodChartItem,
-        entitiesByExternalId: Map<String, IngredientEntity>
-    ): ResolvedFoodChartItem {
-        val entity = entitiesByExternalId[item.ingredientId]
-        return ResolvedFoodChartItem(
-            ingredientId = item.ingredientId,
-            displayName = item.label ?: entity?.name ?: formatIngredientId(item.ingredientId),
-            isLinked = entity != null
-        )
-    }
-
-    private fun formatIngredientId(id: String): String =
-        id.replace('_', ' ').replaceFirstChar { it.uppercase() }
 
     suspend fun lowFodmapIngredients() = ingredientRepository.getByFodmapLevel("LOW")
 }

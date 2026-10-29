@@ -2,6 +2,7 @@ package com.intolerance.tracker.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
 private val BaseTypography = Typography()
 
@@ -20,5 +21,5 @@ val AppTypography = Typography(
     bodySmall = BaseTypography.bodySmall,
     labelLarge = BaseTypography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
     labelMedium = BaseTypography.labelMedium,
-    labelSmall = BaseTypography.labelSmall
+    labelSmall = BaseTypography.labelSmall.copy(fontSize = 12.sp, lineHeight = 16.sp)
 )

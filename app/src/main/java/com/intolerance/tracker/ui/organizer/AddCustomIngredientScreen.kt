@@ -1,10 +1,15 @@
 package com.intolerance.tracker.ui.organizer
 
+import com.intolerance.tracker.ui.common.AppFilterChip
+
+import com.intolerance.tracker.ui.common.AppButton
+
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -54,6 +59,7 @@ fun AddCustomIngredientScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -76,7 +82,7 @@ fun AddCustomIngredientScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 IngredientCategories.all.forEach { category ->
-                    FilterChip(
+                    AppFilterChip(
                         selected = state.category == category.id,
                         onClick = { viewModel.setCategory(category.id) },
                         label = {
@@ -89,7 +95,7 @@ fun AddCustomIngredientScreen(
             Text(stringResource(R.string.fodmap_level_label), style = MaterialTheme.typography.labelLarge)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("LOW", "MODERATE", "HIGH").forEach { level ->
-                    FilterChip(
+                    AppFilterChip(
                         selected = state.fodmapLevel == level,
                         onClick = { viewModel.setFodmapLevel(level) },
                         label = { Text(LocalizedLabels.fodmapLevel(level)) }
@@ -102,7 +108,7 @@ fun AddCustomIngredientScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    FodmapLevelDot(state.fodmapLevel!!)
+                    FodmapLevelDot(state.fodmapLevel!!, decorative = true)
                     Text(
                         text = stringResource(
                             R.string.fodmap_level_value,
@@ -114,7 +120,7 @@ fun AddCustomIngredientScreen(
                 }
             }
 
-            Button(
+            AppButton(
                 onClick = { viewModel.save(onDone) },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = state.canSave

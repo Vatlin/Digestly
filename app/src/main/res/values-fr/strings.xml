@@ -41,7 +41,7 @@
     <string name="analysis_reset_settings">Réinitialiser les paramètres d\'analyse</string>
     <string name="analysis_reset_confirm_title">Réinitialiser les paramètres d\'analyse ?</string>
     <string name="analysis_reset_confirm_message">Restaurer toutes les fenêtres et seuils d\'analyse aux valeurs recommandées.</string>
-    <string name="analysis_gas_window_title">Fenêtre d\'analyse gaz</string>
+    <string name="analysis_gas_window_title">Fenêtre d\'analyse des gaz</string>
     <string name="analysis_gas_window_hint">Les symptômes apparaissent généralement plusieurs heures après le repas. Le minimum filtre le gaz réflexe immédiat.</string>
     <string name="analysis_gas_min_hours">Délai minimum : %1$dh</string>
     <string name="analysis_gas_max_hours">Délai maximum : %1$dh</string>
@@ -61,7 +61,8 @@
     <!-- Diary -->
     <string name="diary_title">Journal</string>
     <string name="diary_empty_title">Aucune entrée</string>
-    <string name="diary_empty_body">Utilisez le bouton + ci-dessus pour enregistrer des repas ou des symptômes.</string>
+    <string name="diary_empty_action">Enregistrer une première entrée</string>
+    <string name="diary_empty_body">Appuyez sur le bouton + en bas à droite pour enregistrer des repas ou des symptômes.</string>
     <string name="no_ingredients">Aucun ingrédient</string>
     <string name="cd_edit_meal">Modifier le repas</string>
     <string name="cd_copy_meal">Copier le repas</string>
@@ -69,6 +70,22 @@
     <string name="cd_edit_symptoms">Modifier les symptômes</string>
     <string name="cd_delete_entry">Supprimer l\'entrée</string>
     <string name="cd_add_entry">Ajouter une entrée</string>
+    <string name="cd_info">Plus d\'informations</string>
+    <string name="meal_fodmap_badge">FODMAP : %1$s</string>
+    <string name="today">Aujourd\'hui</string>
+    <string name="yesterday">Hier</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_bristol_type">Bristol type %1$d</string>
+    <string name="bristol_type_title">Type %1$d — %2$s</string>
+    <string name="bristol_scale_legend">Types 1–2 : constipation · 3–4 : normal · 5–7 : selles molles</string>
+    <string name="gas_severity_intro">Évaluez vos symptômes de gaz en ce moment : ballonnements, pression et distension abdominale.</string>
+    <string name="entry_deleted">Entrée supprimée</string>
+    <string name="undo">Annuler</string>
+    <string name="state_selected">Sélectionné</string>
+    <string name="state_not_selected">Non sélectionné</string>
+    <string name="state_step_done">Terminée</string>
+    <string name="state_step_active">Étape en cours</string>
+    <string name="state_step_upcoming">À venir</string>
     <string name="logging_tip_title">Conseil de saisie</string>
     <string name="logging_tip_body">Enregistrez un symptôme par épisode (pas chaque heure). Cela améliore la précision statistique.</string>
     <string name="got_it">Compris</string>
@@ -142,8 +159,8 @@
     <string name="score_confidence">Score %1$s · Confiance %2$s</string>
     <string name="suspects_clear">Suspects : %1$d · Clairs : %2$d</string>
     <string name="baseline_summary">Avec : %1$d %% symptômes · Sans : %2$d %%</string>
-    <string name="top_combinations">PRINCIPALES COMBINAISONS SUSPECTES</string>
-    <string name="combinations_hint">Paires d\'ingrédients présentes ensemble dans les repas liés aux symptômes plus souvent que dans les repas clairs.</string>
+    <string name="top_combinations">Combinaisons à surveiller</string>
+    <string name="combinations_hint">Paires qui, ensemble, ressortent plus que chaque ingrédient seul.</string>
     <string name="no_combinations_title">Pas encore de combinaisons suspectes</string>
     <string name="no_combinations_body">Enregistrez des repas avec plusieurs ingrédients pour voir les combinaisons ici.</string>
     <string name="outcome_gas">Gaz</string>
@@ -171,7 +188,7 @@
     <string name="analysis_detail_settings_title">PARAMÈTRES D\'ANALYSE</string>
     <string name="analysis_settings_window">FENÊTRE</string>
     <string name="analysis_settings_threshold">SEUIL</string>
-    <string name="analysis_settings_total_meals">TOTAL REPAS</string>
+    <string name="analysis_settings_total_meals">TOTAL DES REPAS</string>
     <string name="analysis_settings_excluded">EXCLUS</string>
     <string name="analysis_settings_excluded_value">%1$d (confondus)</string>
     <string name="baseline_title">AVEC vs SANS %1$s</string>
@@ -186,14 +203,6 @@
     <string name="suspect_clear_trend_legend">■ Repas suspects · ░ Repas clairs</string>
 
     <!-- Confidence & scores -->
-    <string name="confidence_high">Élevée</string>
-    <string name="confidence_medium">Moyenne</string>
-    <string name="confidence_low">Faible</string>
-    <string name="score_very_high">Très élevé</string>
-    <string name="score_high">Élevé</string>
-    <string name="score_moderate">Modéré</string>
-    <string name="score_low">Faible</string>
-    <string name="score_very_low">Très faible</string>
 
     <!-- Gas severity -->
     <string name="gas_minimum">Minimum</string>
@@ -234,6 +243,7 @@
 
     <!-- FODMAP levels -->
     <string name="fodmap_all">Tous</string>
+    <string name="fodmap_unknown">Inconnu</string>
     <string name="fodmap_low">Faible</string>
     <string name="fodmap_moderate">Modéré</string>
     <string name="fodmap_high">Élevé</string>
@@ -243,7 +253,7 @@
     <!-- Ingredients -->
     <string name="ingredients_title">Ingrédients</string>
     <string name="ingredient_default_title">Ingrédient</string>
-    <string name="disclaimer_fodmap_ratings">Les classifications FODMAP sont des estimations éducatives, pas des valeurs de laboratoire.</string>
+    <string name="disclaimer_fodmap_ratings">Les classifications FODMAP sont des estimations éducatives, pas des valeurs de laboratoire. Les listes publiées divergent parfois ; dans ce cas, nous affichons l\'estimation la plus stricte.</string>
     <string name="add_custom_ingredient">Ajouter un ingrédient personnalisé</string>
     <string name="add_custom_ingredient_title">Ajouter un ingrédient personnalisé</string>
     <string name="ingredient_name_label">Nom de l\'ingrédient</string>
@@ -251,11 +261,48 @@
     <string name="add_ingredient_button">Ajouter l\'ingrédient</string>
     <string name="loading">Chargement…</string>
     <string name="error_generic">Une erreur s\'est produite. Veuillez réessayer.</string>
+    <string name="retry">Réessayer</string>
+    <string name="hub_next_step_title">Votre prochaine étape</string>
+    <string name="hub_step_progress">Bravo : vous passez à l’étape suivante.</string>
+    <string name="fodmap_no_challenges_title">Aucun défi planifié pour le moment</string>
+    <string name="fodmap_no_challenges_body">Vos défis de réintroduction apparaîtront ici une fois l\'étape 2 configurée.</string>
+    <string name="analysis_filters">Trier et rechercher</string>
+    <string name="category_filter_all">Toutes les catégories</string>
+    <string name="category_sheet_title">Catégorie</string>
+    <string name="ingredients_empty_title">Aucun ingrédient trouvé</string>
+    <string name="ingredients_empty_body">Essayez une autre recherche ou un autre filtre, ou ajoutez l\'ingrédient vous-même.</string>
+    <string name="cd_favorite_add">Ajouter aux favoris</string>
+    <string name="cd_favorite_remove">Retirer des favoris</string>
+    <string name="cd_more_actions">Plus d\'actions</string>
+    <string name="diary_summary_meals">Repas : %1$d</string>
+    <string name="diary_summary_gas">Gaz : %1$s</string>
+    <string name="diary_summary_stool">Selles : %1$s</string>
+    <string name="recent_ingredients">Récents</string>
+    <string name="favorite_ingredients">Favoris pauvres en FODMAP</string>
+    <string name="cd_clear_search">Effacer la recherche</string>
+    <string name="no_match_add_custom">Aucun résultat pour \"%1$s\". Ajoutez-le comme ingrédient personnalisé</string>
+    <string name="add_a_note">Ajouter une note</string>
+    <string name="discard_copy_action">Supprimer</string>
+    <string name="discard_copy_title">Supprimer cette copie ?</string>
+    <string name="discard_copy_body">Le repas copié sera supprimé.</string>
+    <string name="bristol_group_hard">Dur (types 1-2)</string>
+    <string name="bristol_group_normal">Normal (types 3-5)</string>
+    <string name="bristol_group_loose">Mou à liquide (types 6-7)</string>
     <string name="ingredient_not_found">Ingrédient introuvable.</string>
     <string name="category_prefix">Catégorie : %1$s</string>
     <string name="groups_prefix">Groupes : %1$s</string>
     <string name="serving_prefix">Portion : %1$s</string>
+    <string name="serving_portions_title">Portions</string>
+    <string name="watch_portion">Attention aux portions</string>
+    <string name="food_chart_empty">Aucun élément</string>
+    <string name="food_chart_level_note">Le symbole à côté d\'un aliment est sa propre évaluation FODMAP, qui peut différer de la liste où il apparaît.</string>
     <string name="sources_prefix">Sources : %1$s</string>
+    <string name="sources_differ">Sources divergentes</string>
+    <string name="ingredient_sources_disagree_note">Les listes publiées ne sont pas toutes d\'accord ; estimation la plus stricte affichée.</string>
+    <string name="ingredient_molecules_title">Molécules FODMAP</string>
+    <string name="ingredient_sources_title">Sources</string>
+    <string name="ingredient_conflicts_title">Notes des listes</string>
+    <string name="ingredient_conflicts_intro">Comment les listes de comparaison publiées classent cet aliment :</string>
     <string name="favorite_active">★ Favori</string>
     <string name="favorite_add">☆ Ajouter aux favoris</string>
     <string name="low_fodmap_only">FODMAP faible uniquement</string>
@@ -361,6 +408,16 @@
     <string name="subgroup_mannitol">Mannitol</string>
     <string name="subgroup_gos">GOS</string>
     <string name="subgroup_fructans">Fructanes</string>
+    <string name="subgroup_polyols">Polyols</string>
+    <string name="subgroup_hint_lactose">Sucre du lait, présent dans les produits laitiers. Plus difficile à digérer quand la lactase est faible.</string>
+    <string name="subgroup_hint_excess_fructose">Fructose en excès par rapport au glucose, présent dans certains fruits, le miel et les sirops.</string>
+    <string name="subgroup_hint_sorbitol">Un polyol présent dans certains fruits et produits sans sucre.</string>
+    <string name="subgroup_hint_mannitol">Un polyol présent dans les champignons, le chou-fleur et certains fruits.</string>
+    <string name="subgroup_hint_gos">Galacto-oligosaccharides, présents surtout dans les légumineuses.</string>
+    <string name="subgroup_hint_fructans">Chaînes de fructose présentes dans le blé, l\'oignon et l\'ail.</string>
+    <string name="subgroup_hint_polyols">Polyols comme le sorbitol et le mannitol, présents dans certains fruits, légumes et édulcorants.</string>
+    <string name="ingredient_details_show">Afficher les sources et notes des listes</string>
+    <string name="ingredient_details_hide">Masquer les sources et notes des listes</string>
 
     <!-- Education article titles -->
     <string name="edu_first_line_advice">Conseils de première ligne (NICE)</string>
@@ -386,7 +443,7 @@
     <string name="export_disclaimer_2">Ce rapport est à des fins éducatives uniquement.</string>
     <string name="export_disclaimer_3">Consultez un diététicien agréé ou un professionnel de santé.</string>
     <string name="export_no_data">Aucune donnée disponible.</string>
-    <string name="export_suspect_line">%1$d. %2$s — Score %3$d, Ratio %4$d%%, Confiance %5$s</string>
+    <string name="export_suspect_line">%1$d. %2$s — symptômes après %3$d repas sur %4$d · %5$s</string>
     <string name="export_csv_meals">=== REPAS ===</string>
     <string name="export_csv_outcomes">=== SYMPTÔMES ===</string>
     <string name="export_csv_fodmap">=== PROGRESSION FODMAP ===</string>
@@ -437,4 +494,65 @@
     <!-- Analysis detail (route validation) -->
     <string name="analysis_detail_invalid_outcome_type">Type d’analyse invalide.</string>
     <string name="analysis_detail_invalid_args">Arguments d’analyse invalides.</string>
+    <!-- Analysis v2 -->
+    <string name="analysis_headline">Déclencheurs les plus probables</string>
+    <string name="how_it_works_action">Comment ça marche</string>
+    <string name="how_it_works_title">Comment lire ces résultats</string>
+    <string name="how_it_works_1">Pour chaque ingrédient, nous comparons la fréquence des symptômes après les repas qui en contiennent et après ceux qui n\'en contiennent pas.</string>
+    <string name="how_it_works_2">Plus vous notez de repas, plus le résultat est fiable. Avec peu de repas, il peut s\'agir du hasard : c\'est indiqué « trop tôt ».</string>
+    <string name="how_it_works_3">Cela montre une association dans votre journal, pas une cause ni un diagnostic. Consultez un(e) diététicien(ne) avant d\'exclure des aliments.</string>
+    <string name="how_it_works_close">Compris</string>
+    <string name="evidence_strong">Signal fort</string>
+    <string name="evidence_emerging">Indices en cours</string>
+    <string name="evidence_early">Trop tôt</string>
+    <string name="evidence_insufficient">Données insuffisantes</string>
+    <string name="evidence_no_link">Pas de lien net</string>
+    <string name="sort_strongest">Signal le plus fort</string>
+    <string name="sort_most_data">Plus de données</string>
+    <string name="others_title">Autres ingrédients</string>
+    <string name="meals_fraction">%1$d repas sur %2$d suivis de symptômes</string>
+    <string name="needs_more_with">Notez encore %1$d repas avec cet ingrédient pour comparer.</string>
+    <string name="needs_more_without">Notez encore %1$d repas sans lui pour comparer.</string>
+    <string name="trend_range_4w">4 sem.</string>
+    <string name="trend_range_12w">12 sem.</string>
+    <string name="symptom_trend_title">Jours avec symptômes par semaine</string>
+    <string name="symptom_trend_subtitle">Part des jours renseignés avec %1$s au niveau de votre seuil ou au-dessus. Les jours sans saisie sont ignorés.</string>
+    <string name="symptom_trend_y">% des jours renseignés</string>
+    <string name="verdict_strong">Les symptômes suivent %1$s nettement plus souvent que les autres repas.</string>
+    <string name="verdict_emerging">Les symptômes suivent %1$s un peu plus souvent, mais ce n\'est pas encore net.</string>
+    <string name="verdict_early">Trop tôt pour conclure : seulement %2$d repas avec %1$s pour l\'instant.</string>
+    <string name="verdict_insufficient">Pas encore assez de données pour comparer %1$s.</string>
+    <string name="verdict_no_link">Pas de lien net : les symptômes suivent %1$s à peu près aussi souvent que les autres repas.</string>
+    <string name="compare_title">Avec vs sans %1$s</string>
+    <string name="interval_hint">Avec %1$s, le vrai taux de symptômes se situe probablement entre %2$d%% et %3$d%% (intervalle à 95%%).</string>
+    <string name="onset_card_title">Quand les symptômes apparaissent</string>
+    <string name="onset_axis_caption">Heures après le repas</string>
+    <string name="onset_window_legend">Barres foncées : votre fenêtre d\'analyse</string>
+    <string name="onset_peak">La plupart des symptômes sont apparus %1$s après le repas.</string>
+    <string name="onset_a11y">Symptômes selon les heures après le repas. %1$s</string>
+    <string name="exposure_trend_title">Repas avec %1$s par mois</string>
+    <string name="legend_symptom">Suivi de symptômes</string>
+    <string name="legend_clear">Sans symptômes</string>
+    <string name="exposure_chart_a11y">Repas avec cet ingrédient par mois, selon que des symptômes ont suivi ou non.</string>
+    <string name="details_settings_title">Détails et réglages</string>
+    <string name="details_show">Afficher les détails</string>
+    <string name="details_hide">Masquer les détails</string>
+    <string name="no_chart_data">Pas encore de données.</string>
+    <string name="unknown_error">Erreur inconnue</string>
+    <string name="import_failed_generic">Échec de l\'importation</string>
+    <string name="import_err_read_file">Impossible de lire le fichier</string>
+    <string name="import_err_no_data">Aucune donnée de journal trouvée dans le fichier</string>
+    <string name="import_err_create_ingredient">Impossible de créer l\'ingrédient : %1$s</string>
+    <string name="import_err_blank_ingredient">Le nom de l\'ingrédient est vide</string>
+    <string name="import_warn_created_ingredient">Ingrédient personnalisé créé : %1$s</string>
+    <string name="import_warn_meal_row">Ligne de repas %1$s : %2$s</string>
+    <string name="import_warn_outcome_row">Ligne de symptôme %1$s : %2$s</string>
+    <string name="import_warn_progress">Progression FODMAP : %1$s</string>
+    <string name="import_warn_progress_parse">Erreur de lecture de la progression FODMAP : %1$s</string>
+    <string name="import_warn_failed">échec de l\'importation</string>
+    <string name="import_warn_meal_bad_id">Ligne de repas ignorée (identifiant invalide)</string>
+    <string name="import_warn_meal_bad_time">Repas %1$s ignoré (horodatage invalide)</string>
+    <string name="import_warn_outcome_bad_id">Ligne de symptôme ignorée (identifiant invalide)</string>
+    <string name="import_warn_outcome_bad_time">Symptôme %1$s ignoré (horodatage invalide)</string>
+    <string name="import_warn_outcome_mode">Symptôme %1$s : mode invalide, utilisation de COMBINÉ</string>
 </resources>

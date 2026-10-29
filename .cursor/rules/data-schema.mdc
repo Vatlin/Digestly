@@ -1,16 +1,25 @@
 ---
-description: Room schema, entities, DataStore preferences, CSV v2, DiaryCsvFormat, ingredients.json shape, challenges.json shape, AssetModels
+description: Room schema, entities, DataStore preferences, CSV v2, DiaryCsvFormat, ingredients.json shape, challenges.json shape, AssetModels, ingredient seed playbook
 alwaysApply: false
+globs:
+  - "**/AppDatabase.kt"
+  - "**/DatabaseModule.kt"
+  - "**/entity/**"
+  - "**/IngredientRepository.kt"
+  - "**/DiaryCsvFormat.kt"
+  - "**/assets/migrations/**"
 ---
 
 # Data schema
 
-DB: `intolerance_tracker.db`, Room **v2**, schema export under `app/schemas/` (cursorignored). Parsers: `data/model/AssetModels.kt`.
+DB: `intolerance_tracker.db`, Room **v3**, schema export under `app/schemas/` (cursorignored). Parsers: `data/model/AssetModels.kt`.
+
+Migrations: `AppDatabase.MIGRATION_2_3` adds `ingredients.ratingAgreement` + `ingredients.classificationsJson`. Wired in `DatabaseModule` with `fallbackToDestructiveMigration(dropAllTables = true)`.
 
 ## Room tables
 
 ### `ingredients`
-`id`, `externalId`, `name`, `synonyms`, `category`, `fodmapLevel`, `fodmapGroups`, `servingNote`, `sources`, `confidence`, `isCustom`, `isFavorite`
+`id`, `externalId`, `name`, `synonyms`, `category`, `fodmapLevel`, `fodmapGroups`, `servingNote`, `sources`, `confidence`, `ratingAgreement`, `classificationsJson`, `isCustom`, `isFavorite`
 
 ### `meal_events`
 `id`, `occurredAt`, `mealType`, `notes`  
@@ -40,7 +49,7 @@ Single row `id=1`: step, onboarding flags, per-subgroup tolerances, `lastRetestR
 | `app_language` | ENGLISH | ENGLISH, FRENCH |
 | `daily_reminders_enabled` | false | + hour/minute (default 20:00) |
 | `onboarding_shown`, `diary_logging_tip_shown` | false | UI flags |
-| `ingredient_seed_version` | 0 | seed migration (`INGREDIENT_SEED_VERSION = 5`) |
+| `ingredient_seed_version` | 0 | seed migration (`INGREDIENT_SEED_VERSION = 10`) |
 | `meals_clear_version` | 0 | required `2` |
 | `gas_scale_version` | 0 | required `1` |
 | `last_analysis_update` | — | timestamp |
@@ -52,7 +61,7 @@ Sections: `[MEALS]`, `[OUTCOMES]`, `[FODMAP_PROGRESS]`. V2 adds `timestamp_epoch
 
 **ingredients.json** — array of:
 ```json
-{ "id", "name", "synonyms[]", "category", "fodmapLevel", "fodmapGroups[]", "servingNote", "sources[]", "confidence" }
+{ "id", "name", "synonyms[]", "category", "fodmapLevel", "fodmapGroups[]", "servingNote", "sources[]", "confidence", "ratingAgreement", "listClassifications[]" }
 ```
 
 **challenges.json** — array of:
@@ -62,4 +71,11 @@ Sections: `[MEALS]`, `[OUTCOMES]`, `[FODMAP_PROGRESS]`. V2 adds `timestamp_epoch
 
 **food_chart.json** categories: `{ id, label, emoji, eatFreely[], avoid[] }` — items are `string` id **or** `{ id, label }` (`FoodChartItem.fromJson`).
 
-After regenerating ingredients: bump `IngredientRepository.INGREDIENT_SEED_VERSION`. Script: `scripts/generate_ingredients.ps1`.
+## Ingredient seed playbook (`IngredientRepository.ensureSeeded`)
+
+- Regenerate via `scripts/generate_ingredients.ps1` / `scripts/build_canonical_ingredients.py` — do **not** hand-edit full ignored `ingredients*.json` dumps in context.
+- Keep EN (`ingredients.json`) and FR (`locales/fr/ingredients.json`) in sync.
+- After regenerating assets: bump `IngredientRepository.INGREDIENT_SEED_VERSION` (currently **10**).
+- Seed path: delete bundled rows → insert from language asset → remap `meal_ingredients` by `externalId` (Room auto PKs change).
+- Never change ingredient Room PKs without externalId remap awareness — meal links break otherwise.
+- Legacy: v5/v6 orphan repair uses `assets/migrations/ingredient_id_order_v5.json`.

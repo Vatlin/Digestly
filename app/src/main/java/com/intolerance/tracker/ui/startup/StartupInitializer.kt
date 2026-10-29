@@ -33,6 +33,7 @@ class StartupInitializer @Inject constructor(
             ingredientRepository.ensureSeeded()
             ingredientRepository.refreshBundledLocale(settingsRepository.getAppLanguage())
             fodmapRepository.ensureInitialized()
+            fodmapRepository.refreshChallengeLocale()
 
             val mealsClearVersion = settingsRepository.getMealsClearVersion()
             val gasScaleVersion = settingsRepository.getGasScaleVersion()

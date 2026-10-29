@@ -16,10 +16,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.intolerance.tracker.R
 
 private val BaseTopBarHeight = 32.dp
 private val BaseTopBarIconSize = 20.dp
@@ -80,6 +84,7 @@ fun AppTopBar(
             modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = 4.dp * TopBarSizeScale)
+                .semantics { heading() }
         )
         actions()
     }
@@ -99,7 +104,7 @@ fun AppTopBarBackButton(onClick: () -> Unit, primaryStyle: Boolean = false) {
     ) {
         Icon(
             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-            contentDescription = "Back",
+            contentDescription = stringResource(R.string.cd_back),
             tint = tint,
             modifier = Modifier.size(AppTopBarIconSize)
         )

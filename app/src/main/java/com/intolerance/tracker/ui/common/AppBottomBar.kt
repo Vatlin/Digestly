@@ -9,6 +9,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.intolerance.tracker.ui.navigation.TopLevelRoute
 
@@ -45,7 +46,7 @@ fun AppBottomBar(
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = colorScheme.primary,
                     selectedTextColor = colorScheme.primary,
-                    indicatorColor = colorScheme.primaryContainer,
+                    indicatorColor = Color.Transparent,
                     unselectedIconColor = colorScheme.onSurfaceVariant,
                     unselectedTextColor = colorScheme.onSurfaceVariant
                 )

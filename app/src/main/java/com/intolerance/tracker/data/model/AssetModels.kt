@@ -3,6 +3,34 @@ package com.intolerance.tracker.data.model
 import org.json.JSONArray
 import org.json.JSONObject
 
+data class ListClassificationAsset(
+    val list: String,
+    val level: String,
+    val fodmapTags: List<String> = emptyList()
+) {
+    fun toJsonObject(): JSONObject = JSONObject().apply {
+        put("list", list)
+        put("level", level)
+        put("fodmapTags", JSONArray(fodmapTags))
+    }
+
+    companion object {
+        fun fromJson(obj: JSONObject): ListClassificationAsset = ListClassificationAsset(
+            list = obj.getString("list"),
+            level = obj.getString("level"),
+            fodmapTags = obj.optJSONArray("fodmapTags")?.toStringList().orEmpty()
+        )
+
+        fun parseJsonArray(json: String): List<ListClassificationAsset> {
+            if (json.isBlank()) return emptyList()
+            return runCatching {
+                val arr = JSONArray(json)
+                (0 until arr.length()).map { i -> fromJson(arr.getJSONObject(i)) }
+            }.getOrDefault(emptyList())
+        }
+    }
+}
+
 data class IngredientAsset(
     val id: String,
     val name: String,
@@ -12,8 +40,17 @@ data class IngredientAsset(
     val fodmapGroups: List<String>,
     val servingNote: String,
     val sources: List<String>,
-    val confidence: String
+    val confidence: String,
+    val ratingAgreement: String = "",
+    val listClassifications: List<ListClassificationAsset> = emptyList()
 ) {
+    fun classificationsJson(): String {
+        if (listClassifications.isEmpty()) return ""
+        return JSONArray().apply {
+            listClassifications.forEach { put(it.toJsonObject()) }
+        }.toString()
+    }
+
     companion object {
         fun fromJson(obj: JSONObject): IngredientAsset = IngredientAsset(
             id = obj.getString("id"),
@@ -24,7 +61,13 @@ data class IngredientAsset(
             fodmapGroups = obj.optJSONArray("fodmapGroups")?.toStringList().orEmpty(),
             servingNote = obj.optString("servingNote", ""),
             sources = obj.optJSONArray("sources")?.toStringList().orEmpty(),
-            confidence = obj.optString("confidence", "moderate")
+            confidence = obj.optString("confidence", "moderate"),
+            ratingAgreement = obj.optString("ratingAgreement", ""),
+            listClassifications = obj.optJSONArray("listClassifications")?.let { arr ->
+                (0 until arr.length()).map { i ->
+                    ListClassificationAsset.fromJson(arr.getJSONObject(i))
+                }
+            }.orEmpty()
         )
     }
 }

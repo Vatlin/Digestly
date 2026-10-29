@@ -2,6 +2,7 @@ package com.intolerance.tracker.data.repository
 
 import android.content.Context
 import com.intolerance.tracker.data.local.dao.IngredientDao
+import com.intolerance.tracker.data.local.dao.MealDao
 import com.intolerance.tracker.data.local.entity.IngredientEntity
 import com.intolerance.tracker.data.model.FoodChartItem
 import com.intolerance.tracker.data.model.IngredientAsset
@@ -12,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -20,6 +22,7 @@ import javax.inject.Singleton
 class IngredientRepository @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val ingredientDao: IngredientDao,
+    private val mealDao: MealDao,
     private val settingsRepository: SettingsRepository
 ) {
     val allIngredients: Flow<List<IngredientEntity>> = ingredientDao.observeAll()
@@ -30,19 +33,115 @@ class IngredientRepository @Inject constructor(
         val ingredientCount = ingredientDao.count()
         if (storedVersion == INGREDIENT_SEED_VERSION && ingredientCount > 0) return@withContext
 
+        // v6 was orphan-link repair only (same asset generation). Newer bumps replace bundled rows.
+        if (storedVersion == 6 && INGREDIENT_SEED_VERSION == 6) {
+            recoverOrphanLinksFromV5Order()
+            settingsRepository.setIngredientSeedVersion(INGREDIENT_SEED_VERSION)
+            return@withContext
+        }
+
+        if (storedVersion == 6) {
+            recoverOrphanLinksFromV5Order()
+        }
+
+        val oldIdToExternal = ingredientDao.observeAll().first()
+            .associate { it.id to it.externalId }
         if (ingredientCount > 0) {
             ingredientDao.deleteBundled()
         }
+        insertBundledFromAssets()
+        val newExternalToId = ingredientDao.observeAll().first()
+            .associate { it.externalId to it.id }
+        val aliasMap = loadExternalIdAliases()
+        remapMealIngredientIds(oldIdToExternal, newExternalToId, aliasMap)
 
+        settingsRepository.setIngredientSeedVersion(INGREDIENT_SEED_VERSION)
+    }
+
+    private suspend fun insertBundledFromAssets() {
         val language = settingsRepository.getAppLanguage()
         val json = context.assets.open(assetPathFor(language)).bufferedReader().use { it.readText() }
         val array = JSONObject(json).getJSONArray("ingredients")
         val entities = (0 until array.length()).map { i ->
-            val asset = IngredientAsset.fromJson(array.getJSONObject(i))
-            asset.toEntity()
+            IngredientAsset.fromJson(array.getJSONObject(i)).toEntity()
         }
         ingredientDao.insertAll(entities)
-        settingsRepository.setIngredientSeedVersion(INGREDIENT_SEED_VERSION)
+    }
+
+    /**
+     * Repair meals broken by seed v6 delete+reinsert (Room PKs changed; links kept old ids).
+     * v5 bundled rows were inserted in asset order with ids 1..183.
+     */
+    private suspend fun recoverOrphanLinksFromV5Order() {
+        val orderJson = context.assets.open(V5_ID_ORDER_ASSET).bufferedReader().use { it.readText() }
+        val order = JSONArray(orderJson)
+        val oldIdToExternal = (0 until order.length()).associate { i ->
+            (i + 1).toLong() to order.getString(i)
+        }
+        val newExternalToId = ingredientDao.observeAll().first()
+            .associate { it.externalId to it.id }
+        remapMealIngredientIds(oldIdToExternal, newExternalToId, emptyMap())
+    }
+
+    private suspend fun remapMealIngredientIds(
+        oldIdToExternal: Map<Long, String>,
+        newExternalToId: Map<String, Long>,
+        externalAliases: Map<String, String>
+    ) {
+        if (oldIdToExternal.isEmpty()) return
+        for ((oldId, externalId) in oldIdToExternal) {
+            val resolvedExternal = resolveExternalId(externalId, newExternalToId, externalAliases)
+            val newId = resolvedExternal?.let { newExternalToId[it] }
+            if (newId == null) {
+                mealDao.deleteMealIngredientsByIngredientId(oldId)
+                continue
+            }
+            if (newId == oldId) continue
+            val links = mealDao.getMealsWithIngredient(oldId)
+            for (link in links) {
+                val existing = mealDao.getIngredientsForMeal(link.mealId)
+                val alreadyHasNew = existing.any { it.ingredientId == newId }
+                if (alreadyHasNew) {
+                    mealDao.deleteMealIngredient(link.mealId, oldId)
+                } else {
+                    mealDao.remapMealIngredient(link.mealId, oldId, newId)
+                }
+            }
+        }
+    }
+
+    private fun resolveExternalId(
+        externalId: String,
+        newExternalToId: Map<String, Long>,
+        externalAliases: Map<String, String>
+    ): String? {
+        if (newExternalToId.containsKey(externalId)) return externalId
+        var current = externalId
+        val visited = mutableSetOf<String>()
+        while (visited.add(current)) {
+            val aliased = externalAliases[current] ?: return null
+            if (newExternalToId.containsKey(aliased)) return aliased
+            current = aliased
+        }
+        return null
+    }
+
+    private fun loadExternalIdAliases(): Map<String, String> = try {
+        val json = context.assets.open(V11_ALIAS_ASSET).bufferedReader().use { it.readText() }
+        val root = JSONObject(json)
+        val aliases = root.optJSONObject("aliases") ?: return emptyMap()
+        val out = mutableMapOf<String, String>()
+        val keys = aliases.keys()
+        while (keys.hasNext()) {
+            val key = keys.next()
+            val value = aliases.optString(key).trim()
+            if (value.isNotEmpty()) {
+                out[key.trim()] = value
+            }
+        }
+        out
+    } catch (_: Exception) {
+        emptyMap()
     }
 
     suspend fun search(query: String, limit: Int = 50): List<IngredientEntity> {
@@ -60,8 +159,20 @@ class IngredientRepository @Inject constructor(
         return ingredientDao.searchFiltered(q, category.orEmpty(), if (lowOnly) 1 else 0, limit)
     }
 
+    suspend fun searchFilteredAll(
+        query: String,
+        category: String? = null,
+        lowOnly: Boolean = false
+    ): List<IngredientEntity> {
+        val q = if (query.isBlank()) "%" else query.trim()
+        return ingredientDao.searchFilteredAll(q, category.orEmpty(), if (lowOnly) 1 else 0)
+    }
+
     suspend fun getLowFavorites(): List<IngredientEntity> =
         favorites.first().filter { it.fodmapLevel == "LOW" }
+
+    suspend fun getRecentIngredients(limit: Int = 12): List<IngredientEntity> =
+        mealDao.getRecentIngredients(limit)
 
     suspend fun getById(id: Long): IngredientEntity? = ingredientDao.getById(id)
 
@@ -146,11 +257,15 @@ class IngredientRepository @Inject constructor(
         servingNote = servingNote,
         sources = sources.joinToString(","),
         confidence = confidence,
+        ratingAgreement = ratingAgreement,
+        classificationsJson = classificationsJson(),
         isCustom = false
     )
 
     private companion object {
-        const val INGREDIENT_SEED_VERSION = 5
+        const val INGREDIENT_SEED_VERSION = 18
+        const val V5_ID_ORDER_ASSET = "migrations/ingredient_id_order_v5.json"
+        const val V11_ALIAS_ASSET = "migrations/ingredient_external_id_aliases_v11.json"
 
         val VALID_CATEGORIES = setOf(
             "vegetable", "fruit", "legume", "grain", "nut_seed",

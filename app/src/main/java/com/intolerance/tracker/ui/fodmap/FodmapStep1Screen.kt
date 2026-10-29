@@ -1,5 +1,7 @@
 package com.intolerance.tracker.ui.fodmap
 
+import com.intolerance.tracker.ui.common.AppButton
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -35,7 +38,6 @@ import com.intolerance.tracker.ui.common.InfoCard
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,8 +53,9 @@ fun FodmapStep1Screen(
     var showResetConfirm by remember { mutableStateOf(false) }
     var showExitConfirm by remember { mutableStateOf(false) }
 
-    val dateFormatter = remember {
-        DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.getDefault())
+    val locale = LocalConfiguration.current.locales[0]
+    val dateFormatter = remember(locale) {
+        DateTimeFormatter.ofPattern("MMM d, yyyy", locale)
     }
     val startedAt = progress?.stepStartedAt
     val shouldWarn = progress?.let { p ->
@@ -132,7 +135,7 @@ fun FodmapStep1Screen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (startedAt == null) {
-                Button(
+                AppButton(
                     onClick = { viewModel.startStep1Elimination() },
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -198,7 +201,7 @@ fun FodmapStep1Screen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Button(
+                AppButton(
                     onClick = {
                         if (shouldWarn) showProceedConfirm = true
                         else {

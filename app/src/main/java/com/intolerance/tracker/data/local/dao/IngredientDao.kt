@@ -70,6 +70,17 @@ interface IngredientDao {
     )
     suspend fun searchFiltered(query: String, category: String, lowOnly: Int, limit: Int): List<IngredientEntity>
 
+    @Query(
+        """
+        SELECT * FROM ingredients
+        WHERE (:category = '' OR category = :category)
+          AND (:lowOnly = 0 OR fodmapLevel = 'LOW')
+          AND (name LIKE '%' || :query || '%' OR synonyms LIKE '%' || :query || '%')
+        ORDER BY name ASC
+        """
+    )
+    suspend fun searchFilteredAll(query: String, category: String, lowOnly: Int): List<IngredientEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(ingredients: List<IngredientEntity>)
 

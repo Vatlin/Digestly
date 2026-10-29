@@ -23,28 +23,25 @@ class FodmapNotificationHelper @Inject constructor(
 
     fun ensureChannelsCreated() {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (manager.getNotificationChannel(CHANNEL_CHALLENGE) == null) {
-            manager.createNotificationChannel(
-                NotificationChannel(
-                    CHANNEL_CHALLENGE,
-                    context.getString(R.string.channel_challenge_name),
-                    NotificationManager.IMPORTANCE_HIGH
-                ).apply {
-                    description = context.getString(R.string.channel_challenge_description)
-                }
-            )
-        }
-        if (manager.getNotificationChannel(CHANNEL_PHASE) == null) {
-            manager.createNotificationChannel(
-                NotificationChannel(
-                    CHANNEL_PHASE,
-                    context.getString(R.string.channel_phase_name),
-                    NotificationManager.IMPORTANCE_DEFAULT
-                ).apply {
-                    description = context.getString(R.string.channel_phase_description)
-                }
-            )
-        }
+        // Re-creating an existing channel only refreshes its name/description, so these follow the language.
+        manager.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_CHALLENGE,
+                context.getString(R.string.channel_challenge_name),
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = context.getString(R.string.channel_challenge_description)
+            }
+        )
+        manager.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_PHASE,
+                context.getString(R.string.channel_phase_name),
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = context.getString(R.string.channel_phase_description)
+            }
+        )
     }
 
     fun showChallengeReminder(challenge: ChallengeSessionEntity) {
@@ -110,8 +107,16 @@ class FodmapNotificationHelper @Inject constructor(
         )
     }
 
-    private fun formatSubgroup(subgroup: String): String =
-        subgroup.replace('_', ' ').lowercase().replaceFirstChar { it.uppercase() }
+    private fun formatSubgroup(subgroup: String): String = when (subgroup.uppercase()) {
+        "LACTOSE" -> context.getString(R.string.subgroup_lactose)
+        "EXCESS_FRUCTOSE" -> context.getString(R.string.subgroup_excess_fructose)
+        "SORBITOL" -> context.getString(R.string.subgroup_sorbitol)
+        "MANNITOL" -> context.getString(R.string.subgroup_mannitol)
+        "GOS" -> context.getString(R.string.subgroup_gos)
+        "FRUCTANS" -> context.getString(R.string.subgroup_fructans)
+        "POLYOLS" -> context.getString(R.string.subgroup_polyols)
+        else -> subgroup.replace('_', ' ').lowercase().replaceFirstChar { it.uppercase() }
+    }
 
     companion object {
         const val CHANNEL_CHALLENGE = "fodmap_challenge_reminders"

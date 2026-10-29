@@ -45,13 +45,13 @@ fun IngredientFilterBar(
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            FilterChip(
+            AppFilterChip(
                 selected = selectedCategory == null,
                 onClick = { onCategorySelected(null) },
                 label = { Text(stringResource(R.string.fodmap_all)) }
             )
             IngredientCategories.all.forEach { category ->
-                FilterChip(
+                AppFilterChip(
                     selected = selectedCategory == category.id,
                     onClick = { onCategorySelected(category.id) },
                     label = { Text("${category.emoji} ${IngredientCategories.labelFor(category.id)}") }
@@ -70,11 +70,6 @@ fun fodmapColor(level: String) = when (level) {
 }
 
 @Composable
-fun FodmapLevelDot(level: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "●",
-        color = fodmapColor(level),
-        modifier = modifier,
-        style = MaterialTheme.typography.bodySmall
-    )
+fun FodmapLevelDot(level: String, modifier: Modifier = Modifier, decorative: Boolean = false) {
+    FodmapBadge(level = level, modifier = modifier, compact = true, decorative = decorative)
 }

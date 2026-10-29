@@ -9,7 +9,6 @@ import com.intolerance.tracker.data.preferences.DateRangeFilter
 import com.intolerance.tracker.domain.analysis.OutcomeAnalysisType
 import com.intolerance.tracker.data.preferences.SettingsRepository
 import com.intolerance.tracker.domain.analysis.AnalysisParams
-import com.intolerance.tracker.domain.analysis.BaselineComparison
 import com.intolerance.tracker.domain.analysis.CorrelationEngine
 import com.intolerance.tracker.domain.analysis.PairSuspectResult
 import com.intolerance.tracker.domain.analysis.SuspectClearPoint
@@ -58,35 +57,24 @@ class AnalysisRepository @Inject constructor(
         )
     }
 
-    suspend fun getIntensityTrend(outcomeType: OutcomeAnalysisType): List<TrendPoint> {
-        val dateFilter = settingsRepository.dateRangeFilter.first()
-        val (from, to) = dateRangeBounds(dateFilter)
-        val outcomes = outcomeDao.getInRange(from, to)
-        val earliest = outcomes.minOfOrNull { it.occurredAt } ?: to
-        return correlationEngine.computeDailyIntensityTrend(outcomes, outcomeType, earliest, to)
-    }
-
-    suspend fun getBaselineComparison(
-        ingredientId: Long,
-        outcomeType: OutcomeAnalysisType
-    ): BaselineComparison? {
+    /** Weekly share of logged days with a qualifying symptom (0–100). */
+    suspend fun getSymptomTrend(outcomeType: OutcomeAnalysisType): List<TrendPoint> {
         val inputs = loadAnalysisInputs(outcomeType)
-        return correlationEngine.computeBaselineComparison(
-            ingredientId,
-            inputs.mealsWithIngredients,
+        return correlationEngine.computeWeeklySymptomTrend(
+            inputs.mealsWithIngredients.map { it.first },
             inputs.outcomes,
             inputs.params
         )
     }
 
-    suspend fun getMonthlySuspectClearTrend(
+    suspend fun getMonthlyExposureTrend(
         ingredientId: Long,
         outcomeType: OutcomeAnalysisType,
         trendRange: TrendRange
     ): List<SuspectClearPoint> {
         val inputs = loadAnalysisInputs(outcomeType)
         val months = resolveTrendMonths(trendRange, inputs.outcomes)
-        return correlationEngine.computeMonthlySuspectClearTrend(
+        return correlationEngine.computeMonthlyExposureTrend(
             ingredientId,
             inputs.mealsWithIngredients,
             inputs.outcomes,

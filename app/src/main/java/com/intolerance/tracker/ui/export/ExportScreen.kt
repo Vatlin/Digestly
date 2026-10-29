@@ -1,5 +1,7 @@
 package com.intolerance.tracker.ui.export
 
+import com.intolerance.tracker.ui.common.AppButton
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.runtime.Immutable
@@ -36,7 +38,6 @@ import androidx.lifecycle.viewModelScope
 import com.intolerance.tracker.R
 import com.intolerance.tracker.data.repository.CsvExportResult
 import com.intolerance.tracker.data.repository.ExportRepository
-import com.intolerance.tracker.data.repository.ImportException
 import com.intolerance.tracker.data.repository.ImportRepository
 import com.intolerance.tracker.data.repository.ImportResult
 import com.intolerance.tracker.ui.common.AppTopBar
@@ -94,7 +95,7 @@ class ExportViewModel @Inject constructor(
                 }
                 .onFailure { error ->
                     _uiState.update { it.copy(action = UiState.Content(Unit)) }
-                    onError(error.message ?: "Unknown error")
+                    onError(error.message.orEmpty())
                 }
         }
     }
@@ -112,7 +113,7 @@ class ExportViewModel @Inject constructor(
                 }
                 .onFailure { error ->
                     _uiState.update { it.copy(action = UiState.Content(Unit)) }
-                    onError(error.message ?: "Unknown error")
+                    onError(error.message.orEmpty())
                 }
         }
     }
@@ -140,11 +141,7 @@ class ExportViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(action = UiState.Content(Unit), pendingImportUri = null)
                 }
-                val message = when (error) {
-                    is ImportException -> error.message ?: "Import failed"
-                    else -> error.message ?: "Import failed"
-                }
-                onError(message)
+                onError(error.message.orEmpty())
             }
         }
     }
@@ -203,7 +200,7 @@ fun ExportScreen(
                             onError = { message ->
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.import_error, message)
+                                        context.getString(R.string.import_error, message.ifBlank { context.getString(R.string.import_failed_generic) })
                                     )
                                 }
                             }
@@ -258,7 +255,7 @@ fun ExportScreen(
                 if (isBusy) {
                     CircularProgressIndicator(modifier = Modifier.padding(vertical = 8.dp))
                 }
-                Button(
+                AppButton(
                     onClick = {
                         viewModel.exportCsv(
                             onSuccess = { result ->
@@ -276,7 +273,7 @@ fun ExportScreen(
                             onError = { message ->
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.export_error, message)
+                                        context.getString(R.string.export_error, message.ifBlank { context.getString(R.string.unknown_error) })
                                     )
                                 }
                             }
@@ -285,14 +282,14 @@ fun ExportScreen(
                     enabled = !isBusy,
                     modifier = Modifier.fillMaxWidth()
                 ) { Text(stringResource(R.string.export_csv)) }
-                Button(
+                AppButton(
                     onClick = {
                         importLauncher.launch(arrayOf("text/*", "text/csv", "application/csv"))
                     },
                     enabled = !isBusy,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                 ) { Text(stringResource(R.string.import_csv)) }
-                Button(
+                AppButton(
                     onClick = {
                         viewModel.exportPdf(
                             onSuccess = { file ->
@@ -303,7 +300,7 @@ fun ExportScreen(
                             onError = { message ->
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.export_error, message)
+                                        context.getString(R.string.export_error, message.ifBlank { context.getString(R.string.unknown_error) })
                                     )
                                 }
                             }

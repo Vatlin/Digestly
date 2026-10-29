@@ -3,11 +3,12 @@ package com.intolerance.tracker.ui.common
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,11 +25,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.intolerance.tracker.R
+import com.intolerance.tracker.ui.theme.Spacing
 import com.intolerance.tracker.ui.theme.appSemanticColors
 import kotlin.math.roundToInt
 
@@ -56,10 +59,11 @@ fun BristolTypeIcon(
 ) {
     val semantic = appSemanticColors()
     val iconTint = tint ?: semantic.stoolAccent
+    val description = stringResource(R.string.cd_bristol_type, type)
     Canvas(
         modifier = modifier
             .size(40.dp)
-            .semantics { contentDescription = "Bristol type $type" }
+            .semantics { contentDescription = description }
     ) {
         val w = size.width
         val h = size.height
@@ -163,7 +167,11 @@ fun BristolSelectedPreview(
         BristolTypeIcon(type = selectedType, modifier = Modifier.size(48.dp))
         Column {
             Text(
-                text = "Type ${info.number} — ${LocalizedLabels.bristolLabel(info.number)}",
+                text = stringResource(
+                    R.string.bristol_type_title,
+                    info.number,
+                    LocalizedLabels.bristolLabel(info.number)
+                ),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = semantic.stoolAccentDeep
@@ -201,7 +209,7 @@ fun BristolStoolChart(
             modifier = Modifier.padding(bottom = 4.dp)
         )
         Text(
-            text = "Types 1–2: constipated · 3–4: normal · 5–7: loose",
+            text = stringResource(R.string.bristol_scale_legend),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 8.dp)
@@ -229,6 +237,7 @@ private fun BristolChartRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = Spacing.minTouchTarget)
             .clip(RoundedCornerShape(8.dp))
             .background(background)
             .then(
@@ -238,7 +247,17 @@ private fun BristolChartRow(
                     Modifier
                 }
             )
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .then(
+                if (onClick != null) {
+                    Modifier.selectable(
+                        selected = isSelected,
+                        role = Role.RadioButton,
+                        onClick = onClick
+                    )
+                } else {
+                    Modifier
+                }
+            )
             .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)

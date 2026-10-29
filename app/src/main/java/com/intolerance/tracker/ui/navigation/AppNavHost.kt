@@ -1,5 +1,12 @@
 package com.intolerance.tracker.ui.navigation
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -43,21 +50,50 @@ private fun popBackStackToFodmapHub(navController: NavHostController) {
     }
 }
 
+private const val NAV_ANIM_MS = 260
+private val TopLevelRoutes = setOf(
+    Routes.DIARY, Routes.ANALYSIS, Routes.INGREDIENTS, Routes.FODMAP, Routes.MORE
+)
+
+private fun isTabSwitch(from: String?, to: String?) = from in TopLevelRoutes && to in TopLevelRoutes
+
+/** Tab switches cross-fade; drill-down screens slide in the direction of travel. */
+private fun enterFor(from: String?, to: String?, forward: Boolean): EnterTransition =
+    if (isTabSwitch(from, to)) {
+        fadeIn(tween(NAV_ANIM_MS, delayMillis = 60))
+    } else {
+        slideInHorizontally(tween(NAV_ANIM_MS)) { full -> if (forward) full / 4 else -full / 4 } +
+            fadeIn(tween(NAV_ANIM_MS))
+    }
+
+private fun exitFor(from: String?, to: String?, forward: Boolean): ExitTransition =
+    if (isTabSwitch(from, to)) {
+        fadeOut(tween(90))
+    } else {
+        slideOutHorizontally(tween(NAV_ANIM_MS)) { full -> if (forward) -full / 4 else full / 4 } +
+            fadeOut(tween(NAV_ANIM_MS))
+    }
+
 @Composable
 fun AppNavHost(
     navController: NavHostController,
     modifier: Modifier,
-    onAddClick: () -> Unit,
+    onAddClick: (String) -> Unit,
     step2DeepLinkChallengeId: Long?,
 ) {
     NavHost(
         navController = navController,
         startDestination = Routes.DIARY,
-        modifier = modifier
+        modifier = modifier,
+        enterTransition = { enterFor(initialState.destination.route, targetState.destination.route, forward = true) },
+        exitTransition = { exitFor(initialState.destination.route, targetState.destination.route, forward = true) },
+        popEnterTransition = { enterFor(initialState.destination.route, targetState.destination.route, forward = false) },
+        popExitTransition = { exitFor(initialState.destination.route, targetState.destination.route, forward = false) }
     ) {
         composable(Routes.DIARY) {
             DiaryScreen(
-                onAddClick = onAddClick,
+                onLogMeal = { onAddClick(Routes.LOG_MEAL) },
+                onLogOutcome = { onAddClick(Routes.LOG_OUTCOME) },
                 onEditMeal = { mealId -> navController.navigate(Routes.editMeal(mealId)) },
                 onEditDuplicatedMeal = { mealId ->
                     navController.navigate(Routes.editMeal(mealId, duplicate = true))
@@ -115,7 +151,10 @@ fun AppNavHost(
             )
         }
         composable(Routes.LOG_MEAL) {
-            LogMealScreen(onDone = { navController.popBackStack(Routes.DIARY, false) })
+            LogMealScreen(
+                onDone = { navController.popBackStack(Routes.DIARY, false) },
+                onAddCustom = { navController.navigate(Routes.ADD_CUSTOM_INGREDIENT) }
+            )
         }
         composable(
             route = Routes.EDIT_MEAL,
@@ -130,7 +169,8 @@ fun AppNavHost(
             val isDuplicate = backStack.arguments?.getBoolean("duplicate") == true
             LogMealScreen(
                 onDone = { navController.popBackStack() },
-                isDuplicate = isDuplicate
+                isDuplicate = isDuplicate,
+                onAddCustom = { navController.navigate(Routes.ADD_CUSTOM_INGREDIENT) }
             )
         }
         composable(Routes.LOG_OUTCOME) {

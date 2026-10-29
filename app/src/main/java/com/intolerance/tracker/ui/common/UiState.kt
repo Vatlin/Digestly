@@ -1,18 +1,22 @@
 package com.intolerance.tracker.ui.common
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
 import com.intolerance.tracker.R
+import com.intolerance.tracker.ui.theme.Spacing
 
 /**
  * Standard screen state wrapper. Feature ViewModels should expose `StateFlow<UiState<T>>`
@@ -44,8 +48,10 @@ fun <T> UiStateContent(
     state: UiState<T>,
     modifier: Modifier = Modifier,
     loading: @Composable (Modifier) -> Unit = { DefaultLoadingContent(it) },
-    error: @Composable (String, Modifier) -> Unit = { message, contentModifier ->
-        DefaultErrorContent(message = message, modifier = contentModifier)
+    onRetry: (() -> Unit)? = null,
+    error: @Composable (String, Modifier) -> Unit = { _, contentModifier ->
+        // Exception messages are English JVM text; always show the localized generic error.
+        DefaultErrorContent(message = "", modifier = contentModifier, onRetry = onRetry)
     },
     content: @Composable (T, Modifier) -> Unit
 ) {
@@ -69,17 +75,29 @@ fun DefaultLoadingContent(modifier: Modifier = Modifier) {
 @Composable
 fun DefaultErrorContent(
     message: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRetry: (() -> Unit)? = null
 ) {
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = message.ifBlank { stringResource(R.string.error_generic) },
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.padding(16.dp)
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.s),
+            modifier = Modifier.padding(Spacing.l)
+        ) {
+            Text(
+                text = message.ifBlank { stringResource(R.string.error_generic) },
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.error,
+                textAlign = TextAlign.Center
+            )
+            if (onRetry != null) {
+                OutlinedButton(onClick = onRetry) {
+                    Text(stringResource(R.string.retry))
+                }
+            }
+        }
     }
 }

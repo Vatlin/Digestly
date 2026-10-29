@@ -11,7 +11,7 @@ import com.intolerance.tracker.data.local.dao.MealDao
 import com.intolerance.tracker.data.local.dao.OutcomeDao
 import com.intolerance.tracker.data.local.entity.FodmapStep
 import com.intolerance.tracker.domain.analysis.OutcomeAnalysisType
-import com.intolerance.tracker.domain.analysis.ConfidenceLevel
+import com.intolerance.tracker.domain.analysis.EvidenceLevel
 import com.intolerance.tracker.domain.analysis.SuspectResult
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -204,9 +204,9 @@ class ExportRepository @Inject constructor(
                     R.string.export_suspect_line,
                     index + 1,
                     suspect.ingredientName,
-                    suspect.score,
-                    (suspect.suspectRatio * 100).toInt(),
-                    confidenceLabel(suspect.confidence)
+                    suspect.symptomCount,
+                    suspect.totalExposures,
+                    evidenceLabel(suspect.stats.evidence)
                 ),
                 body,
                 16f
@@ -226,9 +226,11 @@ class ExportRepository @Inject constructor(
         }
     }
 
-    private fun confidenceLabel(level: ConfidenceLevel): String = when (level) {
-        ConfidenceLevel.HIGH -> context.getString(R.string.confidence_high)
-        ConfidenceLevel.MEDIUM -> context.getString(R.string.confidence_medium)
-        ConfidenceLevel.LOW -> context.getString(R.string.confidence_low)
+    private fun evidenceLabel(level: EvidenceLevel): String = when (level) {
+        EvidenceLevel.STRONG -> context.getString(R.string.evidence_strong)
+        EvidenceLevel.EMERGING -> context.getString(R.string.evidence_emerging)
+        EvidenceLevel.EARLY -> context.getString(R.string.evidence_early)
+        EvidenceLevel.INSUFFICIENT -> context.getString(R.string.evidence_insufficient)
+        EvidenceLevel.NO_LINK -> context.getString(R.string.evidence_no_link)
     }
 }

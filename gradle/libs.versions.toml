@@ -1,5 +1,5 @@
 [versions]
-composeBom = "2024.10.01"
+composeBom = "2025.12.00"
 appcompat = "1.7.0"
 coreKtx = "1.15.0"
 lifecycleRuntimeKtx = "2.8.7"

@@ -1,6 +1,11 @@
 package com.intolerance.tracker.ui.analysis
 
+import com.intolerance.tracker.ui.common.AppFilterChip
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -12,27 +17,53 @@ import com.intolerance.tracker.domain.analysis.OutcomeAnalysisType
 import com.intolerance.tracker.domain.analysis.TrendPoint
 import com.intolerance.tracker.ui.common.ChartAxisConfig
 import com.intolerance.tracker.ui.common.InfoCard
+import com.intolerance.tracker.ui.common.LocalizedLabels
 import com.intolerance.tracker.ui.common.SafeColumnChart
 import com.intolerance.tracker.ui.common.UiState
 import com.intolerance.tracker.ui.common.isLoading
 
+private const val WEEK_MS = 7L * 24 * 60 * 60 * 1000
+private const val DST_SLACK_MS = 12L * 60 * 60 * 1000
+
+private val PercentAxis = ChartAxisConfig(yMax = 100f, yTickValues = listOf(0f, 50f, 100f))
+
 @Composable
 fun AnalysisIntensityTrendCard(
     outcomeType: OutcomeAnalysisType,
-    intensityTrend: List<TrendPoint>,
+    symptomTrend: List<TrendPoint>,
+    window: TrendWindow,
+    onWindowChange: (TrendWindow) -> Unit,
     dataState: UiState<*>
 ) {
-    InfoCard(title = intensityTrendTitle(outcomeType)) {
+    val visible = visibleTrend(symptomTrend, window)
+    InfoCard(title = stringResource(R.string.symptom_trend_title)) {
         Text(
-            stringResource(R.string.trend_range_auto),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            stringResource(
+                R.string.symptom_trend_subtitle,
+                LocalizedLabels.outcomeAnalysisType(outcomeType)
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp)
         )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(top = 8.dp)
+        ) {
+            TrendWindow.entries.forEach { option ->
+                AppFilterChip(
+                    selected = window == option,
+                    onClick = { onWindowChange(option) },
+                    label = { Text(trendWindowLabel(option)) }
+                )
+            }
+        }
         SafeColumnChart(
-            values = intensityTrend.map { it.value.toFloat() },
-            xLabels = intensityTrend.map { it.label },
-            axisConfig = intensityTrendAxisConfig(outcomeType),
-            barThickness = 5.dp,
+            values = visible.map { it.value.toFloat() },
+            xLabels = visible.map { it.label },
+            yAxisLabel = stringResource(R.string.symptom_trend_y),
+            axisConfig = PercentAxis,
+            barThickness = 10.dp,
             scrollable = true,
             modifier = Modifier.padding(top = 8.dp),
             emptyLabel = if (dataState.isLoading) {
@@ -44,13 +75,17 @@ fun AnalysisIntensityTrendCard(
     }
 }
 
-@Composable
-private fun intensityTrendTitle(outcomeType: OutcomeAnalysisType): String = when (outcomeType) {
-    OutcomeAnalysisType.GAS -> stringResource(R.string.gas_trend_title)
-    OutcomeAnalysisType.BRISTOL -> stringResource(R.string.bristol_trend_title)
+/** Last [TrendWindow.weeks] weeks of the series, anchored on the most recent logged week. */
+internal fun visibleTrend(trend: List<TrendPoint>, window: TrendWindow): List<TrendPoint> {
+    val weeks = window.weeks ?: return trend
+    val latest = trend.lastOrNull()?.startMillis ?: return trend
+    val cutoff = latest - (weeks - 1) * WEEK_MS - DST_SLACK_MS
+    return trend.filter { it.startMillis >= cutoff }
 }
 
-private fun intensityTrendAxisConfig(outcomeType: OutcomeAnalysisType): ChartAxisConfig = when (outcomeType) {
-    OutcomeAnalysisType.GAS -> ChartAxisConfig(yMax = 3f, yTickValues = listOf(1f, 2f, 3f))
-    OutcomeAnalysisType.BRISTOL -> ChartAxisConfig(yMax = 7f, yTickValues = listOf(1f, 3f, 5f, 7f))
+@Composable
+private fun trendWindowLabel(window: TrendWindow): String = when (window) {
+    TrendWindow.FOUR_WEEKS -> stringResource(R.string.trend_range_4w)
+    TrendWindow.TWELVE_WEEKS -> stringResource(R.string.trend_range_12w)
+    TrendWindow.ALL -> stringResource(R.string.trend_range_all)
 }

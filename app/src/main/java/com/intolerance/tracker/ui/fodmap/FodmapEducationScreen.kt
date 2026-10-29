@@ -49,7 +49,8 @@ fun FodmapEducationScreen(
     ) { padding ->
         UiStateContent(
             state = state,
-            modifier = Modifier.fillMaxSize().padding(padding)
+            modifier = Modifier.fillMaxSize().padding(padding),
+            onRetry = viewModel::retry
         ) { articles, contentModifier ->
             LazyColumn(
                 modifier = contentModifier.fillMaxSize(),

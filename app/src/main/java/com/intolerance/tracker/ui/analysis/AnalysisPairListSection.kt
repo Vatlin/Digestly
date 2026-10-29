@@ -11,12 +11,21 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.intolerance.tracker.R
+import com.intolerance.tracker.domain.analysis.EvidenceLevel
 import com.intolerance.tracker.domain.analysis.PairSuspectResult
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import com.intolerance.tracker.ui.common.EmptyState
+import com.intolerance.tracker.ui.common.EvidenceChip
 import com.intolerance.tracker.ui.common.InfoCard
-import com.intolerance.tracker.ui.common.LocalizedLabels
-import com.intolerance.tracker.ui.common.ScoreBarRow
+
+private const val MAX_PAIRS = 5
 
 fun LazyListScope.AnalysisPairListSection(pairSuspects: List<PairSuspectResult>) {
+    val shown = pairSuspects
+        .filter { it.stats.evidence != EvidenceLevel.NO_LINK }
+        .take(MAX_PAIRS)
+
     item {
         Text(
             stringResource(R.string.top_combinations),
@@ -28,18 +37,21 @@ fun LazyListScope.AnalysisPairListSection(pairSuspects: List<PairSuspectResult>)
         Text(
             stringResource(R.string.combinations_hint),
             style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp)
         )
     }
 
-    if (pairSuspects.isEmpty()) {
+    if (shown.isEmpty()) {
         item {
-            InfoCard(title = stringResource(R.string.no_combinations_title)) {
-                Text(stringResource(R.string.no_combinations_body))
-            }
+            EmptyState(
+                icon = Icons.Default.Search,
+                title = stringResource(R.string.no_combinations_title),
+                body = stringResource(R.string.no_combinations_body)
+            )
         }
     } else {
-        itemsIndexed(pairSuspects.take(10)) { index, pair ->
+        itemsIndexed(shown) { index, pair ->
             AnalysisPairListItem(index = index, pair = pair)
         }
     }
@@ -51,21 +63,7 @@ private fun AnalysisPairListItem(
     pair: PairSuspectResult
 ) {
     InfoCard(title = "${index + 1}. ${pair.displayName}") {
-        ScoreBarRow(
-            label = stringResource(
-                R.string.score_confidence,
-                LocalizedLabels.scoreLabel(pair.score),
-                LocalizedLabels.confidenceLevel(pair.confidence)
-            ),
-            scorePercent = pair.score,
-            confidencePercent = pair.confidencePercent
-        )
-        Text(
-            stringResource(
-                R.string.suspects_clear,
-                pair.suspectCount,
-                pair.clearCount
-            )
-        )
+        EvidenceChip(pair.stats.evidence, modifier = Modifier.padding(top = 6.dp))
+        ExposureComparison(name = pair.displayName, stats = pair.stats)
     }
 }

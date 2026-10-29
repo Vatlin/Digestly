@@ -1,19 +1,21 @@
 # Analysis Feature
 
 ## Entry points
-- `AnalysisScreen.kt`: suspects list, daily auto trend chart, filters
-- `AnalysisViewModel.kt`: `AnalysisUiState`, diary-driven auto-refresh
-- `AnalysisDetailScreen.kt`: per-ingredient summary
-- `AnalysisViewModel.kt` (detail VM): `AnalysisDetailState`, diary-driven reload
+- `AnalysisScreen.kt`: weekly symptom-day trend, top triggers (highlight cards) + other ingredients, combinations, "How this works" sheet
+- `AnalysisViewModel.kt`: `AnalysisUiState`, diary-driven auto-refresh, sort (`STRONGEST`/`MOST_DATA`), trend window (4w/12w/all)
+- `AnalysisDetailScreen.kt`: verdict + with-vs-without bars, onset chart, monthly exposure chart, collapsible details
+- `AnalysisDetailViewModel.kt`: `AnalysisDetailContent`, diary-driven reload
+- `AnalysisSharedUi.kt`: `ExposureComparison`, `HowItWorksSheet`
 
 ## Data flow (local-first)
 Compose UI → `AnalysisViewModel` → `AnalysisRepository` → `CorrelationEngine` / `CorrelationTrendEngine` + Room DAOs
 
 ## Key invariants
 - `OutcomeAnalysisType` lives in `domain/analysis/`; parse via `parseOrNull` at nav boundaries.
-- Daily intensity trend is auto-scoped from earliest/latest outcomes (min 14 days).
+- Results are with-vs-without comparisons per meal with an `EvidenceLevel` — no numeric score. Show evidence as text + dots (never colour alone).
+- Charts in `ui/common/AnalysisComponents.kt` (`CountBarChart`, `StackedCountBarChart`) carry a TalkBack `summary`; the trend chart still uses Vico (`SafeColumnChart`).
 - Analysis window + thresholds come from `SettingsRepository`.
-- Diary changes debounce-refresh suspects and trends via `DiaryRepository` flows.
+- All user-visible text lives in `strings.xml` (EN + FR).
 
 ## Allowed imports
 - `ui/common/*`, `ui/navigation/*`, `ui/theme/*`, `ui/locale/*`

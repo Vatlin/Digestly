@@ -1,5 +1,7 @@
 package com.intolerance.tracker.ui.fodmap
 
+import com.intolerance.tracker.ui.common.AppButton
+
 import android.Manifest
 import android.content.Intent
 import android.os.Build
@@ -30,13 +32,21 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Event
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.ui.Alignment
 import com.intolerance.tracker.R
+import com.intolerance.tracker.data.local.entity.ChallengeSessionEntity
+import com.intolerance.tracker.ui.common.EmptyState
 import com.intolerance.tracker.domain.fodmap.ChallengeStatus
 import com.intolerance.tracker.notification.FodmapReminderTime
 import com.intolerance.tracker.ui.common.AppTopBar
@@ -46,7 +56,6 @@ import com.intolerance.tracker.ui.common.LocalizedLabels
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,67 +65,15 @@ fun FodmapStep2Screen(
     deepLinkChallengeId: Long? = null,
     viewModel: FodmapViewModel = hiltViewModel()
 ) {
-    val challenges by viewModel.challenges.collectAsStateWithLifecycle(initialValue = emptyList())
+    // null until the first database emission, so "loading" is not mistaken for "no challenges".
+    val loadedChallenges by viewModel.challenges.collectAsStateWithLifecycle<List<ChallengeSessionEntity>?>(
+        initialValue = null
+    )
+    val challenges = loadedChallenges.orEmpty()
     val canProceed by viewModel.canProceedToStep3.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    var showPermissionRationale by remember { mutableStateOf(false) }
-    var permissionRequested by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
-
-    val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        permissionRequested = true
-        if (!granted) {
-            showPermissionRationale = false
-        }
-    }
-
-    LaunchedEffect(Unit) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !permissionRequested) {
-            val granted = ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.POST_NOTIFICATIONS
-            ) == android.content.pm.PackageManager.PERMISSION_GRANTED
-            if (!granted) {
-                showPermissionRationale = true
-            }
-        }
-    }
-
-    if (showPermissionRationale) {
-        AlertDialog(
-            onDismissRequest = {
-                showPermissionRationale = false
-                permissionRequested = true
-            },
-            title = { Text(stringResource(R.string.permission_notifications_title)) },
-            text = { Text(stringResource(R.string.permission_notifications_rationale)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showPermissionRationale = false
-                        permissionRequested = true
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        }
-                    }
-                ) {
-                    Text(stringResource(R.string.permission_notifications_confirm))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        showPermissionRationale = false
-                        permissionRequested = true
-                    }
-                ) {
-                    Text(stringResource(R.string.permission_notifications_dismiss))
-                }
-            }
-        )
-    }
+    NotificationPermissionPrompt()
 
     val sortedChallenges = remember(challenges) {
         challenges.sortedBy { it.sequenceDay }
@@ -124,8 +81,9 @@ fun FodmapStep2Screen(
     val nextPending = sortedChallenges.firstOrNull {
         ChallengeStatus.fromStored(it.status) == ChallengeStatus.PENDING
     }
-    val reminderFormatter = remember {
-        DateTimeFormatter.ofPattern("EEEE, MMM d", Locale.getDefault())
+    val locale = LocalConfiguration.current.locales[0]
+    val reminderFormatter = remember(locale) {
+        DateTimeFormatter.ofPattern("EEEE, MMM d", locale)
     }
     val timelineItems = remember(sortedChallenges) {
         buildStep2Timeline(sortedChallenges)
@@ -181,7 +139,22 @@ fun FodmapStep2Screen(
                     }
                 }
             }
-            item {
+            if (loadedChallenges == null) {
+                item {
+                    Box(modifier = Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator()
+                    }
+                }
+            } else if (challenges.isEmpty()) {
+                item {
+                    EmptyState(
+                        icon = Icons.Default.Event,
+                        title = stringResource(R.string.fodmap_no_challenges_title),
+                        body = stringResource(R.string.fodmap_no_challenges_body)
+                    )
+                }
+            }
+            if (loadedChallenges != null) item {
                 InfoCard(title = stringResource(R.string.step2_reminder_card_title)) {
                     if (nextPending != null) {
                         Text(
@@ -238,7 +211,7 @@ fun FodmapStep2Screen(
                 }
             }
             item {
-                Button(
+                AppButton(
                     onClick = { viewModel.startStep3(); onProceedStep3() },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = canProceed

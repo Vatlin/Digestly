@@ -7,7 +7,6 @@ import com.intolerance.tracker.data.preferences.SettingsRepository
 import com.intolerance.tracker.data.repository.AnalysisRepository
 import com.intolerance.tracker.data.repository.DiaryRepository
 import com.intolerance.tracker.data.repository.IngredientRepository
-import com.intolerance.tracker.domain.analysis.CorrelationEngine
 import com.intolerance.tracker.domain.analysis.OutcomeAnalysisType
 import com.intolerance.tracker.domain.analysis.SuspectClearPoint
 import com.intolerance.tracker.domain.analysis.SuspectResult
@@ -31,8 +30,7 @@ class AnalysisDetailViewModel @Inject constructor(
     private val analysisRepository: AnalysisRepository,
     private val diaryRepository: DiaryRepository,
     private val ingredientRepository: IngredientRepository,
-    private val settingsRepository: SettingsRepository,
-    private val correlationEngine: CorrelationEngine
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<UiState<AnalysisDetailContent>>(UiState.Loading)
@@ -52,48 +50,42 @@ class AnalysisDetailViewModel @Inject constructor(
         }
     }
 
+    fun retry() {
+        val ingredientId = activeIngredientId ?: return
+        load(ingredientId, activeOutcomeType)
+    }
+
     fun load(ingredientId: Long, outcomeType: OutcomeAnalysisType) {
+        val isSameTarget = activeIngredientId == ingredientId && activeOutcomeType == outcomeType
         activeIngredientId = ingredientId
         activeOutcomeType = outcomeType
         viewModelScope.launch {
-            _state.value = UiState.Loading
+            // Keep showing current content on refreshes of the same target to avoid a loading flash.
+            if (!(isSameTarget && _state.value is UiState.Content)) {
+                _state.value = UiState.Loading
+            }
             runCatching {
                 val suspects = analysisRepository.runAnalysis(outcomeType)
                 val suspect = suspects.find { it.ingredientId == ingredientId }
                 val ingredient = ingredientRepository.getById(ingredientId)
-                val suspectClearTrend = analysisRepository.getMonthlySuspectClearTrend(
+                val exposureTrend = analysisRepository.getMonthlyExposureTrend(
                     ingredientId,
                     outcomeType,
-                    TrendRange.THREE_MONTHS
+                    TrendRange.SIX_MONTHS
                 )
-                val baseline = analysisRepository.getBaselineComparison(ingredientId, outcomeType)
-                    ?: suspect?.baselineComparison
                 val gasBand = analysisRepository.getGasBand()
                 val gasThreshold = settingsRepository.gasThreshold.first()
                 val bristolThreshold = settingsRepository.bristolThreshold.first()
 
-                val intensityLabel = when (outcomeType) {
-                    OutcomeAnalysisType.GAS -> GasSeverity.thresholdLabel(gasThreshold)
-                    OutcomeAnalysisType.BRISTOL -> ">= $bristolThreshold"
-                }
-
-                val windowLabel = when (outcomeType) {
-                    OutcomeAnalysisType.GAS -> formatBand(gasBand)
-                    OutcomeAnalysisType.BRISTOL -> "Varies by Bristol type"
-                }
-
-                val totalMeals = suspect?.let {
-                    it.suspectCount + it.clearCount + it.excludedCount + it.confoundingCount
-                } ?: 0
+                val totalMeals = suspect?.let { it.totalExposures + it.excludedCount } ?: 0
 
                 AnalysisDetailContent(
                     ingredientName = ingredient?.name.orEmpty(),
                     suspect = suspect,
-                    baseline = baseline,
-                    suspectClearTrend = suspectClearTrend,
+                    exposureTrend = exposureTrend,
                     outcomeType = outcomeType,
-                    intensityLabel = intensityLabel,
-                    windowLabel = windowLabel,
+                    gasThreshold = gasThreshold,
+                    bristolThreshold = bristolThreshold,
                     gasBand = gasBand,
                     excludedCount = suspect?.excludedCount ?: 0,
                     totalMealsWithIngredient = totalMeals
@@ -106,21 +98,16 @@ class AnalysisDetailViewModel @Inject constructor(
         }
     }
 
-    fun scoreLabel(score: Int) = correlationEngine.scoreLabel(score)
-    fun confidenceLabel(result: SuspectResult) = correlationEngine.confidenceLabel(result.confidence)
-
-    private fun formatBand(band: TimeBand): String = "${band.minHours}–${band.maxHours}h"
 }
 
 @Immutable
 data class AnalysisDetailContent(
     val ingredientName: String = "",
     val suspect: SuspectResult? = null,
-    val baseline: com.intolerance.tracker.domain.analysis.BaselineComparison? = null,
-    val suspectClearTrend: List<SuspectClearPoint> = emptyList(),
+    val exposureTrend: List<SuspectClearPoint> = emptyList(),
     val outcomeType: OutcomeAnalysisType = OutcomeAnalysisType.GAS,
-    val intensityLabel: String = ">= threshold",
-    val windowLabel: String = "",
+    val gasThreshold: Int = GasSeverity.DEFAULT_THRESHOLD,
+    val bristolThreshold: Int = 0,
     val gasBand: TimeBand? = null,
     val excludedCount: Int = 0,
     val totalMealsWithIngredient: Int = 0

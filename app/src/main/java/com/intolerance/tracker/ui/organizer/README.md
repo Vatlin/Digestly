@@ -7,7 +7,7 @@
   - `IngredientDetailState` + `IngredientDetailViewModel`
 - `AddCustomIngredientViewModel.kt`:
   - `AddCustomIngredientState` + `AddCustomIngredientViewModel`
-- `IngredientDetailScreen.kt` + `OrganizerScreens.kt`: Compose UI
+- `IngredientDetailScreen.kt` + `IngredientDetailSections.kt` + `OrganizerScreens.kt`: Compose UI
 
 ## Data flow
 Compose UI

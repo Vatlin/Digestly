@@ -21,6 +21,15 @@ class FodmapEducationViewModel @Inject constructor(
     val state = _state.asStateFlow()
 
     init {
+        load()
+    }
+
+    fun retry() {
+        _state.value = UiState.Loading
+        load()
+    }
+
+    private fun load() {
         viewModelScope.launch {
             runCatching { fodmapRepository.loadEducationArticles() }
                 .onSuccess { articles -> _state.value = UiState.Content(articles) }
@@ -38,6 +47,15 @@ class FodmapFoodChartViewModel @Inject constructor(
     val state = _state.asStateFlow()
 
     init {
+        load()
+    }
+
+    fun retry() {
+        _state.value = UiState.Loading
+        load()
+    }
+
+    private fun load() {
         viewModelScope.launch {
             runCatching { loadResolvedFoodChart() }
                 .onSuccess { categories -> _state.value = UiState.Content(categories) }
@@ -75,7 +93,8 @@ class FodmapFoodChartViewModel @Inject constructor(
         return ResolvedFoodChartItem(
             ingredientId = item.ingredientId,
             displayName = item.label ?: entity?.name ?: formatIngredientId(item.ingredientId),
-            isLinked = entity != null
+            isLinked = entity != null,
+            fodmapLevel = entity?.fodmapLevel
         )
     }
 

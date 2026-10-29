@@ -2,14 +2,17 @@ package com.intolerance.tracker.ui.common
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -17,12 +20,82 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.intolerance.tracker.R
 import com.intolerance.tracker.domain.model.GasSeverity
 import com.intolerance.tracker.domain.model.GasSeverityLevel
+import com.intolerance.tracker.ui.theme.Spacing
 import com.intolerance.tracker.ui.theme.appSemanticColors
+import kotlin.math.roundToInt
+
+const val GAS_SLIDER_STEPS = GasSeverity.MAX - GasSeverity.MIN - 1
+
+fun snapGasSliderValue(value: Float): Int =
+    value.roundToInt().coerceIn(GasSeverity.MIN, GasSeverity.MAX)
+
+@Composable
+fun GasSelectedPreview(
+    selectedLevel: Int,
+    modifier: Modifier = Modifier
+) {
+    val semantic = appSemanticColors()
+    val level = GasSeverity.info(selectedLevel).level
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.medium)
+            .background(semantic.gasAccentPale)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text(
+            text = "$level",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            color = semantic.gasAccentDeep,
+            modifier = Modifier.padding(horizontal = 8.dp)
+        )
+        Column {
+            Text(
+                text = LocalizedLabels.gasLevelLabel(level),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = semantic.gasAccentDeep
+            )
+            Text(
+                text = LocalizedLabels.gasLevelHint(level),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+fun GasSeveritySlider(
+    selectedLevel: Int,
+    onLevelSelected: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val semantic = appSemanticColors()
+    Column(modifier = modifier.fillMaxWidth()) {
+        GasSelectedPreview(selectedLevel = selectedLevel)
+        Slider(
+            value = selectedLevel.toFloat(),
+            onValueChange = { onLevelSelected(snapGasSliderValue(it)) },
+            valueRange = GasSeverity.MIN.toFloat()..GasSeverity.MAX.toFloat(),
+            steps = GAS_SLIDER_STEPS,
+            colors = SliderDefaults.colors(
+                thumbColor = semantic.gasAccent,
+                activeTrackColor = semantic.gasAccent,
+                activeTickColor = semantic.gasAccentPale
+            )
+        )
+    }
+}
 
 @Composable
 fun GasSeveritySelector(
@@ -52,7 +125,7 @@ fun GasSeveritySelector(
         )
         if (showIntro) {
             Text(
-                text = "Rate how your gas symptoms feel right now — bloating, pressure, and abdominal distension.",
+                text = stringResource(R.string.gas_severity_intro),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 8.dp)
@@ -80,6 +153,7 @@ private fun GasSeverityRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = Spacing.minTouchTarget)
             .clip(RoundedCornerShape(8.dp))
             .background(background)
             .then(
@@ -89,7 +163,7 @@ private fun GasSeverityRow(
                     Modifier
                 }
             )
-            .clickable(onClick = onClick)
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)

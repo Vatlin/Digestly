@@ -1,5 +1,7 @@
 package com.intolerance.tracker.ui.fodmap
 
+import com.intolerance.tracker.ui.common.AppButton
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -122,7 +124,7 @@ private fun CompactOutcomeButton(
     modifier: Modifier = Modifier
 ) {
     if (selected) {
-        Button(onClick = onClick, modifier = modifier.fillMaxWidth()) {
+        AppButton(onClick = onClick, modifier = modifier.fillMaxWidth()) {
             Text(label)
         }
     } else {

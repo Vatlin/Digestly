@@ -2,6 +2,7 @@ package com.intolerance.tracker.data.repository
 
 import android.content.Context
 import android.net.Uri
+import com.intolerance.tracker.R
 import com.intolerance.tracker.data.csv.DiaryCsvFormat
 import com.intolerance.tracker.data.local.dao.FodmapDao
 import com.intolerance.tracker.data.local.entity.FodmapProgressEntity
@@ -28,11 +29,11 @@ class ImportRepository @Inject constructor(
 
     suspend fun importCsv(uri: Uri, replaceExisting: Boolean): ImportResult = withContext(Dispatchers.IO) {
         val content = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-            ?: throw ImportException("Could not read file")
+            ?: throw ImportException(context.getString(R.string.import_err_read_file))
 
         val parsed = parseCsv(content)
         if (parsed.meals.isEmpty() && parsed.outcomes.isEmpty()) {
-            throw ImportException("No diary data found in file")
+            throw ImportException(context.getString(R.string.import_err_no_data))
         }
 
         if (replaceExisting) {
@@ -65,7 +66,7 @@ class ImportRepository @Inject constructor(
                 )
                 mealsImported++
             }.onFailure { e ->
-                warnings.add("Meal row ${meal.id}: ${e.message ?: "import failed"}")
+                warnings.add(context.getString(R.string.import_warn_meal_row, meal.id, e.message ?: context.getString(R.string.import_warn_failed)))
             }
         }
 
@@ -82,7 +83,7 @@ class ImportRepository @Inject constructor(
                 )
                 outcomesImported++
             }.onFailure { e ->
-                warnings.add("Outcome row ${outcome.id}: ${e.message ?: "import failed"}")
+                warnings.add(context.getString(R.string.import_warn_outcome_row, outcome.id, e.message ?: context.getString(R.string.import_warn_failed)))
             }
         }
 
@@ -92,7 +93,7 @@ class ImportRepository @Inject constructor(
                 fodmapDao.insertProgress(progress)
                 fodmapImported = true
             }.onFailure { e ->
-                warnings.add("FODMAP progress: ${e.message ?: "import failed"}")
+                warnings.add(context.getString(R.string.import_warn_progress, e.message ?: context.getString(R.string.import_warn_failed)))
             }
         }
 
@@ -111,7 +112,7 @@ class ImportRepository @Inject constructor(
         warnings: MutableList<String>
     ): Long {
         val name = entry.name.trim()
-        require(name.isNotBlank()) { "Ingredient name is blank" }
+        require(name.isNotBlank()) { context.getString(R.string.import_err_blank_ingredient) }
 
         if (entry.externalId.isNotBlank()) {
             ingredientRepository.getByExternalId(entry.externalId)?.let { return it.id }
@@ -123,8 +124,8 @@ class ImportRepository @Inject constructor(
 
         val externalId = ingredientRepository.addCustomIngredient(name, "condiment", "MODERATE")
         val created = ingredientRepository.getByExternalId(externalId)
-            ?: throw ImportException("Failed to create ingredient: $name")
-        warnings.add("Created custom ingredient: $name")
+            ?: throw ImportException(context.getString(R.string.import_err_create_ingredient, name))
+        warnings.add(context.getString(R.string.import_warn_created_ingredient, name))
         return created.id
     }
 
@@ -199,11 +200,11 @@ class ImportRepository @Inject constructor(
         val map = headers.mapIndexed { index, header -> header.lowercase() to fields.getOrNull(index).orEmpty() }.toMap()
 
         val id = map["id"]?.toLongOrNull() ?: run {
-            warnings.add("Skipped meal row with invalid id")
+            warnings.add(context.getString(R.string.import_warn_meal_bad_id))
             return null
         }
         val occurredAt = parseTimestamp(map) ?: run {
-            warnings.add("Skipped meal $id with invalid timestamp")
+            warnings.add(context.getString(R.string.import_warn_meal_bad_time, id))
             return null
         }
         val mealType = MealType.fromStored(map["meal_type"].orEmpty())
@@ -222,11 +223,11 @@ class ImportRepository @Inject constructor(
         val map = headers.mapIndexed { index, header -> header.lowercase() to fields.getOrNull(index).orEmpty() }.toMap()
 
         val id = map["id"]?.toLongOrNull() ?: run {
-            warnings.add("Skipped outcome row with invalid id")
+            warnings.add(context.getString(R.string.import_warn_outcome_bad_id))
             return null
         }
         val occurredAt = parseTimestamp(map) ?: run {
-            warnings.add("Skipped outcome $id with invalid timestamp")
+            warnings.add(context.getString(R.string.import_warn_outcome_bad_time, id))
             return null
         }
         val gasLevel = map["gas"]?.toIntOrNull()
@@ -234,7 +235,7 @@ class ImportRepository @Inject constructor(
         val logMode = runCatching {
             OutcomeLogMode.valueOf(map["mode"].orEmpty().ifBlank { OutcomeLogMode.COMBINED.name })
         }.getOrElse {
-            warnings.add("Outcome $id: invalid mode, using COMBINED")
+            warnings.add(context.getString(R.string.import_warn_outcome_mode, id))
             OutcomeLogMode.COMBINED
         }
         val notes = map["notes"].orEmpty()
@@ -267,7 +268,7 @@ class ImportRepository @Inject constructor(
                 lastRetestReminderAt = map["last_retest_reminder_at"]?.toLongOrNull()
             )
         }.onFailure { e ->
-            warnings.add("FODMAP progress parse error: ${e.message}")
+            warnings.add(context.getString(R.string.import_warn_progress_parse, e.message.orEmpty()))
         }.getOrNull()
     }
 

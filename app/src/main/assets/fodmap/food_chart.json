@@ -173,8 +173,7 @@
         { "id": "greek_yoghurt_lactose_free" }
       ],
       "avoid": [
-        { "id": "natural_yoghurt_regular" },
-        { "id": "cream" }
+        { "id": "natural_yoghurt_regular" }
       ]
     },
     {

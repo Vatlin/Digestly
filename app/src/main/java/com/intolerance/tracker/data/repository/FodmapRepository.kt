@@ -19,6 +19,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
@@ -240,6 +241,21 @@ class FodmapRepository @Inject constructor(
         notificationScheduler.scheduleChallengeReminder(
             challenge.copy(status = ChallengeStatus.PENDING.name, completedAt = null)
         )
+    }
+
+    /** Challenge food/portion text is copied into Room when the schedule is built; re-sync it to the current language. */
+    suspend fun refreshChallengeLocale() {
+        val days = loadChallengeAssets()
+            .flatMap { asset -> asset.days.map { (asset.subgroup to it.dayNumber) to it } }
+            .toMap()
+        fodmapDao.observeChallenges().first().forEach { challenge ->
+            val day = days[challenge.fodmapSubgroup to challenge.dayNumber] ?: return@forEach
+            if (day.food != challenge.challengeFood || day.portion != challenge.portionText) {
+                fodmapDao.updateChallenge(
+                    challenge.copy(challengeFood = day.food, portionText = day.portion)
+                )
+            }
+        }
     }
 
     fun clearLocaleCache() {

@@ -18,6 +18,7 @@
     <application
 
         android:name=".FodmapGuideApp"
+        android:enableOnBackInvokedCallback="true"
 
         android:allowBackup="true"
 

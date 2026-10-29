@@ -30,9 +30,4 @@ class GasSeverityTest {
         assertEquals("Average", GasSeverity.label(2))
         assertEquals("Excessive", GasSeverity.label(3))
     }
-
-    @Test
-    fun thresholdLabel_includesSeverityName() {
-        assertEquals("At or above Average", GasSeverity.thresholdLabel(2))
-    }
 }

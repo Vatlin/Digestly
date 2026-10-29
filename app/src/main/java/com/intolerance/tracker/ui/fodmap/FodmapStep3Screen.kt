@@ -1,10 +1,14 @@
 package com.intolerance.tracker.ui.fodmap
 
+import com.intolerance.tracker.ui.common.AppButton
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -36,6 +40,7 @@ import com.intolerance.tracker.data.local.entity.FodmapProgressEntity
 import com.intolerance.tracker.data.local.entity.FodmapTolerance
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
+import com.intolerance.tracker.ui.common.ExpandToggleButton
 import com.intolerance.tracker.ui.common.LocalizedLabels
 import com.intolerance.tracker.ui.theme.appSemanticColors
 
@@ -72,7 +77,16 @@ fun FodmapStep3Screen(
                     Text(stringResource(R.string.step3_sync_from_challenges))
                 }
             }
-            items(subgroups) { subgroup ->
+            if (progress == null) {
+                item {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().padding(24.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                }
+            } else items(subgroups) { subgroup ->
                 val currentTolerance = progress?.let { toleranceForSubgroup(it, subgroup) }
                     ?: FodmapTolerance.UNKNOWN
                 val derived = viewModel.derivedTolerance(subgroup, challenges)
@@ -89,24 +103,6 @@ fun FodmapStep3Screen(
                     }
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun CompactOutcomeButton(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    if (selected) {
-        Button(onClick = onClick, modifier = modifier.fillMaxWidth()) {
-            Text(label)
-        }
-    } else {
-        OutlinedButton(onClick = onClick, modifier = modifier.fillMaxWidth()) {
-            Text(label)
         }
     }
 }
@@ -176,15 +172,12 @@ private fun SubgroupPersonalizationCard(
                 (currentGuidance.avoid.isNotEmpty() || currentGuidance.limit.isNotEmpty())
             ) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-                TextButton(onClick = { expanded = !expanded }) {
-                    Text(
-                        if (expanded) {
-                            stringResource(R.string.step3_hide_ingredients)
-                        } else {
-                            stringResource(R.string.step3_show_ingredients)
-                        }
-                    )
-                }
+                ExpandToggleButton(
+                    expanded = expanded,
+                    onToggle = { expanded = !expanded },
+                    showLabel = stringResource(R.string.step3_show_ingredients),
+                    hideLabel = stringResource(R.string.step3_hide_ingredients)
+                )
                 if (expanded) {
                     val semantic = appSemanticColors()
                     if (currentGuidance.avoid.isNotEmpty()) {
@@ -227,53 +220,5 @@ private fun SubgroupPersonalizationCard(
             }
         }
     }
-}
-
-@Composable
-private fun SubgroupToleranceRow(
-    currentTolerance: FodmapTolerance,
-    onSelect: (FodmapTolerance) -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        CompactOutcomeButton(
-            label = stringResource(R.string.tolerance_tolerated),
-            selected = currentTolerance == FodmapTolerance.TOLERATED,
-            onClick = { onSelect(FodmapTolerance.TOLERATED) },
-            modifier = Modifier.weight(1f)
-        )
-        CompactOutcomeButton(
-            label = stringResource(R.string.tolerance_limit),
-            selected = currentTolerance == FodmapTolerance.LIMIT,
-            onClick = { onSelect(FodmapTolerance.LIMIT) },
-            modifier = Modifier.weight(1f)
-        )
-        CompactOutcomeButton(
-            label = stringResource(R.string.tolerance_avoid),
-            selected = currentTolerance == FodmapTolerance.AVOID,
-            onClick = { onSelect(FodmapTolerance.AVOID) },
-            modifier = Modifier.weight(1f)
-        )
-    }
-}
-
-private fun toleranceForSubgroup(
-    progress: FodmapProgressEntity,
-    subgroup: String
-): FodmapTolerance {
-    val value = when (subgroup.uppercase()) {
-        "LACTOSE" -> progress.lactoseTolerance
-        "EXCESS_FRUCTOSE" -> progress.excessFructoseTolerance
-        "SORBITOL" -> progress.sorbitolTolerance
-        "MANNITOL" -> progress.mannitolTolerance
-        "GOS" -> progress.gosTolerance
-        "FRUCTANS" -> progress.fructansTolerance
-        else -> FodmapTolerance.UNKNOWN.name
-    }
-    return runCatching { FodmapTolerance.valueOf(value) }.getOrDefault(FodmapTolerance.UNKNOWN)
 }
 

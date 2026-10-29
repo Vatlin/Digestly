@@ -1,6 +1,8 @@
 package com.intolerance.tracker
 
+import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -10,10 +12,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.locale.ActivityRecreator
+import com.intolerance.tracker.ui.locale.AppLocaleState
+import com.intolerance.tracker.ui.locale.LocaleHelper
 import com.intolerance.tracker.ui.theme.AppliedThemeState
 import com.intolerance.tracker.ui.theme.FodmapGuideThemeHost
 import com.intolerance.tracker.ui.navigation.DeepLink
 import dagger.hilt.android.AndroidEntryPoint
+import java.util.Locale
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -57,9 +62,19 @@ class MainActivity : AppCompatActivity() {
         applyOpaqueWindowBackground()
     }
 
+    override fun attachBaseContext(newBase: Context) {
+        // Dialogs, menus and sheets open their own window and read this Activity's resources, so pin them
+        // to the in-app language here too instead of relying on AppCompat's per-app locale alone.
+        val config = Configuration(newBase.resources.configuration).apply {
+            setLocale(Locale.forLanguageTag(AppLocaleState.language.toLanguageTag()))
+        }
+        super.attachBaseContext(newBase.createConfigurationContext(config))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen().setKeepOnScreenCondition { keepSplashOnScreen }
         super.onCreate(savedInstanceState)
+        LocaleHelper.applyProcessLocale(applicationContext, AppLocaleState.language)
         activityRecreator.register(this)
         enableAppEdgeToEdge()
         handleIntent(intent)

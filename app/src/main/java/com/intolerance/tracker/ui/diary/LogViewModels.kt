@@ -27,7 +27,8 @@ data class LogMealFormState(
     val searchResults: List<IngredientEntity> = emptyList(),
     val selectedIngredients: List<IngredientEntity> = emptyList(),
     val notes: String = "",
-    val favoriteLowIngredients: List<IngredientEntity> = emptyList()
+    val favoriteLowIngredients: List<IngredientEntity> = emptyList(),
+    val recentIngredients: List<IngredientEntity> = emptyList()
 )
 
 @Immutable
@@ -74,6 +75,11 @@ class LogMealViewModel @Inject constructor(
     init {
         search("")
         loadFavoriteLow()
+        loadRecents()
+        editMealId?.let { loadExistingMeal(it) }
+    }
+
+    fun retry() {
         editMealId?.let { loadExistingMeal(it) }
     }
 
@@ -93,6 +99,13 @@ class LogMealViewModel @Inject constructor(
         }
     }
 
+    private fun loadRecents() {
+        viewModelScope.launch {
+            val recents = ingredientRepository.getRecentIngredients()
+            updateForm { it.copy(recentIngredients = recents) }
+        }
+    }
+
     private fun loadExistingMeal(mealId: Long) {
         viewModelScope.launch {
             _state.update { it.copy(form = UiState.Loading) }
@@ -109,7 +122,9 @@ class LogMealViewModel @Inject constructor(
                                 notes = meal.notes,
                                 selectedIngredients = ingredients,
                                 favoriteLowIngredients = (it.form as? UiState.Content)?.value
-                                    ?.favoriteLowIngredients.orEmpty()
+                                    ?.favoriteLowIngredients.orEmpty(),
+                                recentIngredients = (it.form as? UiState.Content)?.value
+                                    ?.recentIngredients.orEmpty()
                             )
                         )
                     )
@@ -212,6 +227,10 @@ class LogOutcomeViewModel @Inject constructor(
     val state = _state.asStateFlow()
 
     init {
+        editOutcomeId?.let { loadExistingOutcome(it) }
+    }
+
+    fun retry() {
         editOutcomeId?.let { loadExistingOutcome(it) }
     }
 

@@ -1,0 +1,834 @@
+{
+ "agave_syrup": {
+  "name": "Sirop d'agave",
+  "synonyms": []
+ },
+ "almond_milk_unsweetened": {
+  "name": "Lait d'amande (non sucré)",
+  "synonyms": []
+ },
+ "almonds": {
+  "name": "Amandes",
+  "synonyms": []
+ },
+ "amaranth_leaves": {
+  "name": "Feuilles d'amarante",
+  "synonyms": []
+ },
+ "apple": {
+  "name": "Pomme",
+  "synonyms": []
+ },
+ "apple_juice": {
+  "name": "Jus de pomme",
+  "synonyms": []
+ },
+ "apricot": {
+  "name": "Abricot",
+  "synonyms": []
+ },
+ "arrowroot": {
+  "name": "Arrow-root",
+  "synonyms": []
+ },
+ "artichoke": {
+  "name": "Artichaut",
+  "synonyms": []
+ },
+ "artichokes_jerusalem": {
+  "name": "Topinambour",
+  "synonyms": []
+ },
+ "asparagus": {
+  "name": "Asperges",
+  "synonyms": []
+ },
+ "avocado": {
+  "name": "Avocat",
+  "synonyms": []
+ },
+ "bamboo_shoots": {
+  "name": "Pousses de bambou",
+  "synonyms": []
+ },
+ "banana_ripe": {
+  "name": "Banane (mûre)",
+  "synonyms": []
+ },
+ "banana_unripe": {
+  "name": "Banane (non mûre)",
+  "synonyms": []
+ },
+ "barley": {
+  "name": "Orge",
+  "synonyms": []
+ },
+ "basil": {
+  "name": "Basilic",
+  "synonyms": []
+ },
+ "beef_steak_lean": {
+  "name": "Steak de bœuf (maigre)",
+  "synonyms": []
+ },
+ "beetroot": {
+  "name": "Betterave",
+  "synonyms": [
+   "beet"
+  ]
+ },
+ "bell_pepper_red": {
+  "name": "Poivron rouge",
+  "synonyms": []
+ },
+ "bitter_melon": {
+  "name": "Margose",
+  "synonyms": []
+ },
+ "black_beans": {
+  "name": "Haricots noirs",
+  "synonyms": []
+ },
+ "black_pepper": {
+  "name": "Poivre noir",
+  "synonyms": []
+ },
+ "black_tea": {
+  "name": "Thé noir",
+  "synonyms": []
+ },
+ "blackberries": {
+  "name": "Mûres",
+  "synonyms": []
+ },
+ "blueberries": {
+  "name": "Myrtilles",
+  "synonyms": []
+ },
+ "bok_choy": {
+  "name": "Pak-choï",
+  "synonyms": []
+ },
+ "boysenberries": {
+  "name": "Mûres de Boysen",
+  "synonyms": []
+ },
+ "breadfruit": {
+  "name": "Fruit à pain",
+  "synonyms": []
+ },
+ "brie_cheese": {
+  "name": "Fromage brie",
+  "synonyms": []
+ },
+ "broccoli": {
+  "name": "Brocoli",
+  "synonyms": []
+ },
+ "brussels_sprouts": {
+  "name": "Choux de Bruxelles",
+  "synonyms": []
+ },
+ "buckwheat": {
+  "name": "Sarrasin",
+  "synonyms": []
+ },
+ "bulgur_wheat": {
+  "name": "Boulgour",
+  "synonyms": []
+ },
+ "butter": {
+  "name": "Beurre",
+  "synonyms": []
+ },
+ "butter_beans": {
+  "name": "Haricots beurre",
+  "synonyms": []
+ },
+ "butternut_squash": {
+  "name": "Courge butternut",
+  "synonyms": []
+ },
+ "cabbage_green": {
+  "name": "Chou vert",
+  "synonyms": []
+ },
+ "canola_oil": {
+  "name": "Huile de colza",
+  "synonyms": []
+ },
+ "cantaloupe": {
+  "name": "Cantaloup",
+  "synonyms": []
+ },
+ "carrot": {
+  "name": "Carotte",
+  "synonyms": []
+ },
+ "cashews": {
+  "name": "Noix de cajou",
+  "synonyms": []
+ },
+ "cauliflower": {
+  "name": "Chou-fleur",
+  "synonyms": []
+ },
+ "celery": {
+  "name": "Céleri",
+  "synonyms": []
+ },
+ "cherries": {
+  "name": "Cerises",
+  "synonyms": []
+ },
+ "chia_seeds": {
+  "name": "Graines de chia",
+  "synonyms": []
+ },
+ "chicken_breast": {
+  "name": "Blanc de poulet",
+  "synonyms": []
+ },
+ "chickpeas": {
+  "name": "Pois chiches",
+  "synonyms": [
+   "garbanzo"
+  ]
+ },
+ "chives": {
+  "name": "Ciboulette",
+  "synonyms": []
+ },
+ "coconut": {
+  "name": "Noix de coco",
+  "synonyms": []
+ },
+ "coconut_milk": {
+  "name": "Lait de coco",
+  "synonyms": []
+ },
+ "coconut_oil": {
+  "name": "Huile de coco",
+  "synonyms": []
+ },
+ "coconut_water": {
+  "name": "Eau de coco",
+  "synonyms": []
+ },
+ "cod": {
+  "name": "Cabillaud",
+  "synonyms": []
+ },
+ "coffee": {
+  "name": "Café",
+  "synonyms": []
+ },
+ "coriander": {
+  "name": "Coriandre",
+  "synonyms": [
+   "cilantro"
+  ]
+ },
+ "corn_polenta": {
+  "name": "Maïs (polenta)",
+  "synonyms": []
+ },
+ "corn_tortilla": {
+  "name": "Tortilla de maïs",
+  "synonyms": []
+ },
+ "couscous": {
+  "name": "Couscous",
+  "synonyms": []
+ },
+ "cow_s_milk": {
+  "name": "Lait de vache",
+  "synonyms": []
+ },
+ "cucumber": {
+  "name": "Concombre",
+  "synonyms": []
+ },
+ "cumin": {
+  "name": "Cumin",
+  "synonyms": []
+ },
+ "custard_apples": {
+  "name": "Anones (chérimole)",
+  "synonyms": []
+ },
+ "daikon_radish": {
+  "name": "Radis daikon",
+  "synonyms": []
+ },
+ "dates": {
+  "name": "Dattes",
+  "synonyms": []
+ },
+ "dragon_fruit": {
+  "name": "Fruit du dragon",
+  "synonyms": [
+   "pitaya"
+  ]
+ },
+ "egg": {
+  "name": "Œuf",
+  "synonyms": []
+ },
+ "eggplant": {
+  "name": "Aubergine",
+  "synonyms": [
+   "aubergine"
+  ]
+ },
+ "enoki_mushroom": {
+  "name": "Champignon enoki",
+  "synonyms": []
+ },
+ "evaporated_milk": {
+  "name": "Lait évaporé",
+  "synonyms": []
+ },
+ "farro": {
+  "name": "Épeautre",
+  "synonyms": []
+ },
+ "feta_cheese": {
+  "name": "Fromage feta",
+  "synonyms": []
+ },
+ "fig": {
+  "name": "Figue",
+  "synonyms": []
+ },
+ "flax_seeds": {
+  "name": "Graines de lin",
+  "synonyms": []
+ },
+ "freekeh": {
+  "name": "Freekeh",
+  "synonyms": []
+ },
+ "garlic": {
+  "name": "Ail",
+  "synonyms": []
+ },
+ "garlic_infused_oil": {
+  "name": "Huile infusée à l'ail",
+  "synonyms": []
+ },
+ "ghee": {
+  "name": "Ghee",
+  "synonyms": []
+ },
+ "ginger": {
+  "name": "Gingembre",
+  "synonyms": []
+ },
+ "gluten_free_bread": {
+  "name": "Pain sans gluten",
+  "synonyms": []
+ },
+ "gluten_free_pasta": {
+  "name": "Pâtes sans gluten",
+  "synonyms": []
+ },
+ "grapes": {
+  "name": "Raisins",
+  "synonyms": []
+ },
+ "greek_yoghurt_lactose_free": {
+  "name": "Yaourt grec (sans lactose)",
+  "synonyms": []
+ },
+ "green_beans": {
+  "name": "Haricots verts",
+  "synonyms": []
+ },
+ "green_peas": {
+  "name": "Petits pois",
+  "synonyms": []
+ },
+ "green_tea": {
+  "name": "Thé vert",
+  "synonyms": []
+ },
+ "guava": {
+  "name": "Goyave",
+  "synonyms": []
+ },
+ "hard_cheese_cheddar": {
+  "name": "Fromage à pâte dure (cheddar)",
+  "synonyms": []
+ },
+ "hazelnuts": {
+  "name": "Noisettes",
+  "synonyms": []
+ },
+ "honey": {
+  "name": "Miel",
+  "synonyms": []
+ },
+ "honeydew_melon": {
+  "name": "Melon miel",
+  "synonyms": []
+ },
+ "jackfruit_ripe": {
+  "name": "Jacquier (mûr)",
+  "synonyms": []
+ },
+ "kale": {
+  "name": "Chou kale",
+  "synonyms": []
+ },
+ "kidney_beans": {
+  "name": "Haricots rouges",
+  "synonyms": []
+ },
+ "kiwi": {
+  "name": "Kiwi",
+  "synonyms": []
+ },
+ "lactose_free_milk": {
+  "name": "Lait sans lactose",
+  "synonyms": []
+ },
+ "lamb_leg": {
+  "name": "Gigot d'agneau",
+  "synonyms": []
+ },
+ "leek_bulb": {
+  "name": "Poireau (bulbe)",
+  "synonyms": []
+ },
+ "lentils": {
+  "name": "Lentilles",
+  "synonyms": []
+ },
+ "lettuce_romaine": {
+  "name": "Laitue romaine",
+  "synonyms": []
+ },
+ "lotus_root": {
+  "name": "Racine de lotus",
+  "synonyms": []
+ },
+ "lychee": {
+  "name": "Litchi",
+  "synonyms": []
+ },
+ "macadamias": {
+  "name": "Noix de macadamia",
+  "synonyms": []
+ },
+ "mango": {
+  "name": "Mangue",
+  "synonyms": []
+ },
+ "maple_syrup": {
+  "name": "Sirop d'érable",
+  "synonyms": []
+ },
+ "millet": {
+  "name": "Millet",
+  "synonyms": []
+ },
+ "mint": {
+  "name": "Menthe",
+  "synonyms": []
+ },
+ "miso_paste": {
+  "name": "Pâte miso",
+  "synonyms": []
+ },
+ "mozzarella_cheese": {
+  "name": "Fromage mozzarella",
+  "synonyms": []
+ },
+ "mushrooms_button": {
+  "name": "Champignons de Paris",
+  "synonyms": []
+ },
+ "napa_cabbage": {
+  "name": "Chou napa",
+  "synonyms": []
+ },
+ "natural_yoghurt_regular": {
+  "name": "Yaourt nature",
+  "synonyms": []
+ },
+ "nectarines": {
+  "name": "Nectarines",
+  "synonyms": []
+ },
+ "oats_rolled": {
+  "name": "Flocons d'avoine",
+  "synonyms": []
+ },
+ "okra": {
+  "name": "Gombo",
+  "synonyms": []
+ },
+ "olive_oil": {
+  "name": "Huile d'olive",
+  "synonyms": []
+ },
+ "onion_white": {
+  "name": "Oignon blanc",
+  "synonyms": []
+ },
+ "orange": {
+  "name": "Orange",
+  "synonyms": []
+ },
+ "orange_juice": {
+  "name": "Jus d'orange",
+  "synonyms": []
+ },
+ "oregano": {
+  "name": "Origan",
+  "synonyms": []
+ },
+ "oyster_mushroom": {
+  "name": "Pleurote",
+  "synonyms": []
+ },
+ "papaya": {
+  "name": "Papaye",
+  "synonyms": []
+ },
+ "paprika": {
+  "name": "Paprika",
+  "synonyms": []
+ },
+ "parmesan_cheese": {
+  "name": "Fromage parmesan",
+  "synonyms": []
+ },
+ "parsley": {
+  "name": "Persil",
+  "synonyms": []
+ },
+ "passion_fruit": {
+  "name": "Fruit de la passion",
+  "synonyms": []
+ },
+ "peach": {
+  "name": "Pêche",
+  "synonyms": []
+ },
+ "peanuts": {
+  "name": "Cacahuètes",
+  "synonyms": []
+ },
+ "pear": {
+  "name": "Poire",
+  "synonyms": []
+ },
+ "pecans": {
+  "name": "Noix de pécan",
+  "synonyms": []
+ },
+ "peppermint_tea": {
+  "name": "Thé à la menthe poivrée",
+  "synonyms": []
+ },
+ "persimmon": {
+  "name": "Kaki",
+  "synonyms": []
+ },
+ "pine_nuts": {
+  "name": "Pignons de pin",
+  "synonyms": []
+ },
+ "pineapple": {
+  "name": "Ananas",
+  "synonyms": []
+ },
+ "pistachios": {
+  "name": "Pistaches",
+  "synonyms": []
+ },
+ "plantain": {
+  "name": "Banane plantain",
+  "synonyms": []
+ },
+ "plum": {
+  "name": "Prune",
+  "synonyms": []
+ },
+ "pomegranate": {
+  "name": "Grenade",
+  "synonyms": []
+ },
+ "pork_chop_lean": {
+  "name": "Côtelette de porc (maigre)",
+  "synonyms": []
+ },
+ "potato_white": {
+  "name": "Pomme de terre (blanche)",
+  "synonyms": []
+ },
+ "powdered_milk": {
+  "name": "Lait en poudre",
+  "synonyms": []
+ },
+ "prunes": {
+  "name": "Pruneaux",
+  "synonyms": []
+ },
+ "pumpkin": {
+  "name": "Courge",
+  "synonyms": []
+ },
+ "pumpkin_seeds": {
+  "name": "Graines de courge",
+  "synonyms": []
+ },
+ "quinoa": {
+  "name": "Quinoa",
+  "synonyms": []
+ },
+ "radish": {
+  "name": "Radis",
+  "synonyms": []
+ },
+ "rambutan": {
+  "name": "Ramboutan",
+  "synonyms": []
+ },
+ "raspberries": {
+  "name": "Framboises",
+  "synonyms": []
+ },
+ "refried_beans": {
+  "name": "Haricots refrits",
+  "synonyms": []
+ },
+ "rice_brown": {
+  "name": "Riz brun",
+  "synonyms": []
+ },
+ "rice_noodles": {
+  "name": "Nouilles de riz",
+  "synonyms": []
+ },
+ "rice_paper": {
+  "name": "Papier de riz",
+  "synonyms": []
+ },
+ "rice_white": {
+  "name": "Riz blanc",
+  "synonyms": []
+ },
+ "rosemary": {
+  "name": "Romarin",
+  "synonyms": []
+ },
+ "rye_bread": {
+  "name": "Pain de seigle",
+  "synonyms": []
+ },
+ "salmon": {
+  "name": "Saumon",
+  "synonyms": []
+ },
+ "salt": {
+  "name": "Sel",
+  "synonyms": []
+ },
+ "seaweed_nori": {
+  "name": "Algue nori",
+  "synonyms": []
+ },
+ "semolina": {
+  "name": "Semoule",
+  "synonyms": []
+ },
+ "sesame_seeds": {
+  "name": "Graines de sésame",
+  "synonyms": []
+ },
+ "shallots": {
+  "name": "Échalotes",
+  "synonyms": []
+ },
+ "shiitake_mushroom": {
+  "name": "Champignon shiitaké",
+  "synonyms": []
+ },
+ "shrimp": {
+  "name": "Crevettes",
+  "synonyms": []
+ },
+ "snow_peas": {
+  "name": "Pois mange-tout",
+  "synonyms": []
+ },
+ "soba_noodles": {
+  "name": "Nouilles soba",
+  "synonyms": []
+ },
+ "sorghum": {
+  "name": "Sorgho",
+  "synonyms": []
+ },
+ "soy_milk_soy_protein": {
+  "name": "Lait de soja (protéine de soja)",
+  "synonyms": []
+ },
+ "spelt_sourdough_bread": {
+  "name": "Pain au levain d'épeautre",
+  "synonyms": []
+ },
+ "spinach": {
+  "name": "Épinards",
+  "synonyms": []
+ },
+ "spring_onions": {
+  "name": "Oignons verts (partie verte uniquement)",
+  "synonyms": []
+ },
+ "star_fruit": {
+  "name": "Carambole",
+  "synonyms": []
+ },
+ "strawberries": {
+  "name": "Fraises",
+  "synonyms": []
+ },
+ "sugar_white": {
+  "name": "Sucre blanc",
+  "synonyms": []
+ },
+ "sunflower_oil": {
+  "name": "Huile de tournesol",
+  "synonyms": []
+ },
+ "sunflower_seeds": {
+  "name": "Graines de tournesol",
+  "synonyms": []
+ },
+ "swede": {
+  "name": "Rutabaga",
+  "synonyms": [
+   "rutabaga"
+  ]
+ },
+ "sweet_corn": {
+  "name": "Maïs doux",
+  "synonyms": []
+ },
+ "sweet_potato": {
+  "name": "Patate douce",
+  "synonyms": []
+ },
+ "sweetened_condensed_milk": {
+  "name": "Lait concentré sucré",
+  "synonyms": []
+ },
+ "tamari": {
+  "name": "Tamari",
+  "synonyms": [
+   "Sauce soja sans gluten"
+  ]
+ },
+ "tamarillo": {
+  "name": "Tamarillo",
+  "synonyms": []
+ },
+ "tangelos": {
+  "name": "Tangelos",
+  "synonyms": []
+ },
+ "tapioca": {
+  "name": "Tapioca",
+  "synonyms": []
+ },
+ "taro_root": {
+  "name": "Taro",
+  "synonyms": []
+ },
+ "teff": {
+  "name": "Teff",
+  "synonyms": []
+ },
+ "tempeh": {
+  "name": "Tempeh",
+  "synonyms": []
+ },
+ "thyme": {
+  "name": "Thym",
+  "synonyms": []
+ },
+ "tofu_firm": {
+  "name": "Tofu ferme",
+  "synonyms": []
+ },
+ "tomato": {
+  "name": "Tomate",
+  "synonyms": []
+ },
+ "tuna": {
+  "name": "Thon",
+  "synonyms": []
+ },
+ "turkey_breast": {
+  "name": "Blanc de dinde",
+  "synonyms": []
+ },
+ "turmeric": {
+  "name": "Curcuma",
+  "synonyms": []
+ },
+ "turnip": {
+  "name": "Navet",
+  "synonyms": []
+ },
+ "udon_noodles": {
+  "name": "Nouilles udon",
+  "synonyms": []
+ },
+ "vegetable_oil": {
+  "name": "Huile végétale",
+  "synonyms": []
+ },
+ "wakame": {
+  "name": "Wakamé",
+  "synonyms": []
+ },
+ "walnuts": {
+  "name": "Noix",
+  "synonyms": []
+ },
+ "water": {
+  "name": "Eau",
+  "synonyms": []
+ },
+ "water_spinach": {
+  "name": "Épinards d'eau",
+  "synonyms": []
+ },
+ "watermelon": {
+  "name": "Pastèque",
+  "synonyms": []
+ },
+ "wheat_bread": {
+  "name": "Pain de blé",
+  "synonyms": []
+ },
+ "wheat_pasta": {
+  "name": "Pâtes de blé",
+  "synonyms": []
+ },
+ "yuca": {
+  "name": "Manioc",
+  "synonyms": [
+   "cassava"
+  ]
+ },
+ "zucchini": {
+  "name": "Courgette",
+  "synonyms": []
+ }
+}

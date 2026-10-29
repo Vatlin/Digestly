@@ -13,7 +13,7 @@ Orchestration between Room DAOs, domain engines, local assets, and platform sche
 
 | Repository | Role |
 |------------|------|
-| `AnalysisRepository` | Suspect/pair analysis, weekly intensity trends, baseline comparisons |
+| `AnalysisRepository` | Ingredient/pair with-vs-without analysis, weekly symptom-day trend, monthly exposure trend |
 | `DiaryRepository` | Meal/outcome CRUD, timeline ingredient resolution |
 | `IngredientRepository` | Bundled + custom ingredient access |
 | `FodmapRepository` | Protocol progress and challenge sessions |

@@ -18,16 +18,16 @@ Startup: `StartupInitializer` (mutex, once per retained scope) → seed ingredie
 `data/` (csv, local, model, preferences, repository) · `domain/` (analysis, fodmap, model, startup) · `di/` · `notification/` · `worker/` · `ui/` (add, analysis, common, diary, export, fodmap, locale, more, navigation, organizer, startup, theme)
 
 ## Key files
-- DB: `data/local/AppDatabase.kt` (v2)
+- DB: `data/local/AppDatabase.kt` (v3; `MIGRATION_2_3`)
 - Settings: `data/preferences/SettingsRepository.kt`
 - Repos: `DiaryRepository`, `AnalysisRepository`, `IngredientRepository`, `FodmapRepository`, `ExportRepository`, `ImportRepository`
-- Domain: `CorrelationEngine`, `AnalysisWindowDefaults`, `OnsetHistogramBinner`, `FodmapPhaseManager`, `GasSeverity`, `StartupPlan`
+- Domain: `CorrelationEngine`, `AnalysisWindowDefaults`, `OnsetHistogramBinner`, `WilsonInterval`, `FodmapPhaseManager`, `GasSeverity`, `StartupPlan`
 - Nav: `Routes.kt`, `AppNavHost.kt`, `DeepLink.kt`, `AppRoot.kt`
 - UI shared: `ui/common/UiState.kt`, `ChartComponents.kt`
 
 ## Rule index (when to consult the on-demand rules)
 - `core-constraints.mdc` / `workflow.mdc`: baseline safety, boundaries, and process.
-- `analysis-domain.mdc`: analysis time bands, suspect/confounding attribution, scoring & outputs.
+- `analysis-domain.mdc`: analysis time bands, meal classification, with-vs-without stats (Wilson), outputs.
 - `fodmap-domain.mdc`: phase gates, tolerances, subgroups, and challenge protocol.
 - `data-schema.mdc`: Room/DataStore/CSV contracts and bundled JSON shapes.
 - `navigation-notifications.mdc`: route/deep-link contracts plus reminder/notification scheduling wiring.

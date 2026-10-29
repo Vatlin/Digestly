@@ -40,7 +40,4 @@ object GasSeverity {
         value <= 7 -> 2
         else -> 3
     }
-
-    fun thresholdLabel(threshold: Int): String =
-        "At or above ${label(threshold.coerceIn(MIN, MAX))}"
 }

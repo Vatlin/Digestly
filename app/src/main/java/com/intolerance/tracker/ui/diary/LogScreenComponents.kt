@@ -10,6 +10,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -38,7 +39,7 @@ internal fun CompactDateTimeField(
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .clickable(onClick = onClick)
+                .clickable(role = Role.Button, onClick = onClick)
         )
     }
 }

@@ -1,5 +1,7 @@
 package com.intolerance.tracker.ui.fodmap
 
+import com.intolerance.tracker.ui.common.AppFilterChip
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -8,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
@@ -21,9 +24,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -31,6 +36,7 @@ import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
 import com.intolerance.tracker.ui.common.DisclaimerBanner
+import com.intolerance.tracker.ui.common.FodmapLevelDot
 import com.intolerance.tracker.ui.common.InfoCard
 import com.intolerance.tracker.ui.common.UiStateContent
 import com.intolerance.tracker.ui.theme.appSemanticColors
@@ -55,7 +61,8 @@ fun FodmapFoodChartScreen(
     ) { padding ->
         UiStateContent(
             state = state,
-            modifier = Modifier.fillMaxSize().padding(padding)
+            modifier = Modifier.fillMaxSize().padding(padding),
+            onRetry = viewModel::retry
         ) { categories, contentModifier ->
             val selected = categories.getOrNull(selectedIndex.coerceIn(0, (categories.size - 1).coerceAtLeast(0)))
             val semantic = appSemanticColors()
@@ -68,6 +75,13 @@ fun FodmapFoodChartScreen(
                     DisclaimerBanner(stringResource(R.string.food_chart_disclaimer))
                 }
                 item {
+                    Text(
+                        text = stringResource(R.string.food_chart_level_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                item {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -75,7 +89,7 @@ fun FodmapFoodChartScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         categories.forEachIndexed { index, category ->
-                            FilterChip(
+                            AppFilterChip(
                                 selected = selectedIndex == index,
                                 onClick = { selectedIndex = index },
                                 label = { Text("${category.emoji} ${category.label}") }
@@ -84,13 +98,27 @@ fun FodmapFoodChartScreen(
                     }
                 }
                 selected?.let { category ->
+                    // Foods listed as "eat freely" that the ingredient data rates Moderate move to a caution list.
+                    val (watchPortion, eatFreely) = category.eatFreely.partition {
+                        it.isLinked && it.fodmapLevel == "MODERATE"
+                    }
                     item {
                         FoodChartSection(
                             title = stringResource(R.string.eat_freely),
-                            items = category.eatFreely,
+                            items = eatFreely,
                             headerColor = semantic.success,
                             onIngredientClick = onIngredientClick
                         )
+                    }
+                    if (watchPortion.isNotEmpty()) {
+                        item {
+                            FoodChartSection(
+                                title = stringResource(R.string.watch_portion),
+                                items = watchPortion,
+                                headerColor = semantic.warning,
+                                onIngredientClick = onIngredientClick
+                            )
+                        }
                     }
                     item {
                         FoodChartSection(
@@ -115,17 +143,35 @@ private fun FoodChartSection(
 ) {
     InfoCard(title = title) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (items.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.food_chart_empty),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             items.forEach { item ->
                 val textColor = if (item.isLinked) headerColor else MaterialTheme.colorScheme.onSurfaceVariant
-                Text(
-                    text = "• ${item.displayName}",
-                    color = textColor,
-                    modifier = if (item.isLinked) {
-                        Modifier.clickable { onIngredientClick(item.ingredientId) }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .then(
+                            if (item.isLinked) {
+                                Modifier.clickable(role = Role.Button) { onIngredientClick(item.ingredientId) }
+                            } else {
+                                Modifier
+                            }
+                        ),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (item.isLinked && item.fodmapLevel != null) {
+                        FodmapLevelDot(item.fodmapLevel)
                     } else {
-                        Modifier
+                        Text("•", color = textColor)
                     }
-                )
+                    Text(text = item.displayName, color = textColor)
+                }
             }
         }
     }

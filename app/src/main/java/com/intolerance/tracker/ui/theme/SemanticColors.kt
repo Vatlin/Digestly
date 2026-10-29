@@ -11,6 +11,10 @@ val ToxicGreen = Color(0xFF4BD200)
 val LaurelGreen = Color(0xFF008200)
 val ForestGreen = Color(0xFF004119)
 
+/** "Fresh Calm" palette: leaf green anchor with a warm clay accent. */
+val LeafGreen = Color(0xFF2E7D4F)
+val WarmClay = Color(0xFFB4543A)
+
 @Immutable
 data class AppSemanticColors(
     val success: Color,
@@ -39,36 +43,36 @@ data class AppSemanticColors(
 )
 
 val LightSemanticColors = AppSemanticColors(
-    success = LaurelGreen,
+    success = Color(0xFF1B7F5C),
     onSuccess = Color.White,
-    successContainer = Color(0xFFEEF5E8),
-    onSuccessContainer = ForestGreen,
-    warning = Color(0xFFC98A00),
+    successContainer = Color(0xFFD5EFE3),
+    onSuccessContainer = Color(0xFF07301F),
+    warning = Color(0xFFA86200),
     onWarning = Color.White,
-    warningContainer = Color(0xFFFFF3D6),
-    onWarningContainer = Color(0xFF5C4200),
-    danger = Color(0xFFC62828),
+    warningContainer = Color(0xFFFFEFD2),
+    onWarningContainer = Color(0xFF4A2C00),
+    danger = Color(0xFFC0392B),
     onDanger = Color.White,
-    dangerContainer = Color(0xFFFFDAD6),
+    dangerContainer = Color(0xFFFFDAD4),
     onDangerContainer = Color(0xFF5C0008),
-    neutral = Color(0xFF5C6B5E),
-    accentStrong = FluorescentYellow,
-    accentSoft = Color(0xFFF5F5F5),
-    gasAccent = ToxicGreen,
-    gasAccentLight = Color(0xFFB8F57A),
-    gasAccentDeep = LaurelGreen,
-    gasAccentPale = Color(0xFFF5F5F5),
-    stoolAccent = ForestGreen,
-    stoolAccentLight = Color(0xFF4A9E5C),
-    stoolAccentDeep = Color(0xFF003014),
-    stoolAccentPale = Color(0xFFF0F0F0)
+    neutral = Color(0xFF5C6359),
+    accentStrong = LeafGreen,
+    accentSoft = Color(0xFFE3F0E4),
+    gasAccent = WarmClay,
+    gasAccentLight = Color(0xFFE8A898),
+    gasAccentDeep = Color(0xFF8F3A25),
+    gasAccentPale = Color(0xFFFBE9E3),
+    stoolAccent = Color(0xFF8A6D3B),
+    stoolAccentLight = Color(0xFFC4A464),
+    stoolAccentDeep = Color(0xFF5C4515),
+    stoolAccentPale = Color(0xFFF3EAD6)
 )
 
 val DarkSemanticColors = AppSemanticColors(
-    success = ToxicGreen,
-    onSuccess = Color.Black,
-    successContainer = Color(0xFF1E1E1E),
-    onSuccessContainer = AcidGreen,
+    success = Color(0xFF6FCF9B),
+    onSuccess = Color(0xFF003920),
+    successContainer = Color(0xFF12402B),
+    onSuccessContainer = Color(0xFFBDF0D4),
     warning = Color(0xFFFFB74D),
     onWarning = Color(0xFF3D2A00),
     warningContainer = Color(0xFF3D2E10),
@@ -77,17 +81,17 @@ val DarkSemanticColors = AppSemanticColors(
     onDanger = Color(0xFF3E0004),
     dangerContainer = Color(0xFF4A1512),
     onDangerContainer = Color(0xFFFFDAD6),
-    neutral = Color(0xFF9EAE9F),
-    accentStrong = AcidGreen,
-    accentSoft = Color(0xFF1A1A1A),
-    gasAccent = AcidGreen,
-    gasAccentLight = Color(0xFF3D6620),
-    gasAccentDeep = ToxicGreen,
-    gasAccentPale = Color(0xFF1A1A1A),
-    stoolAccent = AcidGreen,
-    stoolAccentLight = LaurelGreen,
-    stoolAccentDeep = FluorescentYellow,
-    stoolAccentPale = Color(0xFF1E1E1E)
+    neutral = Color(0xFF9EA69B),
+    accentStrong = Color(0xFF8FD3A4),
+    accentSoft = Color(0xFF1B2A1F),
+    gasAccent = Color(0xFFFFB5A0),
+    gasAccentLight = Color(0xFF7B3220),
+    gasAccentDeep = Color(0xFFFFB5A0),
+    gasAccentPale = Color(0xFF2A1C17),
+    stoolAccent = Color(0xFFE0C58A),
+    stoolAccentLight = Color(0xFF8A6D3B),
+    stoolAccentDeep = Color(0xFFF1E4C8),
+    stoolAccentPale = Color(0xFF26211A)
 )
 
 val LocalAppSemanticColors = staticCompositionLocalOf { LightSemanticColors }
@@ -95,5 +99,5 @@ val LocalAppSemanticColors = staticCompositionLocalOf { LightSemanticColors }
 @Composable
 fun appSemanticColors(): AppSemanticColors = LocalAppSemanticColors.current
 
-val GreenConfidence: Color get() = LaurelGreen
-val RedSuspect: Color get() = Color(0xFFC62828)
+val GreenConfidence: Color get() = LeafGreen
+val RedSuspect: Color get() = Color(0xFFC0392B)

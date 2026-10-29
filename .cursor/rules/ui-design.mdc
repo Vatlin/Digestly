@@ -1,0 +1,32 @@
+---
+description: UI design tokens and accessibility checklist for Compose screens
+globs: app/src/main/java/com/intolerance/tracker/ui/**/*.kt
+alwaysApply: false
+---
+
+# UI design rules
+
+Background: `Docs/UI_AUDIT.md`.
+
+## Tokens
+- Spacing from `ui/theme/Spacing.kt` (xs 4, s 8, m 12, l 16, xl 24); avoid new raw dp literals.
+- Colors only via `MaterialTheme.colorScheme` or `appSemanticColors()`; no `Color(0x…)` outside `ui/theme/`.
+- Shapes (`AppShapes`), `Elevation` and `Motion` durations live in `ui/theme`; do not add raw corner, elevation or duration literals.
+- Cards use `InfoCard`; surfaces use the `surfaceContainer*` roles, not plain `surface`.
+
+## Accessibility checklist
+- Touch targets >= 48dp (`Spacing.minTouchTarget`); never force `IconButton` below it.
+- Never convey meaning by color alone: pair with a glyph/label. Use `FodmapBadge` / `FodmapLevelDot` for FODMAP levels and `SeverityPill` for gas/stool readings (both in `ui/common`); never color text by level.
+- Empty screens use `EmptyState` (icon, title, body, optional action); section and day titles use `SectionHeader`.
+- Chart series colors come from `chartColors()` (symptom, clear, neutral) so hand-built and Vico charts match.
+- New shared components get a `@Preview` (light, dark, FR, font scale 2.0) as in `DesignSystemPreviews.kt`.
+- All visible text, `contentDescription` and `stateDescription` come from string resources (EN + FR).
+- Single-choice rows use `Modifier.selectable(role = Role.RadioButton)`; section/day/card titles use `semantics { heading() }`.
+- Charts and bars need a text summary for TalkBack (`CountBarChart` `summary`).
+- Scrollable forms with text fields: `imePadding()` before `verticalScroll`.
+- Do not size layouts from `screenHeightDp`; use scroll or weights.
+
+## Behaviour
+- Destructive diary actions use soft-delete + Undo snackbar (`DiaryViewModel.deleteItem/undoDelete`).
+- Navigation transitions live in `navigation/AppNavHost.kt` (tabs fade, drill-downs slide).
+- Content width is capped at 840dp in `AppRoot.kt`.

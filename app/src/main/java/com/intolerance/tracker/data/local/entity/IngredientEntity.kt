@@ -15,6 +15,8 @@ data class IngredientEntity(
     val servingNote: String = "",
     val sources: String = "",
     val confidence: String = "moderate",
+    val ratingAgreement: String = "",
+    val classificationsJson: String = "",
     val isCustom: Boolean = false,
     val isFavorite: Boolean = false
 )

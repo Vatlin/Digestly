@@ -1,6 +1,9 @@
 package com.intolerance.tracker.ui
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -11,8 +14,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -23,6 +28,8 @@ import com.intolerance.tracker.ui.navigation.AppNavHost
 import com.intolerance.tracker.ui.navigation.DeepLink
 import com.intolerance.tracker.ui.navigation.Routes
 import com.intolerance.tracker.ui.startup.StartupViewModel
+
+private val MaxContentWidth = 840.dp
 
 @Composable
 fun FodmapGuideAppRoot(
@@ -90,8 +97,8 @@ fun FodmapGuideAppRoot(
         )
     }
 
-    val onAddClick: () -> Unit = {
-        navigationViewModel.onAddClick { navController.navigate(Routes.ADD) }
+    val onAddClick: (String) -> Unit = { route ->
+        navigationViewModel.onAddClick { navController.navigate(route) }
     }
 
     val topLevelRoutes = setOf(
@@ -115,11 +122,17 @@ fun FodmapGuideAppRoot(
             }
         }
     ) { padding ->
-        AppNavHost(
-            navController = navController,
-            modifier = Modifier.padding(padding),
-            onAddClick = onAddClick,
-            step2DeepLinkChallengeId = step2DeepLinkChallengeId
-        )
+        // Keep content readable on tablets/foldables: cap width and centre.
+        Box(
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentAlignment = Alignment.TopCenter
+        ) {
+            AppNavHost(
+                navController = navController,
+                modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize(),
+                onAddClick = onAddClick,
+                step2DeepLinkChallengeId = step2DeepLinkChallengeId
+            )
+        }
     }
 }
