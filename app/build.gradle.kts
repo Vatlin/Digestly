@@ -10,7 +10,7 @@ plugins {
 
 android {
     namespace = "com.intolerance.tracker"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.intolerance.tracker"
@@ -66,17 +66,17 @@ dependencies {
 
     implementation(libs.appcompat)
     implementation(libs.coreKtx)
-    implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("androidx.core:core-splashscreen:1.2.0")
     implementation(libs.lifecycleRuntimeKtx)
     implementation(libs.activityCompose)
-    implementation("androidx.compose.ui:ui")
-    implementation("androidx.compose.ui:ui-graphics")
-    implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.material:material-icons-extended")
-    implementation("androidx.navigation:navigation-compose:2.8.4")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
-    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+    implementation(libs.composeUi)
+    implementation(libs.composeUiGraphics)
+    implementation(libs.composeUiToolingPreview)
+    implementation(libs.composeMaterial3)
+    implementation(libs.composeMaterialIconsExtended)
+    implementation(libs.navigationCompose)
+    implementation(libs.lifecycleViewmodelCompose)
+    implementation(libs.lifecycleRuntimeCompose)
 
     implementation(libs.roomRuntime)
     implementation(libs.roomKtx)
@@ -90,7 +90,7 @@ dependencies {
     implementation(libs.errorProneAnnotations)
     implementation(libs.hiltNavigationCompose)
     implementation(libs.hiltWork)
-    ksp("androidx.hilt:hilt-compiler:1.2.0")
+    ksp("androidx.hilt:hilt-compiler:1.4.0")
 
     implementation(libs.vicoCompose)
     implementation(libs.vicoComposeM3)
@@ -100,9 +100,9 @@ dependencies {
     testImplementation(libs.kotlinxCoroutinesTest)
     androidTestImplementation(libs.androidxJunitExt)
     androidTestImplementation(libs.espressoCore)
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    debugImplementation("androidx.compose.ui:ui-tooling")
-    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    androidTestImplementation(libs.composeUiTestJunit4)
+    debugImplementation(libs.composeUiTooling)
+    debugImplementation(libs.composeUiTestManifest)
 }
 
 detekt {

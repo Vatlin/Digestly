@@ -23,7 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.data.local.entity.MealType
@@ -47,7 +47,7 @@ fun LogMealScreen(
         topBar = {
             AppTopBar(
                 title = stringResource(
-                    if (screenState.isEditing) R.string.edit_meal_title else R.string.log_meal_title
+                    if (screenState.isEditing && !isDuplicate) R.string.edit_meal_title else R.string.log_meal_title
                 ),
                 actions = {
                     if (isDuplicate && screenState.isEditing) {
@@ -82,7 +82,7 @@ fun LogMealScreen(
                         ) {
                             Text(
                                 stringResource(
-                                    if (screenState.isEditing) R.string.save_changes else R.string.save_meal
+                                    if (screenState.isEditing && !isDuplicate) R.string.save_changes else R.string.save_meal
                                 )
                             )
                         }

@@ -44,6 +44,7 @@ class IngredientRepository @Inject constructor(
             recoverOrphanLinksFromV5Order()
         }
 
+        mealDao.deleteOrphanMealIngredients()
         val oldIdToExternal = ingredientDao.observeAll().first()
             .associate { it.id to it.externalId }
         if (ingredientCount > 0) {
@@ -263,7 +264,7 @@ class IngredientRepository @Inject constructor(
     )
 
     private companion object {
-        const val INGREDIENT_SEED_VERSION = 18
+        const val INGREDIENT_SEED_VERSION = 19
         const val V5_ID_ORDER_ASSET = "migrations/ingredient_id_order_v5.json"
         const val V11_ALIAS_ASSET = "migrations/ingredient_external_id_aliases_v11.json"
 

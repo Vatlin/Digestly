@@ -9,16 +9,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -51,13 +53,7 @@ fun GasSelectedPreview(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(
-            text = "$level",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            color = semantic.gasAccentDeep,
-            modifier = Modifier.padding(horizontal = 8.dp)
-        )
+        GasLevelIcon(level = level, modifier = Modifier.size(48.dp), tint = semantic.gasAccentDeep)
         Column {
             Text(
                 text = LocalizedLabels.gasLevelLabel(level),
@@ -80,20 +76,38 @@ fun GasSeveritySlider(
     onLevelSelected: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val semantic = appSemanticColors()
+    val haptic = LocalHapticFeedback.current
     Column(modifier = modifier.fillMaxWidth()) {
-        GasSelectedPreview(selectedLevel = selectedLevel)
+        GasSelectedPreview(selectedLevel = selectedLevel, modifier = Modifier.padding(top = Spacing.s))
         Slider(
             value = selectedLevel.toFloat(),
-            onValueChange = { onLevelSelected(snapGasSliderValue(it)) },
+            onValueChange = { raw ->
+                val snapped = snapGasSliderValue(raw)
+                if (snapped != selectedLevel) {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onLevelSelected(snapped)
+                }
+            },
             valueRange = GasSeverity.MIN.toFloat()..GasSeverity.MAX.toFloat(),
             steps = GAS_SLIDER_STEPS,
-            colors = SliderDefaults.colors(
-                thumbColor = semantic.gasAccent,
-                activeTrackColor = semantic.gasAccent,
-                activeTickColor = semantic.gasAccentPale
-            )
+            colors = greenSliderColors()
         )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.xs),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            GasSeverity.LEVELS.forEach { level ->
+                GasLevelIcon(
+                    level = level.level,
+                    modifier = Modifier.size(28.dp),
+                    tint = if (level.level == selectedLevel) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.outline
+                    }
+                )
+            }
+        }
     }
 }
 

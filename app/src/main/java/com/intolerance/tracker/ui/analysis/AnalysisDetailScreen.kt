@@ -23,7 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.domain.analysis.EvidenceLevel
@@ -78,7 +78,7 @@ fun AnalysisDetailScreen(
             ) {
                 item { VerdictCard(content) }
                 item { OnsetCard(content) }
-                item { ExposureTrendCard(content) }
+                item { ExposureTrendCard(content, onRangeChange = viewModel::setTrendRange) }
                 item { DetailsCard(content) }
             }
         }

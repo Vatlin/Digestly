@@ -75,6 +75,10 @@ interface MealDao {
     @Query("DELETE FROM meal_ingredients WHERE mealId = :mealId")
     suspend fun deleteIngredientsForMeal(mealId: Long)
 
+    /** Links whose meal no longer exists; they would attach to any later meal reusing that id. */
+    @Query("DELETE FROM meal_ingredients WHERE mealId NOT IN (SELECT id FROM meal_events)")
+    suspend fun deleteOrphanMealIngredients()
+
     @Query("DELETE FROM meal_events WHERE id = :id")
     suspend fun deleteMeal(id: Long)
 
@@ -102,6 +106,9 @@ interface MealDao {
         ingredientIds: List<Long>,
         quantityNotes: Map<Long, String> = emptyMap()
     ): Long {
+        // An imported meal can reuse an existing id; REPLACE only swaps the meal row, so stale
+        // links from the previous owner of that id would otherwise merge into the new meal.
+        if (meal.id != 0L) deleteIngredientsForMeal(meal.id)
         val mealId = insertMeal(meal)
         if (ingredientIds.isNotEmpty()) {
             insertMealIngredients(

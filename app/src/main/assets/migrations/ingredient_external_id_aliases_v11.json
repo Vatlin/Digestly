@@ -9,7 +9,6 @@
     "figs": "fig",
     "persimmons": "persimmon",
     "tamarilloes": "tamarillo",
-    "beans": "green_beans",
     "agave_nectar": "agave_syrup",
     "plain_sweet_cookies_more_than_3": "plain_sweet_cookies",
     "wheat_based_crackers_crispbreads_more_than_3": "crackers",
@@ -24,22 +23,11 @@
     "some_spelt_sourdough_breads": "spelt_sourdough_bread",
     "dragonfruit": "dragon_fruit",
     "flaxseed": "flax_seeds",
-    "leeks": "leek_bulb",
     "mozzarella": "mozzarella_cheese",
     "oats_rolled_oats": "oats_rolled",
-    "mushrooms": "mushrooms_button",
     "artichokes_globe": "artichoke",
     "millet_puffed_millet": "millet",
-    "bell_peppers": "bell_pepper_red",
     "tomatoes": "tomato",
-    "white_peaches": "peach",
-    "asian_pears": "pear",
-    "savoy_cabbage": "cabbage_green",
-    "sugar_snap_peas": "snow_peas",
-    "bocconcini": "mozzarella_cheese",
-    "lactose_free_yogurt": "greek_yoghurt_lactose_free",
-    "soy_milk": "soy_milk_soy_protein",
-    "spelt": "spelt_sourdough_bread",
-    "pasta": "wheat_pasta"
+    "white_peaches": "peach"
   }
 }

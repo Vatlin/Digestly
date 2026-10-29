@@ -38,6 +38,7 @@ class AnalysisDetailViewModel @Inject constructor(
 
     private var activeIngredientId: Long? = null
     private var activeOutcomeType: OutcomeAnalysisType = OutcomeAnalysisType.GAS
+    private var trendRange: TrendRange = TrendRange.SIX_MONTHS
 
     init {
         viewModelScope.launch {
@@ -53,6 +54,25 @@ class AnalysisDetailViewModel @Inject constructor(
     fun retry() {
         val ingredientId = activeIngredientId ?: return
         load(ingredientId, activeOutcomeType)
+    }
+
+    fun setTrendRange(range: TrendRange) {
+        if (range == trendRange) return
+        trendRange = range
+        val current = (_state.value as? UiState.Content)?.value ?: return
+        _state.value = UiState.Content(current.copy(trendRange = range))
+        val ingredientId = activeIngredientId ?: return
+        val outcomeType = activeOutcomeType
+        viewModelScope.launch {
+            runCatching {
+                analysisRepository.getMonthlyExposureTrend(ingredientId, outcomeType, range)
+            }.onSuccess { trend ->
+                // Ignore a stale result if the user already picked another range or ingredient.
+                if (trendRange != range || activeIngredientId != ingredientId) return@onSuccess
+                val latest = (_state.value as? UiState.Content)?.value ?: return@onSuccess
+                _state.value = UiState.Content(latest.copy(exposureTrend = trend, trendRange = range))
+            }
+        }
     }
 
     fun load(ingredientId: Long, outcomeType: OutcomeAnalysisType) {
@@ -71,7 +91,7 @@ class AnalysisDetailViewModel @Inject constructor(
                 val exposureTrend = analysisRepository.getMonthlyExposureTrend(
                     ingredientId,
                     outcomeType,
-                    TrendRange.SIX_MONTHS
+                    trendRange
                 )
                 val gasBand = analysisRepository.getGasBand()
                 val gasThreshold = settingsRepository.gasThreshold.first()
@@ -83,6 +103,7 @@ class AnalysisDetailViewModel @Inject constructor(
                     ingredientName = ingredient?.name.orEmpty(),
                     suspect = suspect,
                     exposureTrend = exposureTrend,
+                    trendRange = trendRange,
                     outcomeType = outcomeType,
                     gasThreshold = gasThreshold,
                     bristolThreshold = bristolThreshold,
@@ -105,6 +126,7 @@ data class AnalysisDetailContent(
     val ingredientName: String = "",
     val suspect: SuspectResult? = null,
     val exposureTrend: List<SuspectClearPoint> = emptyList(),
+    val trendRange: TrendRange = TrendRange.SIX_MONTHS,
     val outcomeType: OutcomeAnalysisType = OutcomeAnalysisType.GAS,
     val gasThreshold: Int = GasSeverity.DEFAULT_THRESHOLD,
     val bristolThreshold: Int = 0,

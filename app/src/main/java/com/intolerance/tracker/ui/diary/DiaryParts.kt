@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.ui.unit.dp
@@ -52,15 +53,20 @@ internal fun AddEntryMenu(
     expanded: Boolean,
     onToggle: () -> Unit,
     onLogMeal: () -> Unit,
-    onLogOutcome: () -> Unit
+    onLogOutcome: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.m)
+    ) {
         AnimatedVisibility(
             visible = expanded,
             enter = fadeIn() + expandVertically(expandFrom = Alignment.Bottom),
             exit = fadeOut() + shrinkVertically(shrinkTowards = Alignment.Bottom)
         ) {
-            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 ExtendedFloatingActionButton(
                     onClick = onLogOutcome,
                     icon = { Icon(Icons.Default.Healing, contentDescription = null) },
@@ -83,16 +89,21 @@ internal fun AddEntryMenu(
         }
         FloatingActionButton(
             onClick = onToggle,
-            modifier = Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary, FloatingActionButtonDefaults.shape),
-            containerColor = MaterialTheme.colorScheme.surface,
-            contentColor = MaterialTheme.colorScheme.primary,
+            shape = CircleShape,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
             elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
         ) {
             Icon(
                 if (expanded) Icons.Default.Close else Icons.Default.Add,
-                contentDescription = stringResource(R.string.cd_add_entry)
+                contentDescription = null
             )
         }
+        Text(
+            text = stringResource(R.string.cd_add_entry),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 

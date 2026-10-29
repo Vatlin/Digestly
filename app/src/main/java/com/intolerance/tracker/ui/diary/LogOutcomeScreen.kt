@@ -27,13 +27,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.data.local.entity.OutcomeLogMode
 import com.intolerance.tracker.ui.common.AppTopBar
-import com.intolerance.tracker.ui.common.BristolPicker
-import com.intolerance.tracker.ui.common.GasPicker
+import com.intolerance.tracker.ui.common.BristolSliderPicker
+import com.intolerance.tracker.ui.common.GasSliderPicker
 import com.intolerance.tracker.ui.common.LocalizedLabels
 import com.intolerance.tracker.ui.common.UiState
 import com.intolerance.tracker.ui.common.UiStateContent
@@ -110,10 +110,10 @@ fun LogOutcomeScreen(
                     }
                 }
                 if (formState.logMode != OutcomeLogMode.BRISTOL_ONLY) {
-                    GasPicker(selectedLevel = formState.gasLevel, onLevelSelected = viewModel::setGas)
+                    GasSliderPicker(selectedLevel = formState.gasLevel, onLevelSelected = viewModel::setGas)
                 }
                 if (formState.logMode != OutcomeLogMode.GAS_ONLY) {
-                    BristolPicker(
+                    BristolSliderPicker(
                         selectedType = formState.bristolType,
                         onTypeSelected = { viewModel.setBristol(it.toFloat()) }
                     )

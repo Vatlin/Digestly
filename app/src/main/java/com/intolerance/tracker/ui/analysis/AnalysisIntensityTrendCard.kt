@@ -9,6 +9,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -58,20 +59,23 @@ fun AnalysisIntensityTrendCard(
                 )
             }
         }
-        SafeColumnChart(
-            values = visible.map { it.value.toFloat() },
-            xLabels = visible.map { it.label },
-            yAxisLabel = stringResource(R.string.symptom_trend_y),
-            axisConfig = PercentAxis,
-            barThickness = 10.dp,
-            scrollable = true,
-            modifier = Modifier.padding(top = 8.dp),
-            emptyLabel = if (dataState.isLoading) {
-                stringResource(R.string.loading_trend)
-            } else {
-                stringResource(R.string.no_trend_data)
-            }
-        )
+        // Keyed on the window so the chart (and its scroll position) rebuilds for the new bar count.
+        key(window) {
+            SafeColumnChart(
+                values = visible.map { it.value.toFloat() },
+                xLabels = visible.map { it.label },
+                yAxisLabel = stringResource(R.string.symptom_trend_y),
+                axisConfig = PercentAxis,
+                barThickness = 10.dp,
+                scrollable = true,
+                modifier = Modifier.padding(top = 8.dp),
+                emptyLabel = if (dataState.isLoading) {
+                    stringResource(R.string.loading_trend)
+                } else {
+                    stringResource(R.string.no_trend_data)
+                }
+            )
+        }
     }
 }
 

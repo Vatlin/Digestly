@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,12 +25,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.domain.analysis.EvidenceLevel
 import com.intolerance.tracker.domain.analysis.OnsetHistogramBinner
 import com.intolerance.tracker.domain.analysis.OutcomeAnalysisType
+import com.intolerance.tracker.domain.analysis.TrendRange
+import com.intolerance.tracker.ui.common.AppFilterChip
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
 import com.intolerance.tracker.ui.common.ChartLegendItem
@@ -136,11 +139,27 @@ internal fun OnsetCard(content: AnalysisDetailContent) {
 }
 
 @Composable
-internal fun ExposureTrendCard(content: AnalysisDetailContent) {
+internal fun ExposureTrendCard(
+    content: AnalysisDetailContent,
+    onRangeChange: (TrendRange) -> Unit
+) {
     val chart = chartColors()
     val symptomColor = chart.symptom
     val clearColor = chart.clear
     InfoCard(title = stringResource(R.string.exposure_trend_title, content.ingredientName)) {
+        // Chips stay visible even with no data so a short range can always be widened.
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(top = 8.dp)
+        ) {
+            TrendRange.entries.forEach { option ->
+                AppFilterChip(
+                    selected = content.trendRange == option,
+                    onClick = { onRangeChange(option) },
+                    label = { Text(trendRangeLabel(option)) }
+                )
+            }
+        }
         val trend = content.exposureTrend
         if (trend.none { it.symptomCount + it.clearCount > 0 }) {
             Text(
@@ -157,15 +176,26 @@ internal fun ExposureTrendCard(content: AnalysisDetailContent) {
             ChartLegendItem(symptomColor, stringResource(R.string.legend_symptom))
             ChartLegendItem(clearColor, stringResource(R.string.legend_clear))
         }
-        StackedCountBarChart(
-            symptomValues = trend.map { it.symptomCount },
-            clearValues = trend.map { it.clearCount },
-            xLabels = trend.map { it.label },
-            summary = stringResource(R.string.exposure_chart_a11y),
-            symptomColor = symptomColor,
-            clearColor = clearColor
-        )
+        // Keyed on the range so the chart rebuilds instead of reusing state from another bar count.
+        key(content.trendRange) {
+            StackedCountBarChart(
+                symptomValues = trend.map { it.symptomCount },
+                clearValues = trend.map { it.clearCount },
+                xLabels = trend.map { it.label },
+                summary = stringResource(R.string.exposure_chart_a11y),
+                symptomColor = symptomColor,
+                clearColor = clearColor
+            )
+        }
     }
+}
+
+@Composable
+private fun trendRangeLabel(range: TrendRange): String = when (range) {
+    TrendRange.THREE_MONTHS -> stringResource(R.string.trend_range_3mo)
+    TrendRange.SIX_MONTHS -> stringResource(R.string.trend_range_6mo)
+    TrendRange.TWELVE_MONTHS -> stringResource(R.string.trend_range_12mo)
+    TrendRange.ALL -> stringResource(R.string.trend_range_all)
 }
 
 @Composable

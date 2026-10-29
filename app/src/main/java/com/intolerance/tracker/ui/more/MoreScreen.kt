@@ -23,7 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.data.preferences.AppLanguage
@@ -97,6 +97,10 @@ fun MoreScreen(
                             shape = SegmentedButtonDefaults.itemShape(
                                 index = index,
                                 count = ThemeMode.entries.size
+                            ),
+                            colors = SegmentedButtonDefaults.colors(
+                                activeContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                activeContentColor = MaterialTheme.colorScheme.onSurface
                             )
                         ) {
                             Text(LocalizedLabels.themeMode(mode))
@@ -113,6 +117,10 @@ fun MoreScreen(
                             shape = SegmentedButtonDefaults.itemShape(
                                 index = index,
                                 count = AppLanguage.entries.size
+                            ),
+                            colors = SegmentedButtonDefaults.colors(
+                                activeContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                activeContentColor = MaterialTheme.colorScheme.onSurface
                             )
                         ) {
                             Text(

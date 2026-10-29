@@ -11,12 +11,14 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FabPosition
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
@@ -39,10 +41,11 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.common.AppTopBar
+import com.intolerance.tracker.ui.common.BottomFade
 import com.intolerance.tracker.ui.common.EmptyState
 import com.intolerance.tracker.ui.common.FodmapBadge
 import com.intolerance.tracker.ui.common.InfoCard
@@ -102,8 +105,10 @@ fun DiaryScreen(
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButtonPosition = FabPosition.Center,
         floatingActionButton = {
             AddEntryMenu(
+                modifier = Modifier.offset(y = 12.dp),
                 expanded = addMenuExpanded,
                 onToggle = { addMenuExpanded = !addMenuExpanded },
                 onLogMeal = {
@@ -127,7 +132,7 @@ fun DiaryScreen(
                     start = Spacing.l,
                     end = Spacing.l,
                     top = Spacing.l,
-                    bottom = 96.dp
+                    bottom = 120.dp
                 ),
                 verticalArrangement = Arrangement.spacedBy(Spacing.m)
             ) {
@@ -178,6 +183,7 @@ fun DiaryScreen(
                     }
                 }
             }
+            BottomFade(modifier = Modifier.align(Alignment.BottomCenter))
         }
     }
 }
