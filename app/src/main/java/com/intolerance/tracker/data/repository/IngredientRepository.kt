@@ -106,22 +106,26 @@ class IngredientRepository @Inject constructor(
         for ((oldId, externalId) in oldIdToExternal) {
             val resolvedExternal = resolveExternalId(externalId, newExternalToId, externalAliases)
             val newId = resolvedExternal?.let { newExternalToId[it] }
-            if (newId == null) {
-                val reason = if (externalId in intentionalDrops) "retired" else "UNMAPPED"
-                Log.w(TAG, "Dropping meal links for $reason ingredient '$externalId'")
-                mealDao.deleteMealIngredientsByIngredientId(oldId)
-                continue
+            when {
+                newId == null -> dropMealLinks(oldId, externalId, externalId in intentionalDrops)
+                newId != oldId -> repointMealLinks(oldId, newId)
             }
-            if (newId == oldId) continue
-            val links = mealDao.getMealsWithIngredient(oldId)
-            for (link in links) {
-                val existing = mealDao.getIngredientsForMeal(link.mealId)
-                val alreadyHasNew = existing.any { it.ingredientId == newId }
-                if (alreadyHasNew) {
-                    mealDao.deleteMealIngredient(link.mealId, oldId)
-                } else {
-                    mealDao.remapMealIngredient(link.mealId, oldId, newId)
-                }
+        }
+    }
+
+    private suspend fun dropMealLinks(oldId: Long, externalId: String, retired: Boolean) {
+        val reason = if (retired) "retired" else "UNMAPPED"
+        Log.w(TAG, "Dropping meal links for $reason ingredient '$externalId'")
+        mealDao.deleteMealIngredientsByIngredientId(oldId)
+    }
+
+    private suspend fun repointMealLinks(oldId: Long, newId: Long) {
+        for (link in mealDao.getMealsWithIngredient(oldId)) {
+            val alreadyHasNew = mealDao.getIngredientsForMeal(link.mealId).any { it.ingredientId == newId }
+            if (alreadyHasNew) {
+                mealDao.deleteMealIngredient(link.mealId, oldId)
+            } else {
+                mealDao.remapMealIngredient(link.mealId, oldId, newId)
             }
         }
     }
@@ -249,15 +253,16 @@ class IngredientRepository @Inject constructor(
         val array = JSONObject(json).getJSONArray("ingredients")
         for (i in 0 until array.length()) {
             val asset = IngredientAsset.fromJson(array.getJSONObject(i))
-            val existing = ingredientDao.getByExternalId(asset.id) ?: continue
-            if (existing.isCustom) continue
-            ingredientDao.update(
-                existing.copy(
-                    name = asset.name,
-                    synonyms = asset.synonyms.joinToString("|"),
-                    servingNote = asset.servingNote
+            val existing = ingredientDao.getByExternalId(asset.id)
+            if (existing != null && !existing.isCustom) {
+                ingredientDao.update(
+                    existing.copy(
+                        name = asset.name,
+                        synonyms = asset.synonyms.joinToString("|"),
+                        servingNote = asset.servingNote
+                    )
                 )
-            )
+            }
         }
     }
 

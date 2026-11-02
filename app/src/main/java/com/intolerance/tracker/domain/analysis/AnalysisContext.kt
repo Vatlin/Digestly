@@ -106,9 +106,9 @@ internal fun computeStats(tally: Tally, context: AnalysisContext): ExposureStats
     val (ciLow, ciHigh) = WilsonInterval.bounds(withSymptom, withTotal)
     val lift = rateWithout?.let { rateWith - it }
 
-    val evidence = if (rateWithout == null || lift == null ||
-        withTotal < CorrelationEngine.MIN_GROUP_MEALS || withoutTotal < CorrelationEngine.MIN_GROUP_MEALS
-    ) {
+    val tooFewMeals = withTotal < CorrelationEngine.MIN_GROUP_MEALS ||
+        withoutTotal < CorrelationEngine.MIN_GROUP_MEALS
+    val evidence = if (rateWithout == null || lift == null || tooFewMeals) {
         EvidenceLevel.INSUFFICIENT
     } else when {
         withTotal < CorrelationEngine.ESTABLISHED_MEALS -> EvidenceLevel.EARLY

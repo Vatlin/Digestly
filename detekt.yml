@@ -17,11 +17,35 @@ complexity:
   LongMethod:
     active: true
     threshold: 80
+    # Long declarative UI trees are idiomatic in Compose; non-UI functions still count.
+    ignoreAnnotated: ['Composable']
   LongParameterList:
     active: true
     functionThreshold: 8
+    # Screens take their state and callbacks as parameters.
+    ignoreAnnotated: ['Composable']
+  # Repositories and view models are cohesive facades; DAOs list one query per method.
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 25
+    thresholdInClasses: 35
+    thresholdInInterfaces: 25
+    thresholdInObjects: 25
+    ignoreAnnotated: ['Dao']
+  CyclomaticComplexMethod:
+    active: true
+    # Branching UI (when over states, drawing code) is idiomatic in Compose.
+    ignoreAnnotated: ['Composable']
+    excludes: ['**/test/**', '**/androidTest/**']
+  NestedBlockDepth:
+    active: true
+    excludes: ['**/test/**', '**/androidTest/**']
 
 style:
+  ReturnCount:
+    active: true
+    max: 4
+    excludeGuardClauses: true
   UnusedPrivateMember:
     active: true
     ignoreAnnotated: ['Preview']
@@ -32,6 +56,10 @@ style:
     active: false
 
 naming:
+  MatchingDeclarationName:
+    active: true
+    # These files hold one class plus composables/helpers on purpose.
+    excludes: ['**/ChartComponents.kt', '**/FodmapHubParts.kt', '**/AppLocaleHost.kt']
   FunctionNaming:
     active: true
     # Composable functions are PascalCase by convention.

@@ -42,27 +42,18 @@ object DiaryCsvFormat {
         }
     }
 
+    private val EXACT_HEADER_ROWS = listOf(
+        "id,timestamp_epoch,timestamp,meal_type,notes,ingredients",
+        "id,timestamp,meal_type,notes,ingredients",
+        "id,timestamp_epoch,timestamp,gas,bristol,mode,notes",
+        "id,timestamp,gas,bristol,mode,notes",
+        "step,started_at"
+    )
+
     fun isHeaderRow(line: String): Boolean {
         val trimmed = line.trim()
-        if (trimmed.equals("id,timestamp_epoch,timestamp,meal_type,notes,ingredients", ignoreCase = true)) {
-            return true
-        }
-        if (trimmed.equals("id,timestamp,meal_type,notes,ingredients", ignoreCase = true)) {
-            return true
-        }
-        if (trimmed.equals("id,timestamp_epoch,timestamp,gas,bristol,mode,notes", ignoreCase = true)) {
-            return true
-        }
-        if (trimmed.equals("id,timestamp,gas,bristol,mode,notes", ignoreCase = true)) {
-            return true
-        }
-        if (trimmed.equals("step,started_at", ignoreCase = true)) {
-            return true
-        }
-        if (trimmed.startsWith("step,started_at,", ignoreCase = true)) {
-            return true
-        }
-        return false
+        return EXACT_HEADER_ROWS.any { trimmed.equals(it, ignoreCase = true) } ||
+            trimmed.startsWith("step,started_at,", ignoreCase = true)
     }
 
     fun shouldSkipLine(line: String): Boolean {

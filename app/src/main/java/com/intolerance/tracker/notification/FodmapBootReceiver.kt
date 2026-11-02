@@ -12,13 +12,7 @@ import kotlinx.coroutines.launch
 class FodmapBootReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != Intent.ACTION_BOOT_COMPLETED &&
-            intent.action != Intent.ACTION_MY_PACKAGE_REPLACED &&
-            intent.action != Intent.ACTION_TIMEZONE_CHANGED &&
-            intent.action != Intent.ACTION_TIME_CHANGED
-        ) {
-            return
-        }
+        if (intent.action !in RESCHEDULE_ACTIONS) return
 
         val pendingResult = goAsync()
         val scheduler = EntryPointAccessors.fromApplication(
@@ -34,5 +28,14 @@ class FodmapBootReceiver : BroadcastReceiver() {
                 pendingResult.finish()
             }
         }
+    }
+
+    private companion object {
+        val RESCHEDULE_ACTIONS = setOf(
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIMEZONE_CHANGED,
+            Intent.ACTION_TIME_CHANGED
+        )
     }
 }

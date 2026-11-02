@@ -62,61 +62,9 @@ class ImportRepository @Inject constructor(
                 diaryRepository.deleteAllOutcomes()
             }
 
-            for (meal in parsed.meals) {
-                runCatching {
-                    val ingredientIds = mutableListOf<Long>()
-                    val quantityNotes = mutableMapOf<Long, String>()
-                    for (entry in meal.ingredients) {
-                        val resolved = resolveIngredient(entry, warnings)
-                        ingredientIds.add(resolved)
-                        if (entry.quantityNote.isNotBlank()) {
-                            quantityNotes[resolved] = DiaryCsvFormat.unguardFormula(entry.quantityNote)
-                        }
-                    }
-                    diaryRepository.importMeal(
-                        id = meal.id,
-                        occurredAt = meal.occurredAt,
-                        mealType = meal.mealType,
-                        ingredientIds = ingredientIds,
-                        notes = meal.notes,
-                        quantityNotes = quantityNotes
-                    )
-                    mealsImported++
-                }.onFailure { e ->
-                    if (e is CancellationException) throw e
-                    val reason = e.message ?: context.getString(R.string.import_warn_failed)
-                    warnings.add(context.getString(R.string.import_warn_meal_row, meal.id, reason))
-                }
-            }
-
-            for (outcome in parsed.outcomes) {
-                runCatching {
-                    diaryRepository.importOutcome(
-                        id = outcome.id,
-                        occurredAt = outcome.occurredAt,
-                        gasLevel = outcome.gasLevel,
-                        bristolType = outcome.bristolType,
-                        logMode = outcome.logMode,
-                        notes = outcome.notes
-                    )
-                    outcomesImported++
-                }.onFailure { e ->
-                    if (e is CancellationException) throw e
-                    val reason = e.message ?: context.getString(R.string.import_warn_failed)
-                    warnings.add(context.getString(R.string.import_warn_outcome_row, outcome.id, reason))
-                }
-            }
-
-            parsed.fodmapProgress?.let { progress ->
-                runCatching {
-                    fodmapDao.insertProgress(progress)
-                    fodmapImported = true
-                }.onFailure { e ->
-                    if (e is CancellationException) throw e
-                    val reason = e.message ?: context.getString(R.string.import_warn_failed)
-                    warnings.add(context.getString(R.string.import_warn_progress, reason))
-                }
-            }
+            mealsImported = importMeals(parsed.meals, warnings)
+            outcomesImported = importOutcomes(parsed.outcomes, warnings)
+            fodmapImported = importProgress(parsed.fodmapProgress, warnings)
 
             // Replacing everything with nothing would silently wipe the diary: roll back instead.
             if (replaceDiary && mealsImported == 0 && outcomesImported == 0) {
@@ -133,6 +81,70 @@ class ImportRepository @Inject constructor(
             warnings = warnings
         )
     }
+
+    private suspend fun importMeals(meals: List<ParsedMeal>, warnings: MutableList<String>): Int {
+        var imported = 0
+        for (meal in meals) {
+            runCatching {
+                val ingredientIds = mutableListOf<Long>()
+                val quantityNotes = mutableMapOf<Long, String>()
+                for (entry in meal.ingredients) {
+                    val resolved = resolveIngredient(entry, warnings)
+                    ingredientIds.add(resolved)
+                    if (entry.quantityNote.isNotBlank()) {
+                        quantityNotes[resolved] = DiaryCsvFormat.unguardFormula(entry.quantityNote)
+                    }
+                }
+                diaryRepository.importMeal(
+                    id = meal.id,
+                    occurredAt = meal.occurredAt,
+                    mealType = meal.mealType,
+                    ingredientIds = ingredientIds,
+                    notes = meal.notes,
+                    quantityNotes = quantityNotes
+                )
+                imported++
+            }.onFailure { e ->
+                if (e is CancellationException) throw e
+                warnings.add(context.getString(R.string.import_warn_meal_row, meal.id, failureReason(e)))
+            }
+        }
+        return imported
+    }
+
+    private suspend fun importOutcomes(outcomes: List<ParsedOutcome>, warnings: MutableList<String>): Int {
+        var imported = 0
+        for (outcome in outcomes) {
+            runCatching {
+                diaryRepository.importOutcome(
+                    id = outcome.id,
+                    occurredAt = outcome.occurredAt,
+                    gasLevel = outcome.gasLevel,
+                    bristolType = outcome.bristolType,
+                    logMode = outcome.logMode,
+                    notes = outcome.notes
+                )
+                imported++
+            }.onFailure { e ->
+                if (e is CancellationException) throw e
+                warnings.add(context.getString(R.string.import_warn_outcome_row, outcome.id, failureReason(e)))
+            }
+        }
+        return imported
+    }
+
+    private suspend fun importProgress(progress: FodmapProgressEntity?, warnings: MutableList<String>): Boolean {
+        if (progress == null) return false
+        return runCatching { fodmapDao.insertProgress(progress) }
+            .onFailure { e ->
+                if (e is CancellationException) throw e
+                warnings.add(context.getString(R.string.import_warn_progress, failureReason(e)))
+            }
+            .isSuccess
+    }
+
+    private fun failureReason(e: Throwable): String =
+        e.message ?: context.getString(R.string.import_warn_failed)
 
     /** Reads at most [MAX_IMPORT_CHARS] characters; fails instead of buffering an oversized file. */
     private fun readCapped(reader: Reader): String {

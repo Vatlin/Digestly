@@ -1,6 +1,9 @@
 package com.intolerance.tracker.data.repository
 
 import android.content.Context
+import com.intolerance.tracker.data.local.entity.FodmapProgressEntity
+import com.intolerance.tracker.data.local.entity.OutcomeEventEntity
+import com.intolerance.tracker.data.local.entity.MealEventEntity
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
 import com.intolerance.tracker.R
@@ -46,75 +49,11 @@ class ExportRepository @Inject constructor(
         FileWriter(file).use { writer ->
             writer.appendLine(DiaryCsvFormat.VERSION_HEADER)
             writer.appendLine()
-
-            writer.appendLine(DiaryCsvFormat.SECTION_MEALS)
-            writer.appendLine(DiaryCsvFormat.formatCsvRow(DiaryCsvFormat.MEAL_HEADERS_V2))
-            meals.forEach { meal ->
-                val links = mealDao.getIngredientsForMeal(meal.id)
-                val ingredientEntries = links.mapNotNull { link ->
-                    val ingredient = ingredientDao.getById(link.ingredientId) ?: return@mapNotNull null
-                    DiaryCsvFormat.encodeIngredientEntry(
-                        externalId = ingredient.externalId,
-                        name = DiaryCsvFormat.guardFormula(ingredient.name),
-                        quantityNote = DiaryCsvFormat.guardFormula(link.quantityNote)
-                    )
-                }.joinToString(";")
-                writer.appendLine(
-                    DiaryCsvFormat.formatCsvRow(
-                        listOf(
-                            meal.id.toString(),
-                            meal.occurredAt.toString(),
-                            dateFormat.format(Date(meal.occurredAt)),
-                            meal.mealType,
-                            DiaryCsvFormat.guardFormula(meal.notes),
-                            ingredientEntries
-                        )
-                    )
-                )
-            }
-
+            writeMealSection(writer, meals)
             writer.appendLine()
-            writer.appendLine(DiaryCsvFormat.SECTION_OUTCOMES)
-            writer.appendLine(DiaryCsvFormat.formatCsvRow(DiaryCsvFormat.OUTCOME_HEADERS_V2))
-            outcomes.forEach { outcome ->
-                writer.appendLine(
-                    DiaryCsvFormat.formatCsvRow(
-                        listOf(
-                            outcome.id.toString(),
-                            outcome.occurredAt.toString(),
-                            dateFormat.format(Date(outcome.occurredAt)),
-                            outcome.gasLevel?.toString().orEmpty(),
-                            outcome.bristolType?.toString().orEmpty(),
-                            outcome.logMode,
-                            DiaryCsvFormat.guardFormula(outcome.notes)
-                        )
-                    )
-                )
-            }
-
+            writeOutcomeSection(writer, outcomes)
             writer.appendLine()
-            writer.appendLine(DiaryCsvFormat.SECTION_FODMAP)
-            writer.appendLine(DiaryCsvFormat.formatCsvRow(DiaryCsvFormat.FODMAP_HEADERS))
-            progress?.let { p ->
-                writer.appendLine(
-                    DiaryCsvFormat.formatCsvRow(
-                        listOf(
-                            p.currentStep,
-                            p.stepStartedAt?.toString().orEmpty(),
-                            p.onboardingCompleted.toString(),
-                            p.eligibilityPassed.toString(),
-                            p.firstLineCompleted.toString(),
-                            p.lactoseTolerance,
-                            p.excessFructoseTolerance,
-                            p.sorbitolTolerance,
-                            p.mannitolTolerance,
-                            p.gosTolerance,
-                            p.fructansTolerance,
-                            p.lastRetestReminderAt?.toString().orEmpty()
-                        )
-                    )
-                )
-            }
+            writeProgressSection(writer, progress)
         }
 
         CsvExportResult(
@@ -122,6 +61,77 @@ class ExportRepository @Inject constructor(
             mealsExported = meals.size,
             outcomesExported = outcomes.size,
             fodmapExported = progress != null
+        )
+    }
+
+    private suspend fun writeMealSection(writer: FileWriter, meals: List<MealEventEntity>) {
+        writer.appendLine(DiaryCsvFormat.SECTION_MEALS)
+        writer.appendLine(DiaryCsvFormat.formatCsvRow(DiaryCsvFormat.MEAL_HEADERS_V2))
+        for (meal in meals) {
+            val ingredientEntries = mealDao.getIngredientsForMeal(meal.id).mapNotNull { link ->
+                val ingredient = ingredientDao.getById(link.ingredientId) ?: return@mapNotNull null
+                DiaryCsvFormat.encodeIngredientEntry(
+                    externalId = ingredient.externalId,
+                    name = DiaryCsvFormat.guardFormula(ingredient.name),
+                    quantityNote = DiaryCsvFormat.guardFormula(link.quantityNote)
+                )
+            }.joinToString(";")
+            writer.appendLine(
+                DiaryCsvFormat.formatCsvRow(
+                    listOf(
+                        meal.id.toString(),
+                        meal.occurredAt.toString(),
+                        dateFormat.format(Date(meal.occurredAt)),
+                        meal.mealType,
+                        DiaryCsvFormat.guardFormula(meal.notes),
+                        ingredientEntries
+                    )
+                )
+            )
+        }
+    }
+
+    private fun writeOutcomeSection(writer: FileWriter, outcomes: List<OutcomeEventEntity>) {
+        writer.appendLine(DiaryCsvFormat.SECTION_OUTCOMES)
+        writer.appendLine(DiaryCsvFormat.formatCsvRow(DiaryCsvFormat.OUTCOME_HEADERS_V2))
+        for (outcome in outcomes) {
+            writer.appendLine(
+                DiaryCsvFormat.formatCsvRow(
+                    listOf(
+                        outcome.id.toString(),
+                        outcome.occurredAt.toString(),
+                        dateFormat.format(Date(outcome.occurredAt)),
+                        outcome.gasLevel?.toString().orEmpty(),
+                        outcome.bristolType?.toString().orEmpty(),
+                        outcome.logMode,
+                        DiaryCsvFormat.guardFormula(outcome.notes)
+                    )
+                )
+            )
+        }
+    }
+
+    private fun writeProgressSection(writer: FileWriter, progress: FodmapProgressEntity?) {
+        writer.appendLine(DiaryCsvFormat.SECTION_FODMAP)
+        writer.appendLine(DiaryCsvFormat.formatCsvRow(DiaryCsvFormat.FODMAP_HEADERS))
+        if (progress == null) return
+        writer.appendLine(
+            DiaryCsvFormat.formatCsvRow(
+                listOf(
+                    progress.currentStep,
+                    progress.stepStartedAt?.toString().orEmpty(),
+                    progress.onboardingCompleted.toString(),
+                    progress.eligibilityPassed.toString(),
+                    progress.firstLineCompleted.toString(),
+                    progress.lactoseTolerance,
+                    progress.excessFructoseTolerance,
+                    progress.sorbitolTolerance,
+                    progress.mannitolTolerance,
+                    progress.gosTolerance,
+                    progress.fructansTolerance,
+                    progress.lastRetestReminderAt?.toString().orEmpty()
+                )
+            )
         )
     }
 
@@ -141,69 +151,29 @@ class ExportRepository @Inject constructor(
 
         val document = PdfDocument()
         try {
-            val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-            var page = document.startPage(pageInfo)
-            var canvas = page.canvas
-            var y = 40f
-
-            val titlePaint = Paint().apply {
-                textSize = 18f
-                isFakeBoldText = true
-            }
-            val bodyPaint = Paint().apply { textSize = 11f }
-            val smallPaint = Paint().apply {
-                textSize = 9f
-                color = 0xFF666666.toInt()
-            }
-
-            fun newLine(text: String, paint: Paint = bodyPaint, lineHeight: Float = 16f) {
-                var start = 0
-                do {
-                    if (y > 800f) {
-                        document.finishPage(page)
-                        val newPageInfo = PdfDocument.PageInfo.Builder(595, 842, document.pages.size + 1).create()
-                        page = document.startPage(newPageInfo)
-                        canvas = page.canvas
-                        y = 40f
-                    }
-                    var end = start + paint.breakText(text, start, text.length, true, PDF_TEXT_WIDTH, null)
-                    if (end <= start) end = text.length
-                    if (end < text.length) {
-                        val space = text.lastIndexOf(' ', end)
-                        if (space > start) end = space
-                    }
-                    canvas.drawText(text.substring(start, end), 40f, y, paint)
-                    y += lineHeight
-                    start = end
-                    while (start < text.length && text[start] == ' ') start++
-                } while (start < text.length)
-            }
-
-            newLine(context.getString(R.string.export_pdf_title), titlePaint, 24f)
-            newLine(
-                context.getString(R.string.export_generated, dateFormat.format(Date())),
-                smallPaint
-            )
-            y += 8f
+            val pdf = PdfTextWriter(document)
+            pdf.newLine(context.getString(R.string.export_pdf_title), pdf.titlePaint, 24f)
+            pdf.newLine(context.getString(R.string.export_generated, dateFormat.format(Date())), pdf.smallPaint)
+            pdf.space(8f)
 
             val phaseLabel = progress?.currentStep?.let(::fodmapStepLabel)
                 ?: context.getString(R.string.export_not_started)
-            newLine(context.getString(R.string.export_fodmap_phase, phaseLabel), bodyPaint)
-            y += 12f
+            pdf.newLine(context.getString(R.string.export_fodmap_phase, phaseLabel), pdf.bodyPaint)
+            pdf.space(12f)
 
-            newLine(context.getString(R.string.export_top_gas), titlePaint, 20f)
-            writeSuspects(gasSuspects, ::newLine)
-            y += 12f
+            pdf.newLine(context.getString(R.string.export_top_gas), pdf.titlePaint, 20f)
+            writeSuspects(gasSuspects, pdf::newLine)
+            pdf.space(12f)
 
-            newLine(context.getString(R.string.export_top_bristol), titlePaint, 20f)
-            writeSuspects(bristolSuspects, ::newLine)
-            y += 20f
+            pdf.newLine(context.getString(R.string.export_top_bristol), pdf.titlePaint, 20f)
+            writeSuspects(bristolSuspects, pdf::newLine)
+            pdf.space(20f)
 
-            newLine(context.getString(R.string.export_disclaimer_1), smallPaint)
-            newLine(context.getString(R.string.export_disclaimer_2), smallPaint)
-            newLine(context.getString(R.string.export_disclaimer_3), smallPaint)
+            pdf.newLine(context.getString(R.string.export_disclaimer_1), pdf.smallPaint)
+            pdf.newLine(context.getString(R.string.export_disclaimer_2), pdf.smallPaint)
+            pdf.newLine(context.getString(R.string.export_disclaimer_3), pdf.smallPaint)
 
-            document.finishPage(page)
+            pdf.finish()
             file.outputStream().use { document.writeTo(it) }
         } finally {
             document.close()
@@ -258,7 +228,6 @@ class ExportRepository @Inject constructor(
     }
 
     private companion object {
-        const val PDF_TEXT_WIDTH = 515f
         const val EXPORT_RETENTION_MS = 60 * 60 * 1000L
     }
 }
