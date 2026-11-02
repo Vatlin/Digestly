@@ -1,27 +1,30 @@
 package com.intolerance.tracker.ui.fodmap
 
-import com.intolerance.tracker.ui.common.AppButton
-
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Cancel
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.RadioButtonUnchecked
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.Button
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,20 +33,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
-import com.intolerance.tracker.data.local.entity.FodmapProgressEntity
+import com.intolerance.tracker.data.local.entity.ChallengeSessionEntity
 import com.intolerance.tracker.data.local.entity.FodmapTolerance
+import com.intolerance.tracker.domain.fodmap.ChallengeBoard
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
-import com.intolerance.tracker.ui.common.ExpandToggleButton
+import com.intolerance.tracker.ui.common.InfoCard
+import com.intolerance.tracker.ui.common.InfoTooltipButton
 import com.intolerance.tracker.ui.common.LocalizedLabels
+import com.intolerance.tracker.ui.theme.Spacing
 import com.intolerance.tracker.ui.theme.appSemanticColors
 
+/** Step 3 is a read-only summary: each subgroup's tolerance is derived from the Step 2 results. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FodmapStep3Screen(
@@ -52,32 +61,33 @@ fun FodmapStep3Screen(
     viewModel: FodmapViewModel = hiltViewModel()
 ) {
     val subgroups = viewModel.allSubgroups()
-    val progress by viewModel.progress.collectAsStateWithLifecycle(initialValue = null)
-    val challenges by viewModel.challenges.collectAsStateWithLifecycle(initialValue = emptyList())
+    // null until the first database emission, so "loading" is not mistaken for "no challenges".
+    val loadedChallenges by viewModel.challenges.collectAsStateWithLifecycle<List<ChallengeSessionEntity>?>(
+        initialValue = null
+    )
+    val challenges = loadedChallenges.orEmpty()
+    val isStep2Complete = remember(challenges) { ChallengeBoard.from(challenges).isComplete }
 
     Scaffold(
         topBar = {
             AppTopBar(
                 title = stringResource(R.string.step3_title),
-                navigationIcon = { AppTopBarBackButton(onClick = onBack) }
+                navigationIcon = { AppTopBarBackButton(onClick = onBack) },
+                actions = {
+                    InfoTooltipButton(
+                        text = stringResource(R.string.step3_intro),
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
             )
         }
     ) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            contentPadding = PaddingValues(Spacing.l),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s)
         ) {
-            item { Text(stringResource(R.string.step3_intro)) }
-            item {
-                OutlinedButton(
-                    onClick = { viewModel.recomputeTolerancesFromChallenges() },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.step3_sync_from_challenges))
-                }
-            }
-            if (progress == null) {
+            if (loadedChallenges == null) {
                 item {
                     Box(
                         modifier = Modifier.fillMaxWidth().padding(24.dp),
@@ -86,46 +96,64 @@ fun FodmapStep3Screen(
                         CircularProgressIndicator()
                     }
                 }
-            } else items(subgroups) { subgroup ->
-                val currentTolerance = progress?.let { toleranceForSubgroup(it, subgroup) }
-                    ?: FodmapTolerance.UNKNOWN
-                val derived = viewModel.derivedTolerance(subgroup, challenges)
-                val dayRange = viewModel.sequenceDayRange(subgroup, challenges)
-                SubgroupPersonalizationCard(
-                    subgroup = subgroup,
-                    currentTolerance = currentTolerance,
-                    derivedTolerance = derived,
-                    dayRange = dayRange,
-                    onSelect = { viewModel.setTolerance(subgroup, it) },
-                    onIngredientClick = onIngredientClick,
-                    loadGuidance = { tolerance ->
-                        viewModel.loadSubgroupIngredientGuidance(subgroup, tolerance)
+            } else {
+                if (!isStep2Complete) {
+                    item {
+                        InfoCard(title = stringResource(R.string.step3_preview_title)) {
+                            Text(
+                                stringResource(R.string.step3_preview_body),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
                     }
-                )
+                }
+                items(subgroups) { subgroup ->
+                    SubgroupResultCard(
+                        subgroup = subgroup,
+                        tolerance = viewModel.derivedTolerance(subgroup, challenges),
+                        onIngredientClick = onIngredientClick,
+                        loadGuidance = { tolerance ->
+                            viewModel.loadSubgroupIngredientGuidance(subgroup, tolerance)
+                        }
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-private fun SubgroupPersonalizationCard(
+private fun SubgroupResultCard(
     subgroup: String,
-    currentTolerance: FodmapTolerance,
-    derivedTolerance: FodmapTolerance,
-    dayRange: Pair<Int, Int>?,
-    onSelect: (FodmapTolerance) -> Unit,
+    tolerance: FodmapTolerance,
     onIngredientClick: (String) -> Unit,
     loadGuidance: suspend (FodmapTolerance) -> SubgroupIngredientGuidance
 ) {
-    var expanded by remember { mutableStateOf(false) }
     var guidance by remember { mutableStateOf<SubgroupIngredientGuidance?>(null) }
-
-    LaunchedEffect(currentTolerance, subgroup) {
-        guidance = loadGuidance(currentTolerance)
+    val semantic = appSemanticColors()
+    val outline = when (tolerance) {
+        FodmapTolerance.TOLERATED -> semantic.success
+        FodmapTolerance.LIMIT -> semantic.warning
+        FodmapTolerance.AVOID -> semantic.danger
+        FodmapTolerance.UNKNOWN -> null
     }
 
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(12.dp)) {
+    LaunchedEffect(tolerance, subgroup) {
+        guidance = loadGuidance(tolerance)
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (tolerance == FodmapTolerance.UNKNOWN) {
+                MaterialTheme.colorScheme.surfaceContainer
+            } else {
+                MaterialTheme.colorScheme.surface
+            }
+        ),
+        border = outline?.let { BorderStroke(2.dp, it) }
+    ) {
+        Column(modifier = Modifier.padding(Spacing.m)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -134,87 +162,36 @@ private fun SubgroupPersonalizationCard(
                 Text(
                     text = LocalizedLabels.fodmapSubgroup(subgroup),
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f)
                 )
-                if (currentTolerance != FodmapTolerance.UNKNOWN) {
-                    TextButton(onClick = { onSelect(FodmapTolerance.UNKNOWN) }) {
-                        Text(stringResource(R.string.reset))
-                    }
-                }
+                TolerancePill(tolerance)
             }
-            if (derivedTolerance != FodmapTolerance.UNKNOWN) {
-                val sourceText = if (dayRange != null) {
-                    stringResource(
-                        R.string.step3_suggested_from_days,
-                        LocalizedLabels.fodmapTolerance(derivedTolerance),
-                        dayRange.first,
-                        dayRange.second
-                    )
-                } else {
-                    stringResource(
-                        R.string.step3_suggested_result,
-                        LocalizedLabels.fodmapTolerance(derivedTolerance)
-                    )
-                }
-                Text(
-                    text = sourceText,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(bottom = 4.dp)
-                )
-            }
-            SubgroupToleranceRow(
-                currentTolerance = currentTolerance,
-                onSelect = onSelect
-            )
             val currentGuidance = guidance
             if (currentGuidance != null &&
                 (currentGuidance.avoid.isNotEmpty() || currentGuidance.limit.isNotEmpty())
             ) {
-                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-                ExpandToggleButton(
-                    expanded = expanded,
-                    onToggle = { expanded = !expanded },
-                    showLabel = stringResource(R.string.step3_show_ingredients),
-                    hideLabel = stringResource(R.string.step3_hide_ingredients)
-                )
-                if (expanded) {
-                    val semantic = appSemanticColors()
-                    if (currentGuidance.avoid.isNotEmpty()) {
-                        Text(
-                            stringResource(R.string.step3_ingredients_avoid),
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = semantic.danger
-                        )
-                        currentGuidance.avoid.forEach { ingredient ->
-                            Text(
-                                text = ingredient.name,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { onIngredientClick(ingredient.externalId) }
-                                    .padding(vertical = 2.dp),
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
+                HorizontalDivider(modifier = Modifier.padding(vertical = Spacing.s))
+                if (currentGuidance.avoid.isNotEmpty()) {
+                    Text(
+                        stringResource(R.string.step3_ingredients_avoid),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = semantic.danger
+                    )
+                    currentGuidance.avoid.forEach { ingredient ->
+                        IngredientRow(ingredient.name, ingredient.externalId, onIngredientClick)
                     }
-                    if (currentGuidance.limit.isNotEmpty()) {
-                        Text(
-                            stringResource(R.string.step3_ingredients_limit),
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
-                        currentGuidance.limit.forEach { ingredient ->
-                            Text(
-                                text = ingredient.name,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { onIngredientClick(ingredient.externalId) }
-                                    .padding(vertical = 2.dp),
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
+                }
+                if (currentGuidance.limit.isNotEmpty()) {
+                    Text(
+                        stringResource(R.string.step3_ingredients_limit),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(top = Spacing.s)
+                    )
+                    currentGuidance.limit.forEach { ingredient ->
+                        IngredientRow(ingredient.name, ingredient.externalId, onIngredientClick)
                     }
                 }
             }
@@ -222,3 +199,35 @@ private fun SubgroupPersonalizationCard(
     }
 }
 
+@Composable
+private fun IngredientRow(name: String, externalId: String, onIngredientClick: (String) -> Unit) {
+    Text(
+        text = name,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onIngredientClick(externalId) }
+            .padding(vertical = 2.dp),
+        style = MaterialTheme.typography.bodySmall
+    )
+}
+
+/** Same pill style as the Step 2 dose cards; each result has its own icon and text, never color alone. */
+@Composable
+private fun TolerancePill(tolerance: FodmapTolerance) {
+    val semantic = appSemanticColors()
+    val (icon, label, color) = when (tolerance) {
+        FodmapTolerance.TOLERATED -> Triple<ImageVector, String, Color>(
+            Icons.Default.CheckCircle, stringResource(R.string.tolerance_tolerated), semantic.success
+        )
+        FodmapTolerance.LIMIT -> Triple(
+            Icons.Default.Warning, stringResource(R.string.tolerance_limit), semantic.warning
+        )
+        FodmapTolerance.AVOID -> Triple(
+            Icons.Default.Cancel, stringResource(R.string.tolerance_avoid), semantic.danger
+        )
+        FodmapTolerance.UNKNOWN -> Triple(
+            Icons.Default.RadioButtonUnchecked, stringResource(R.string.step3_not_tested), semantic.neutral
+        )
+    }
+    PillRow(icon = icon, label = label, color = color)
+}

@@ -45,6 +45,7 @@ navigationCompose = { module = "androidx.navigation:navigation-compose", version
 roomRuntime = { module = "androidx.room:room-runtime", version.ref = "room" }
 roomKtx = { module = "androidx.room:room-ktx", version.ref = "room" }
 roomCompiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+roomTesting = { module = "androidx.room:room-testing", version.ref = "room" }
 
 datastorePreferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
 workRuntimeKtx = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntimeKtx" }

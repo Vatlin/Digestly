@@ -2,8 +2,10 @@ package com.intolerance.tracker.data.repository
 
 import android.content.Context
 import android.net.Uri
+import androidx.room.withTransaction
 import com.intolerance.tracker.R
 import com.intolerance.tracker.data.csv.DiaryCsvFormat
+import com.intolerance.tracker.data.local.AppDatabase
 import com.intolerance.tracker.data.local.dao.FodmapDao
 import com.intolerance.tracker.data.local.entity.FodmapProgressEntity
 import com.intolerance.tracker.data.local.entity.FodmapStep
@@ -23,77 +25,95 @@ class ImportRepository @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val diaryRepository: DiaryRepository,
     private val ingredientRepository: IngredientRepository,
-    private val fodmapDao: FodmapDao
+    private val fodmapDao: FodmapDao,
+    private val database: AppDatabase
 ) {
     private val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US)
+
+    private companion object {
+        const val MAX_IMPORT_CHARS = 20_000_000
+    }
 
     suspend fun importCsv(uri: Uri, replaceExisting: Boolean): ImportResult = withContext(Dispatchers.IO) {
         val content = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
             ?: throw ImportException(context.getString(R.string.import_err_read_file))
+
+        if (content.length > MAX_IMPORT_CHARS) {
+            throw ImportException(context.getString(R.string.import_err_read_file))
+        }
 
         val parsed = parseCsv(content)
         if (parsed.meals.isEmpty() && parsed.outcomes.isEmpty()) {
             throw ImportException(context.getString(R.string.import_err_no_data))
         }
 
-        if (replaceExisting) {
-            diaryRepository.deleteAllMeals()
-            diaryRepository.deleteAllOutcomes()
-        }
-
         val warnings = mutableListOf<String>()
         warnings.addAll(parsed.warnings)
 
         var mealsImported = 0
-        for (meal in parsed.meals) {
-            runCatching {
-                val ingredientIds = mutableListOf<Long>()
-                val quantityNotes = mutableMapOf<Long, String>()
-                for (entry in meal.ingredients) {
-                    val resolved = resolveIngredient(entry, warnings)
-                    ingredientIds.add(resolved)
-                    if (entry.quantityNote.isNotBlank()) {
-                        quantityNotes[resolved] = entry.quantityNote
-                    }
-                }
-                diaryRepository.importMeal(
-                    id = meal.id,
-                    occurredAt = meal.occurredAt,
-                    mealType = meal.mealType,
-                    ingredientIds = ingredientIds,
-                    notes = meal.notes,
-                    quantityNotes = quantityNotes
-                )
-                mealsImported++
-            }.onFailure { e ->
-                warnings.add(context.getString(R.string.import_warn_meal_row, meal.id, e.message ?: context.getString(R.string.import_warn_failed)))
-            }
-        }
-
         var outcomesImported = 0
-        for (outcome in parsed.outcomes) {
-            runCatching {
-                diaryRepository.importOutcome(
-                    id = outcome.id,
-                    occurredAt = outcome.occurredAt,
-                    gasLevel = outcome.gasLevel,
-                    bristolType = outcome.bristolType,
-                    logMode = outcome.logMode,
-                    notes = outcome.notes
-                )
-                outcomesImported++
-            }.onFailure { e ->
-                warnings.add(context.getString(R.string.import_warn_outcome_row, outcome.id, e.message ?: context.getString(R.string.import_warn_failed)))
-            }
-        }
-
         var fodmapImported = false
-        parsed.fodmapProgress?.let { progress ->
-            runCatching {
-                fodmapDao.insertProgress(progress)
-                fodmapImported = true
-            }.onFailure { e ->
-                warnings.add(context.getString(R.string.import_warn_progress, e.message ?: context.getString(R.string.import_warn_failed)))
+
+        // One transaction: if anything below throws, the delete of existing data is rolled back too.
+        database.withTransaction {
+            if (replaceExisting) {
+                diaryRepository.deleteAllMeals()
+                diaryRepository.deleteAllOutcomes()
+            }
+
+            for (meal in parsed.meals) {
+                runCatching {
+                    val ingredientIds = mutableListOf<Long>()
+                    val quantityNotes = mutableMapOf<Long, String>()
+                    for (entry in meal.ingredients) {
+                        val resolved = resolveIngredient(entry, warnings)
+                        ingredientIds.add(resolved)
+                        if (entry.quantityNote.isNotBlank()) {
+                            quantityNotes[resolved] = DiaryCsvFormat.unguardFormula(entry.quantityNote)
+                        }
+                    }
+                    diaryRepository.importMeal(
+                        id = meal.id,
+                        occurredAt = meal.occurredAt,
+                        mealType = meal.mealType,
+                        ingredientIds = ingredientIds,
+                        notes = meal.notes,
+                        quantityNotes = quantityNotes
+                    )
+                    mealsImported++
+                }.onFailure { e ->
+                    warnings.add(context.getString(R.string.import_warn_meal_row, meal.id, e.message ?: context.getString(R.string.import_warn_failed)))
+                }
+            }
+
+            for (outcome in parsed.outcomes) {
+                runCatching {
+                    diaryRepository.importOutcome(
+                        id = outcome.id,
+                        occurredAt = outcome.occurredAt,
+                        gasLevel = outcome.gasLevel,
+                        bristolType = outcome.bristolType,
+                        logMode = outcome.logMode,
+                        notes = outcome.notes
+                    )
+                    outcomesImported++
+                }.onFailure { e ->
+                    warnings.add(context.getString(R.string.import_warn_outcome_row, outcome.id, e.message ?: context.getString(R.string.import_warn_failed)))
+                }
+            }
+
+            parsed.fodmapProgress?.let { progress ->
+                runCatching {
+                    fodmapDao.insertProgress(progress)
+                    fodmapImported = true
+                }.onFailure { e ->
+                    warnings.add(context.getString(R.string.import_warn_progress, e.message ?: context.getString(R.string.import_warn_failed)))
+                }
+            }
+
+            // Replacing everything with nothing would silently wipe the diary: roll back instead.
+            if (replaceExisting && mealsImported == 0 && outcomesImported == 0) {
+                throw ImportException(context.getString(R.string.import_err_no_data))
             }
         }
 
@@ -111,7 +131,7 @@ class ImportRepository @Inject constructor(
         entry: DiaryCsvFormat.IngredientEntry,
         warnings: MutableList<String>
     ): Long {
-        val name = entry.name.trim()
+        val name = DiaryCsvFormat.unguardFormula(entry.name.trim())
         require(name.isNotBlank()) { context.getString(R.string.import_err_blank_ingredient) }
 
         if (entry.externalId.isNotBlank()) {
@@ -162,7 +182,7 @@ class ImportRepository @Inject constructor(
         var currentSection: DiaryCsvFormat.Section? = null
         var currentHeaders: List<String> = emptyList()
 
-        content.lineSequence().forEach { rawLine ->
+        DiaryCsvFormat.splitRecords(content).forEach { rawLine ->
             if (DiaryCsvFormat.shouldSkipLine(rawLine)) return@forEach
 
             val line = rawLine.trimEnd('\r')
@@ -208,7 +228,7 @@ class ImportRepository @Inject constructor(
             return null
         }
         val mealType = MealType.fromStored(map["meal_type"].orEmpty())
-        val notes = map["notes"].orEmpty()
+        val notes = DiaryCsvFormat.unguardFormula(map["notes"].orEmpty())
         val ingredients = DiaryCsvFormat.parseIngredientEntries(map["ingredients"].orEmpty())
 
         return ParsedMeal(id, occurredAt, mealType, notes, ingredients)
@@ -231,14 +251,14 @@ class ImportRepository @Inject constructor(
             return null
         }
         val gasLevel = map["gas"]?.toIntOrNull()
-        val bristolType = map["bristol"]?.toIntOrNull()
+        val bristolType = map["bristol"]?.toIntOrNull()?.takeIf { it in 1..7 }
         val logMode = runCatching {
             OutcomeLogMode.valueOf(map["mode"].orEmpty().ifBlank { OutcomeLogMode.COMBINED.name })
         }.getOrElse {
             warnings.add(context.getString(R.string.import_warn_outcome_mode, id))
             OutcomeLogMode.COMBINED
         }
-        val notes = map["notes"].orEmpty()
+        val notes = DiaryCsvFormat.unguardFormula(map["notes"].orEmpty())
 
         return ParsedOutcome(id, occurredAt, gasLevel, bristolType, logMode, notes)
     }
@@ -252,7 +272,8 @@ class ImportRepository @Inject constructor(
         val map = headers.mapIndexed { index, header -> header.lowercase() to fields.getOrNull(index).orEmpty() }.toMap()
 
         return runCatching {
-            val step = map["step"].orEmpty().ifBlank { FodmapStep.NOT_STARTED.name }
+            val step = runCatching { FodmapStep.valueOf(map["step"].orEmpty()).name }
+                .getOrDefault(FodmapStep.NOT_STARTED.name)
             FodmapProgressEntity(
                 currentStep = step,
                 stepStartedAt = map["started_at"]?.toLongOrNull(),

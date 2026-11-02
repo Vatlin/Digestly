@@ -136,7 +136,9 @@ fun DiaryScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(Spacing.m)
             ) {
-                if (state.items.isEmpty()) {
+                if (!state.loaded) {
+                    // Show nothing until the first load, so the empty state does not flash.
+                } else if (state.items.isEmpty()) {
                     item {
                         EmptyState(
                             icon = Icons.Default.Restaurant,

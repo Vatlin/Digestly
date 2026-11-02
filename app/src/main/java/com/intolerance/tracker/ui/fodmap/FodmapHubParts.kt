@@ -73,10 +73,10 @@ internal fun hubPrimaryAction(
     }
     state.currentStep == FodmapStep.STEP2_REINTRODUCTION -> {
         val day = state.nextPendingSequenceDay
-        if (day != null) {
-            HubCta(R.string.hub_cta_continue_challenge_day, onStep2, day)
-        } else {
-            HubCta(R.string.hub_cta_open_step2, onStep2)
+        when {
+            day != null -> HubCta(R.string.hub_cta_continue_challenge_day, onStep2, day)
+            state.step2Complete -> HubCta(R.string.hub_cta_go_step3, onStep3)
+            else -> HubCta(R.string.hub_cta_open_step2, onStep2)
         }
     }
     state.currentStep == FodmapStep.STEP3_PERSONALIZATION -> HubCta(R.string.hub_cta_review_plan, onStep3)

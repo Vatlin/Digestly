@@ -62,14 +62,4 @@ class FodmapToleranceDeriverTest {
         )
         assertEquals(FodmapTolerance.UNKNOWN, FodmapToleranceDeriver.deriveTolerance("LACTOSE", challenges))
     }
-
-    @Test
-    fun sequenceDayRange_returnsFirstAndLast() {
-        val challenges = listOf(
-            challenge("LACTOSE", 1, 4, "COMPLETED"),
-            challenge("LACTOSE", 2, 5, "COMPLETED"),
-            challenge("LACTOSE", 3, 6, "COMPLETED")
-        )
-        assertEquals(4 to 6, FodmapToleranceDeriver.sequenceDayRange("LACTOSE", challenges))
-    }
 }

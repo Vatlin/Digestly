@@ -9,7 +9,7 @@ alwaysApply: false
 - Start Step 1 after onboarding + eligibility + first-line
 - Step 2 after ≥14 days with improvement
 - Exit Step 1 after 42 days without improvement
-- Step 3 after all subgroup challenges complete
+- Step 3 only after every subgroup is finished or stopped (`ChallengeBoard.isComplete`); the Step 2 finish button and hub CTA are gated by it, and opening Step 3 never ends Step 2
 
 Steps: `NOT_STARTED`, `FIRST_LINE`, `STEP1_RESTRICTION`, `STEP2_REINTRODUCTION`, `STEP3_PERSONALIZATION`, `EXITED`.
 
@@ -19,8 +19,11 @@ Steps: `NOT_STARTED`, `FIRST_LINE`, `STEP1_RESTRICTION`, `STEP2_REINTRODUCTION`,
 ## Subgroups (`FodmapSubgroupGroups.ALL_SUBGROUPS`)
 `LACTOSE`, `EXCESS_FRUCTOSE`, `SORBITOL`, `MANNITOL`, `GOS`, `FRUCTANS`
 
-## Challenge status
-Domain `ChallengeStatus` + `fromStored()`; SQL literals in `ChallengeStatusSql`. Values: PENDING, SCHEDULED, COMPLETED, STOPPED, SKIPPED.
+## Challenge results
+Domain `ChallengeResult` + `fromStored()`: `TOLERATED` (stored `COMPLETED`), `NOT_TOLERATED` (stored `STOPPED`); anything else counts as unanswered. Dose state is derived in `ChallengeBoard`, never stored.
+
+## Step 3 tolerances
+Read-only. Stored subgroup tolerances are re-derived from challenge results on every answer and at Step 3 start (`FodmapRepository.syncTolerancesFromChallenges`). No manual edits.
 
 ## Assets
 `app/src/main/assets/fodmap/` (+ `locales/fr/`): `challenges.json`, `food_chart.json`, `education/*.md`. Parse via `AssetModels.kt`.

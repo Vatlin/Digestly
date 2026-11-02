@@ -29,6 +29,11 @@ class DailyReminderWorker @AssistedInject constructor(
             return Result.success()
         }
 
+        // Re-arm the next run before anything below can throw, so the daily chain never dies silently.
+        val hour = settingsRepository.dailyReminderHour.first()
+        val minute = settingsRepository.dailyReminderMinute.first()
+        dailyReminderScheduler.schedule(hour, minute)
+
         val dayStart = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, 0)
             set(Calendar.MINUTE, 0)
@@ -42,10 +47,6 @@ class DailyReminderWorker @AssistedInject constructor(
         if (mealCount == 0) {
             notificationHelper.showDailyMealReminder()
         }
-
-        val hour = settingsRepository.dailyReminderHour.first()
-        val minute = settingsRepository.dailyReminderMinute.first()
-        dailyReminderScheduler.schedule(hour, minute)
 
         return Result.success()
     }

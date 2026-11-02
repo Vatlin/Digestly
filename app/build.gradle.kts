@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -8,6 +9,11 @@ plugins {
     id("io.gitlab.arturbosch.detekt")
 }
 
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
 android {
     namespace = "com.intolerance.tracker"
     compileSdk = 37
@@ -15,14 +21,29 @@ android {
     defaultConfig {
         applicationId = "com.intolerance.tracker"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 4
-        versionName = "1.0.3"
+        targetSdk = 36
+        versionCode = 5
+        versionName = "1.0.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        if (keystoreProperties.containsKey("storeFile")) {
+            listOf("storeFile", "storePassword", "keyAlias", "keyPassword").forEach {
+                require(keystoreProperties.containsKey(it)) { "keystore.properties is missing '$it'" }
+            }
+            create("release") {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -45,6 +66,19 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+    }
+
+    sourceSets {
+        getByName("androidTest").assets.directories.add("$projectDir/schemas")
+    }
+}
+
+gradle.taskGraph.whenReady {
+    val releasing = allTasks.any {
+        it.name.contains("Release") && (it.name.startsWith("assemble") || it.name.startsWith("bundle"))
+    }
+    if (releasing && !keystoreProperties.containsKey("storeFile")) {
+        throw GradleException("Release build requires keystore.properties (see .gitignore)")
     }
 }
 
@@ -98,7 +132,9 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinxCoroutinesTest)
+    testImplementation("org.json:json:20231013")
     androidTestImplementation(libs.androidxJunitExt)
+    androidTestImplementation(libs.roomTesting)
     androidTestImplementation(libs.espressoCore)
     androidTestImplementation(libs.composeUiTestJunit4)
     debugImplementation(libs.composeUiTooling)

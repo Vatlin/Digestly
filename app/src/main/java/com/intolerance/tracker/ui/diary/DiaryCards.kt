@@ -46,18 +46,20 @@ internal fun MealCard(
     modifier: Modifier = Modifier
 ) {
     ListRowCard(
-        title = LocalizedLabels.mealType(item.mealType!!),
+        title = item.mealType?.let { LocalizedLabels.mealType(it) }.orEmpty(),
         modifier = modifier,
         onClick = onEdit,
         leading = {
             Icon(Icons.Default.Restaurant, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         },
+        leadingGap = Spacing.xs,
         titleExtra = {
             worstFodmapLevel(item.ingredients.map { it.fodmapLevel })?.let { level ->
                 FodmapBadge(
                     level = level,
                     label = stringResource(R.string.meal_fodmap_badge, LocalizedLabels.fodmapLevel(level)),
-                    compact = true
+                    compact = true,
+                    outlined = false
                 )
             }
         },

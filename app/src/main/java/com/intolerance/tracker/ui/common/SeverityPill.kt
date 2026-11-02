@@ -4,12 +4,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,9 +18,9 @@ import com.intolerance.tracker.ui.theme.Spacing
 import com.intolerance.tracker.ui.theme.appSemanticColors
 
 /**
- * Symptom reading (gas level, stool type) as icon + text in a tinted pill. [isHigh] marks a
- * reading at or above the user's threshold: warning icon on the danger tint, otherwise a check on
- * the success tint. The shape and icon carry the meaning, so it survives color-blindness.
+ * Symptom reading (gas level, stool type) as text in a tinted pill. [isHigh] marks a reading at
+ * or above the user's threshold: danger tint, otherwise success tint. The text carries the value,
+ * so the meaning does not rely on color alone.
  */
 @Composable
 fun SeverityPill(
@@ -43,12 +38,6 @@ fun SeverityPill(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs)
     ) {
-        Icon(
-            imageVector = if (isHigh) Icons.Default.Warning else Icons.Default.CheckCircle,
-            contentDescription = null,
-            tint = content,
-            modifier = Modifier.size(16.dp)
-        )
         Text(
             text = text,
             style = MaterialTheme.typography.labelLarge,

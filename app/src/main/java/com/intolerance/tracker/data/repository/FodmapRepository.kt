@@ -1,18 +1,18 @@
 package com.intolerance.tracker.data.repository
 
 import android.content.Context
-import com.intolerance.tracker.R
 import com.intolerance.tracker.data.local.dao.FodmapDao
 import com.intolerance.tracker.domain.model.GasSeverity
 import com.intolerance.tracker.data.local.entity.ChallengeSessionEntity
 import com.intolerance.tracker.data.local.entity.FodmapProgressEntity
 import com.intolerance.tracker.data.local.entity.FodmapStep
-import com.intolerance.tracker.data.local.entity.FodmapTolerance
 import com.intolerance.tracker.data.model.ChallengeAsset
 import com.intolerance.tracker.data.model.FoodChartCategory
 import com.intolerance.tracker.data.preferences.AppLanguage
 import com.intolerance.tracker.data.preferences.SettingsRepository
-import com.intolerance.tracker.domain.fodmap.ChallengeStatus
+import com.intolerance.tracker.domain.fodmap.ChallengeBoard
+import com.intolerance.tracker.domain.fodmap.ChallengeResult
+import com.intolerance.tracker.domain.fodmap.DoseState
 import com.intolerance.tracker.domain.fodmap.FodmapSubgroupGroups
 import com.intolerance.tracker.domain.fodmap.FodmapToleranceDeriver
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -51,6 +51,9 @@ class FodmapRepository @Inject constructor(
         fodmapDao.insertProgress(block(current))
     }
 
+    private suspend fun currentStep(): FodmapStep? =
+        fodmapDao.getProgress()?.let { runCatching { FodmapStep.valueOf(it.currentStep) }.getOrNull() }
+
     suspend fun completeOnboarding(eligibilityPassed: Boolean) {
         updateProgress {
             it.copy(
@@ -72,6 +75,8 @@ class FodmapRepository @Inject constructor(
     }
 
     suspend fun startStep1Elimination() {
+        val step = currentStep()
+        if (step != FodmapStep.FIRST_LINE && step != FodmapStep.STEP1_RESTRICTION) return
         val startedAt = System.currentTimeMillis()
         updateProgress {
             it.copy(
@@ -83,27 +88,36 @@ class FodmapRepository @Inject constructor(
     }
 
     suspend fun resetStep1() {
+        // Once Step 2 has started, Step 1's start date belongs to Step 2 and must not be cleared.
+        if (currentStep() != FodmapStep.STEP1_RESTRICTION) return
         notificationScheduler.cancelPhaseReminders()
         updateProgress {
             it.copy(stepStartedAt = null)
         }
     }
 
+    /** Starts Step 2 from Step 1 only. Already running, it does nothing, so no recorded result is lost. */
     suspend fun startStep2() {
+        if (currentStep() != FodmapStep.STEP1_RESTRICTION) return
         notificationScheduler.cancelPhaseReminders()
+        // Reminders are read from the rows, so they are cleared before the rows are replaced.
+        notificationScheduler.cancelChallengeReminders()
+        fodmapDao.deleteAllChallenges()
+        fodmapDao.insertChallenges(buildChallengeRows(baseTime = System.currentTimeMillis()))
         updateProgress {
             it.copy(
                 currentStep = FodmapStep.STEP2_REINTRODUCTION.name,
                 stepStartedAt = System.currentTimeMillis()
             )
         }
-        val sessions = generateChallengeSchedule()
-        notificationScheduler.scheduleChallengeReminders(sessions)
+        notificationScheduler.syncChallengeReminders()
     }
 
+    /** Moves from Step 2 to Step 3 once every subgroup is finished or stopped. Later calls do nothing, so the step timer is kept. */
     suspend fun startStep3() {
-        notificationScheduler.cancelAllActiveChallengeReminders()
-        applyDerivedTolerances(onlyUnknown = true)
+        if (currentStep() != FodmapStep.STEP2_REINTRODUCTION) return
+        if (!ChallengeBoard.from(fodmapDao.getAllChallengesOrdered()).isComplete) return
+        notificationScheduler.cancelChallengeReminders()
         updateProgress {
             it.copy(
                 currentStep = FodmapStep.STEP3_PERSONALIZATION.name,
@@ -112,135 +126,83 @@ class FodmapRepository @Inject constructor(
         }
     }
 
-    suspend fun recomputeTolerancesFromChallenges() {
-        applyDerivedTolerances(onlyUnknown = false)
-    }
-
-    private suspend fun applyDerivedTolerances(onlyUnknown: Boolean) {
-        val challenges = fodmapDao.getAllChallengesOrdered()
-        val derived = FodmapToleranceDeriver.deriveAllTolerances(challenges)
+    /** Keeps every stored subgroup tolerance equal to what the challenge results say. */
+    private suspend fun syncTolerancesFromChallenges() {
+        val derived = FodmapToleranceDeriver.deriveAllTolerances(fodmapDao.getAllChallengesOrdered())
         updateProgress { progress ->
-            var updated = progress
-            derived.forEach { (subgroup, tolerance) ->
-                if (!onlyUnknown || toleranceForSubgroup(updated, subgroup) == FodmapTolerance.UNKNOWN) {
-                    updated = copyTolerance(updated, subgroup, tolerance)
-                }
+            derived.entries.fold(progress) { updated, (subgroup, tolerance) ->
+                copyTolerance(updated, subgroup, tolerance)
             }
-            updated
         }
     }
 
     suspend fun exitFodmapPath() {
         notificationScheduler.cancelPhaseReminders()
-        notificationScheduler.cancelAllActiveChallengeReminders()
+        notificationScheduler.cancelChallengeReminders()
         updateProgress { it.copy(currentStep = FodmapStep.EXITED.name) }
     }
 
     suspend fun resetFodmapProgram() {
         notificationScheduler.cancelPhaseReminders()
-        notificationScheduler.cancelAllChallengeReminders()
+        notificationScheduler.cancelChallengeReminders()
         fodmapDao.deleteAllChallenges()
         fodmapDao.insertProgress(FodmapProgressEntity())
     }
 
-    suspend fun setTolerance(subgroup: String, tolerance: FodmapTolerance) {
-        updateProgress { progress -> copyTolerance(progress, subgroup, tolerance) }
-    }
+    /** Records how a dose went. Only the dose the board says is due can be answered. */
+    suspend fun answerChallenge(challengeId: Long, result: ChallengeResult) =
+        updateChallengeResult(challengeId, result)
 
-    private fun copyTolerance(
-        progress: FodmapProgressEntity,
-        subgroup: String,
-        tolerance: FodmapTolerance
-    ): FodmapProgressEntity = when (subgroup.uppercase()) {
-        "LACTOSE" -> progress.copy(lactoseTolerance = tolerance.name)
-        "EXCESS_FRUCTOSE" -> progress.copy(excessFructoseTolerance = tolerance.name)
-        "SORBITOL" -> progress.copy(sorbitolTolerance = tolerance.name)
-        "MANNITOL" -> progress.copy(mannitolTolerance = tolerance.name)
-        "GOS" -> progress.copy(gosTolerance = tolerance.name)
-        "FRUCTANS" -> progress.copy(fructansTolerance = tolerance.name)
-        else -> progress
-    }
+    /** Clears a dose's result. Only the latest answer of a subgroup can be cleared, see [ChallengeBoard.canReset]. */
+    suspend fun resetChallenge(challengeId: Long) =
+        updateChallengeResult(challengeId, result = null)
 
-    private fun toleranceForSubgroup(progress: FodmapProgressEntity, subgroup: String): FodmapTolerance {
-        val value = when (subgroup.uppercase()) {
-            "LACTOSE" -> progress.lactoseTolerance
-            "EXCESS_FRUCTOSE" -> progress.excessFructoseTolerance
-            "SORBITOL" -> progress.sorbitolTolerance
-            "MANNITOL" -> progress.mannitolTolerance
-            "GOS" -> progress.gosTolerance
-            "FRUCTANS" -> progress.fructansTolerance
-            else -> FodmapTolerance.UNKNOWN.name
+    /**
+     * Stores one answer, or clears it with null, after checking the board allows it. No gas or stool
+     * values are invented: only the result the user chose is saved.
+     */
+    private suspend fun updateChallengeResult(challengeId: Long, result: ChallengeResult?) {
+        if (currentStep() != FodmapStep.STEP2_REINTRODUCTION) return
+        val rows = fodmapDao.getAllChallengesOrdered()
+        val board = ChallengeBoard.from(rows)
+        val allowed = if (result == null) {
+            board.canReset(challengeId)
+        } else {
+            board.stateOf(challengeId) == DoseState.DUE
         }
-        return runCatching { FodmapTolerance.valueOf(value) }.getOrDefault(FodmapTolerance.UNKNOWN)
-    }
-
-    suspend fun getNextPendingChallenge(): ChallengeSessionEntity? =
-        fodmapDao.getNextPendingChallenge()
-
-    suspend fun completeChallenge(
-        challengeId: Long,
-        gasLevel: Int?,
-        bristolType: Int?,
-        notes: String
-    ) {
-        val challenge = fodmapDao.getChallengeById(challengeId) ?: return
+        if (!allowed) return
+        val challenge = rows.firstOrNull { it.id == challengeId } ?: return
         fodmapDao.updateChallenge(
             challenge.copy(
-                completedAt = System.currentTimeMillis(),
-                status = ChallengeStatus.COMPLETED.name,
-                gasLevel = gasLevel,
-                bristolType = bristolType,
-                symptomNotes = notes
-            )
-        )
-        notificationScheduler.cancelChallengeReminder(challengeId)
-        advanceChallengeQueue(wasStopped = false, stoppedChallenge = challenge)
-    }
-
-    suspend fun stopChallenge(challengeId: Long, notes: String) {
-        val challenge = fodmapDao.getChallengeById(challengeId) ?: return
-        fodmapDao.updateChallenge(
-            challenge.copy(
-                completedAt = System.currentTimeMillis(),
-                status = ChallengeStatus.STOPPED.name,
-                gasLevel = GasSeverity.MAX,
-                symptomNotes = notes
-            )
-        )
-        notificationScheduler.cancelChallengeReminder(challengeId)
-        advanceChallengeQueue(wasStopped = true, stoppedChallenge = challenge)
-    }
-
-    private suspend fun advanceChallengeQueue(wasStopped: Boolean, stoppedChallenge: ChallengeSessionEntity) {
-        if (wasStopped) {
-            val remaining = fodmapDao.getRemainingSubgroupChallenges(
-                stoppedChallenge.fodmapSubgroup,
-                stoppedChallenge.dayNumber
-            )
-            remaining.forEach { session ->
-                fodmapDao.updateChallenge(session.copy(status = ChallengeStatus.SKIPPED.name))
-                notificationScheduler.cancelChallengeReminder(session.id)
-            }
-        }
-        val next = fodmapDao.getNextScheduledChallenge() ?: return
-        fodmapDao.updateChallenge(next.copy(status = ChallengeStatus.PENDING.name))
-        notificationScheduler.scheduleChallengeReminder(next.copy(status = ChallengeStatus.PENDING.name))
-    }
-
-    suspend fun resetChallenge(challengeId: Long) {
-        val challenge = fodmapDao.getChallengeById(challengeId) ?: return
-        fodmapDao.updateChallenge(
-            challenge.copy(
-                completedAt = null,
-                status = ChallengeStatus.PENDING.name,
+                status = result?.stored ?: ChallengeResult.UNANSWERED,
+                completedAt = result?.let { System.currentTimeMillis() },
                 gasLevel = null,
                 bristolType = null,
                 symptomNotes = ""
             )
         )
-        notificationScheduler.scheduleChallengeReminder(
-            challenge.copy(status = ChallengeStatus.PENDING.name, completedAt = null)
-        )
+        syncTolerancesFromChallenges()
+        notificationScheduler.syncChallengeReminders()
+    }
+
+    /**
+     * Brings rows saved by older builds into the current layout: default day order, and only the
+     * recorded results kept. Safe to run on every start.
+     */
+    suspend fun normalizeChallengeLayout() {
+        if (currentStep() != FodmapStep.STEP2_REINTRODUCTION) return
+        val sequenceByDose = buildChallengeRows(baseTime = 0L)
+            .associate { (it.fodmapSubgroup to it.dayNumber) to it.sequenceDay }
+        val fixed = fodmapDao.getAllChallengesOrdered().mapNotNull { row ->
+            val sequenceDay = sequenceByDose[row.fodmapSubgroup to row.dayNumber] ?: return@mapNotNull null
+            val result = ChallengeResult.fromStored(row.status)
+            row.copy(
+                sequenceDay = sequenceDay,
+                status = result?.stored ?: ChallengeResult.UNANSWERED,
+                completedAt = if (result == null) null else row.completedAt
+            ).takeIf { it != row }
+        }
+        if (fixed.isNotEmpty()) fodmapDao.insertChallenges(fixed)
     }
 
     /** Challenge food/portion text is copied into Room when the schedule is built; re-sync it to the current language. */
@@ -314,44 +276,31 @@ class FodmapRepository @Inject constructor(
         return result
     }
 
-    private fun educationTitleRes(articleId: String): Int = when (articleId) {
-        "first_line_advice" -> R.string.edu_first_line_advice
-        "what_are_fodmaps" -> R.string.edu_what_are_fodmaps
-        "why_three_steps" -> R.string.edu_why_three_steps
-        "substitution_vs_elimination" -> R.string.edu_substitution_vs_elimination
-        "portion_size" -> R.string.edu_portion_size
-        "when_to_stop" -> R.string.edu_when_to_stop
-        else -> R.string.edu_first_line_advice
-    }
-
-    private suspend fun generateChallengeSchedule(): List<ChallengeSessionEntity> {
-        fodmapDao.deleteAllChallenges()
-        val assets = loadChallengeAssets()
+    /**
+     * Every dose in the fixed order from the asset file, unanswered. Days are numbered across all
+     * subgroups, with a rest period after each subgroup.
+     */
+    private suspend fun buildChallengeRows(baseTime: Long): List<ChallengeSessionEntity> {
+        val rows = mutableListOf<ChallengeSessionEntity>()
         var dayOffset = 0L
-        var sequenceDay = 0
-        val baseTime = System.currentTimeMillis()
-        val sessions = mutableListOf<ChallengeSessionEntity>()
-
-        assets.forEach { asset ->
+        loadChallengeAssets().forEach { asset ->
             asset.days.forEach { day ->
-                sequenceDay++
-                sessions.add(
+                rows.add(
                     ChallengeSessionEntity(
                         fodmapSubgroup = asset.subgroup,
                         dayNumber = day.dayNumber,
-                        sequenceDay = sequenceDay,
+                        sequenceDay = rows.size + 1,
                         scheduledAt = baseTime + TimeUnit.DAYS.toMillis(dayOffset),
-                        status = if (sessions.isEmpty()) ChallengeStatus.PENDING.name else ChallengeStatus.SCHEDULED.name,
+                        status = ChallengeResult.UNANSWERED,
                         challengeFood = day.food,
                         portionText = day.portion
                     )
                 )
                 dayOffset++
             }
-            dayOffset += 3
+            dayOffset += ChallengeBoard.REST_DAYS
         }
-        fodmapDao.insertChallenges(sessions)
-        return fodmapDao.getActiveChallenges()
+        return rows
     }
 
     fun daysInCurrentStep(startedAt: Long?): Int {

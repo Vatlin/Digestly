@@ -35,9 +35,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
-import com.intolerance.tracker.ui.common.DisclaimerBanner
 import com.intolerance.tracker.ui.common.FodmapLevelDot
 import com.intolerance.tracker.ui.common.InfoCard
+import com.intolerance.tracker.ui.common.InfoTooltipButton
 import com.intolerance.tracker.ui.common.UiStateContent
 import com.intolerance.tracker.ui.theme.appSemanticColors
 
@@ -55,7 +55,14 @@ fun FodmapFoodChartScreen(
         topBar = {
             AppTopBar(
                 title = stringResource(R.string.food_chart_title),
-                navigationIcon = { AppTopBarBackButton(onClick = onBack) }
+                navigationIcon = { AppTopBarBackButton(onClick = onBack) },
+                actions = {
+                    InfoTooltipButton(
+                        text = stringResource(R.string.food_chart_disclaimer) + "\n\n" +
+                            stringResource(R.string.food_chart_level_note),
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
             )
         }
     ) { padding ->
@@ -71,16 +78,6 @@ fun FodmapFoodChartScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                item {
-                    DisclaimerBanner(stringResource(R.string.food_chart_disclaimer))
-                }
-                item {
-                    Text(
-                        text = stringResource(R.string.food_chart_level_note),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
                 item {
                     Row(
                         modifier = Modifier

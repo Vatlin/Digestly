@@ -198,7 +198,7 @@
       "ratingAgreement": "AGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "HIGH",
           "fodmapTags": [
             "excess_fructose",
@@ -251,7 +251,7 @@
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "HIGH",
           "fodmapTags": [
             "sorbitol"
@@ -395,7 +395,7 @@
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "HIGH",
           "fodmapTags": [
             "GOS",
@@ -596,7 +596,7 @@
       "ratingAgreement": "AGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         },
@@ -639,7 +639,7 @@
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         },
@@ -847,7 +847,7 @@
       "ratingAgreement": "AGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         },
@@ -1045,7 +1045,7 @@
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "MODERATE",
           "fodmapTags": []
         },
@@ -1320,7 +1320,7 @@
       "ratingAgreement": "SINGLE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         }
@@ -1360,7 +1360,7 @@
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         },
@@ -1523,7 +1523,7 @@
       "ratingAgreement": "AGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "HIGH",
           "fodmapTags": [
             "fructans"
@@ -1654,7 +1654,7 @@
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         },
@@ -1820,7 +1820,7 @@
       "ratingAgreement": "AGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "HIGH",
           "fodmapTags": [
             "excess_fructose"
@@ -2325,7 +2325,7 @@
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         },
@@ -2416,7 +2416,7 @@
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         },
@@ -2504,7 +2504,7 @@
       "ratingAgreement": "AGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         },
@@ -2595,7 +2595,7 @@
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         },
@@ -2872,7 +2872,7 @@
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "MODERATE",
           "fodmapTags": []
         },
@@ -3332,7 +3332,7 @@
       "ratingAgreement": "AGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         },
@@ -3769,7 +3769,7 @@
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
-          "list": "Monash App",
+          "list": "Community reference",
           "level": "LOW",
           "fodmapTags": []
         },

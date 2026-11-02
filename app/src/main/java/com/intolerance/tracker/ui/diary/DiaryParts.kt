@@ -43,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import com.intolerance.tracker.R
+import com.intolerance.tracker.domain.model.BristolScale
 import com.intolerance.tracker.ui.common.FodmapBadge
 import com.intolerance.tracker.ui.common.LocalizedLabels
 import com.intolerance.tracker.ui.common.SeverityPill
@@ -215,7 +216,7 @@ internal fun OutcomeSubtitle(
         item.outcomeBristolType?.let { type ->
             SeverityPill(
                 text = stringResource(R.string.bristol_type, type),
-                isHigh = type >= bristolThreshold
+                isHigh = BristolScale.isSymptom(type, bristolThreshold)
             )
         }
     }

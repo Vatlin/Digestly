@@ -574,6 +574,10 @@ def serving_note_from(item: dict) -> str:
     return "; ".join(out[:4])
 
 
+# Output label per source list. Input matching (find_monash_classification) still uses the original name.
+LIST_DISPLAY_NAMES = {"Monash App": "Community reference"}
+
+
 def build_classifications(item: dict) -> list[dict]:
     out = []
     for c in item.get("listClassifications") or []:
@@ -585,9 +589,10 @@ def build_classifications(item: dict) -> list[dict]:
             m = map_tag(t)
             if m and m not in tags:
                 tags.append(m)
+        raw_list = c.get("list") or "Unknown"
         out.append(
             {
-                "list": c.get("list") or "Unknown",
+                "list": LIST_DISPLAY_NAMES.get(raw_list, raw_list),
                 "level": level,
                 "fodmapTags": tags,
             }

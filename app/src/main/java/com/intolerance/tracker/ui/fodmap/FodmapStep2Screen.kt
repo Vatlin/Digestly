@@ -2,14 +2,9 @@ package com.intolerance.tracker.ui.fodmap
 
 import com.intolerance.tracker.ui.common.AppButton
 
-import android.Manifest
-import android.content.Intent
-import android.os.Build
-import android.provider.Settings
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,45 +12,66 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.compose.foundation.layout.Box
+import com.intolerance.tracker.ui.theme.Spacing
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Event
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.ui.Alignment
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.NotificationsOff
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.data.local.entity.ChallengeSessionEntity
-import com.intolerance.tracker.ui.common.EmptyState
-import com.intolerance.tracker.domain.fodmap.ChallengeStatus
-import com.intolerance.tracker.notification.FodmapReminderTime
+import com.intolerance.tracker.data.local.entity.FodmapProgressEntity
+import com.intolerance.tracker.domain.fodmap.ChallengeBoard
+import com.intolerance.tracker.domain.fodmap.ChallengeReminderPlanner
+import com.intolerance.tracker.domain.fodmap.ChallengeResult
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
+import com.intolerance.tracker.ui.common.EmptyState
 import com.intolerance.tracker.ui.common.InfoCard
+import com.intolerance.tracker.ui.common.InfoTooltipButton
 import com.intolerance.tracker.ui.common.LocalizedLabels
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+
+/** Number of list items above the challenge timeline (the next-challenge card). */
+private const val STEP2_TIMELINE_HEADER_COUNT = 1
+
+/** A rest period is a time gap, not a dose, so it is a centred divider rather than a card. */
+@Composable
+private fun RestPeriodRow(text: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.xs),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        HorizontalDivider(modifier = Modifier.weight(1f))
+        Text(
+            text = text,
+            modifier = Modifier.padding(horizontal = Spacing.s),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        HorizontalDivider(modifier = Modifier.weight(1f))
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -69,17 +85,19 @@ fun FodmapStep2Screen(
     val loadedChallenges by viewModel.challenges.collectAsStateWithLifecycle<List<ChallengeSessionEntity>?>(
         initialValue = null
     )
+    val progress by viewModel.progress.collectAsStateWithLifecycle<FodmapProgressEntity?>(initialValue = null)
+    val remindersEnabled by viewModel.remindersEnabled.collectAsStateWithLifecycle(initialValue = true)
     val challenges = loadedChallenges.orEmpty()
-    val canProceed by viewModel.canProceedToStep3.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     val listState = rememberLazyListState()
     NotificationPermissionPrompt()
 
     val sortedChallenges = remember(challenges) {
         challenges.sortedBy { it.sequenceDay }
     }
-    val nextPending = sortedChallenges.firstOrNull {
-        ChallengeStatus.fromStored(it.status) == ChallengeStatus.PENDING
+    val board = remember(sortedChallenges) { ChallengeBoard.from(sortedChallenges) }
+    val nextDue = board.dueDose
+    val reminder = remember(board, progress?.stepStartedAt) {
+        ChallengeReminderPlanner.plan(board, progress?.stepStartedAt, System.currentTimeMillis())
     }
     val locale = LocalConfiguration.current.locales[0]
     val reminderFormatter = remember(locale) {
@@ -88,12 +106,14 @@ fun FodmapStep2Screen(
     val timelineItems = remember(sortedChallenges) {
         buildStep2Timeline(sortedChallenges)
     }
-    val showExactAlarmBanner = !viewModel.canScheduleExactAlarms()
-    val timelineHeaderCount = 2 + if (showExactAlarmBanner) 1 else 0
+    val finishStep3: () -> Unit = {
+        viewModel.startStep3()
+        onProceedStep3()
+    }
 
     LaunchedEffect(deepLinkChallengeId, timelineItems) {
         val challengeId = deepLinkChallengeId ?: return@LaunchedEffect
-        val scrollIndex = step2TimelineScrollIndex(timelineItems, challengeId, timelineHeaderCount)
+        val scrollIndex = step2TimelineScrollIndex(timelineItems, challengeId, STEP2_TIMELINE_HEADER_COUNT)
             ?: return@LaunchedEffect
         listState.animateScrollToItem(scrollIndex)
     }
@@ -102,7 +122,27 @@ fun FodmapStep2Screen(
         topBar = {
             AppTopBar(
                 title = stringResource(R.string.step2_title),
-                navigationIcon = { AppTopBarBackButton(onClick = onBack) }
+                navigationIcon = { AppTopBarBackButton(onClick = onBack) },
+                actions = {
+                    IconButton(onClick = { viewModel.setRemindersEnabled(!remindersEnabled) }) {
+                        Icon(
+                            imageVector = if (remindersEnabled) {
+                                Icons.Default.NotificationsActive
+                            } else {
+                                Icons.Default.NotificationsOff
+                            },
+                            contentDescription = stringResource(
+                                if (remindersEnabled) R.string.step2_reminders_turn_off
+                                else R.string.step2_reminders_turn_on
+                            ),
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    InfoTooltipButton(
+                        text = stringResource(R.string.step2_intro),
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
             )
         }
     ) { padding ->
@@ -112,33 +152,6 @@ fun FodmapStep2Screen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            item {
-                Text(stringResource(R.string.step2_intro))
-            }
-            if (showExactAlarmBanner) {
-                item {
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                                    context.startActivity(
-                                        Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
-                                            data = android.net.Uri.parse("package:${context.packageName}")
-                                        }
-                                    )
-                                }
-                            }
-                    ) {
-                        Text(
-                            text = stringResource(R.string.exact_alarm_denied_banner),
-                            modifier = Modifier.padding(12.dp),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.error
-                        )
-                    }
-                }
-            }
             if (loadedChallenges == null) {
                 item {
                     Box(modifier = Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
@@ -156,27 +169,27 @@ fun FodmapStep2Screen(
             }
             if (loadedChallenges != null) item {
                 InfoCard(title = stringResource(R.string.step2_reminder_card_title)) {
-                    if (nextPending != null) {
+                    if (nextDue != null) {
                         Text(
                             stringResource(
                                 R.string.challenge_sequence_day,
-                                nextPending.sequenceDay,
-                                LocalizedLabels.fodmapSubgroup(nextPending.fodmapSubgroup),
-                                nextPending.dayNumber
+                                nextDue.sequenceDay,
+                                LocalizedLabels.fodmapSubgroup(nextDue.fodmapSubgroup),
+                                nextDue.dayNumber
                             )
                         )
-                        Text(nextPending.challengeFood)
-                        Text(
-                            stringResource(
-                                R.string.step2_reminder_at,
-                                reminderFormatter.format(
-                                    Instant.ofEpochMilli(
-                                        FodmapReminderTime.reminderTriggerAt(nextPending.scheduledAt)
-                                    ).atZone(ZoneId.systemDefault()).toLocalDate()
-                                )
-                            ),
-                            style = MaterialTheme.typography.bodySmall
-                        )
+                        Text(nextDue.challengeFood)
+                        reminder?.takeIf { remindersEnabled }?.let {
+                            Text(
+                                stringResource(
+                                    R.string.step2_reminder_at,
+                                    reminderFormatter.format(
+                                        Instant.ofEpochMilli(it.triggerAt).atZone(ZoneId.systemDefault()).toLocalDate()
+                                    )
+                                ),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
                     } else {
                         Text(stringResource(R.string.step2_no_pending_challenge))
                     }
@@ -184,37 +197,30 @@ fun FodmapStep2Screen(
             }
             items(timelineItems, key = { it.key }) { item ->
                 when (item) {
-                    is Step2TimelineItem.Washout -> {
-                        Card(modifier = Modifier.fillMaxWidth()) {
-                            Text(
-                                text = stringResource(R.string.step2_washout, item.fromDay, item.toDay),
-                                modifier = Modifier.padding(12.dp),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
+                    is Step2TimelineItem.Washout -> RestPeriodRow(stringResource(R.string.step2_washout))
                     is Step2TimelineItem.Challenge -> {
+                        val challenge = item.challenge
                         ChallengeCard(
-                            challenge = item.challenge,
-                            isPending = ChallengeStatus.fromStored(item.challenge.status) == ChallengeStatus.PENDING,
-                            isDeepLinked = deepLinkChallengeId != null && item.challenge.id == deepLinkChallengeId,
-                            onComplete = {
-                                viewModel.completeChallenge(item.challenge.id, 1, 4, "Tolerated")
+                            challenge = challenge,
+                            state = board.stateOf(challenge.id),
+                            canReset = board.canReset(challenge.id),
+                            isBlocked = board.isBlocked(challenge.id),
+                            isLastAnswered = challenge.id == board.lastAnsweredId,
+                            isDeepLinked = deepLinkChallengeId != null && challenge.id == deepLinkChallengeId,
+                            onTolerated = { viewModel.answerChallenge(challenge.id, ChallengeResult.TOLERATED) },
+                            onNotTolerated = {
+                                viewModel.answerChallenge(challenge.id, ChallengeResult.NOT_TOLERATED)
                             },
-                            onStop = {
-                                viewModel.stopChallenge(item.challenge.id, "Symptoms exceeded threshold")
-                            },
-                            onReset = { viewModel.resetChallenge(item.challenge.id) }
+                            onReset = { viewModel.resetChallenge(challenge.id) }
                         )
                     }
                 }
             }
             item {
                 AppButton(
-                    onClick = { viewModel.startStep3(); onProceedStep3() },
+                    onClick = finishStep3,
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = canProceed
+                    enabled = board.isComplete
                 ) {
                     Text(stringResource(R.string.all_challenges_done))
                 }

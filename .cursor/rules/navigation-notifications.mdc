@@ -35,7 +35,9 @@ User toggle/time: Settings / DataStore.
 - `FodmapNotificationHelper` (channels + deep links), `FodmapReminderTime` (08:00 local)
 - Worker: `FodmapReminderWorker`
 
-Manifest: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `WAKE_LOCK`.
+Manifest: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`. `FodmapBootReceiver` also listens to `MY_PACKAGE_REPLACED` and `TIMEZONE_CHANGED`.
+
+Reminders are inexact on purpose (`setAndAllowWhileIdle`), so they can arrive a few minutes late. Do not add `SCHEDULE_EXACT_ALARM` (restricted on Google Play for non-alarm apps).
 
 ## Tests
 `DeepLinkParserTest`, `FodmapReminderTimeTest`

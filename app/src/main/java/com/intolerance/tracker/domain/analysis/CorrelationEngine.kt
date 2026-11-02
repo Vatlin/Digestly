@@ -7,7 +7,6 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import kotlin.math.abs
 
 /** How strongly the diary supports a link between an ingredient and symptoms. */
 enum class EvidenceLevel {
@@ -69,6 +68,12 @@ data class PairSuspectResult(
     val totalExposures: Int get() = stats.withTotal
 }
 
+/** With-vs-without stats for a FODMAP group: a meal counts as "with" when any of its ingredients carries the group. */
+data class GroupSuspectResult(
+    val group: String,
+    val stats: ExposureStats
+)
+
 data class AnalysisParams(
     val gasBand: TimeBand = AnalysisWindowDefaults.DEFAULT_GAS_BAND,
     val bristolBands: Array<TimeBand> = AnalysisWindowDefaults.defaultBristolBands(),
@@ -76,6 +81,7 @@ data class AnalysisParams(
     val gasThreshold: Int = GasSeverity.DEFAULT_THRESHOLD,
     val bristolThreshold: Int = 5,
     val fromTimestamp: Long = 0L,
+    /** Callers must pass the current time; the default disables the immaturity guard. */
     val toTimestamp: Long = Long.MAX_VALUE
 ) {
     override fun equals(other: Any?): Boolean {
@@ -121,37 +127,6 @@ enum class TrendRange {
     TWELVE_MONTHS,
     ALL
 }
-
-private enum class ExposureOutcome {
-    SYMPTOM, CLEAR, EXCLUDED
-}
-
-private class Tally {
-    var symptom = 0
-    var clear = 0
-    var excluded = 0
-
-    fun add(outcome: ExposureOutcome) {
-        when (outcome) {
-            ExposureOutcome.SYMPTOM -> symptom++
-            ExposureOutcome.CLEAR -> clear++
-            ExposureOutcome.EXCLUDED -> excluded++
-        }
-    }
-}
-
-private class ClassifiedMeal(
-    val meal: MealEventEntity,
-    val ingredients: Set<Long>,
-    val outcome: ExposureOutcome
-)
-
-private class AnalysisContext(
-    val meals: List<ClassifiedMeal>,
-    val attributions: List<OutcomeAttribution>,
-    val symptomTotal: Int,
-    val clearTotal: Int
-)
 
 internal data class OutcomeAttribution(
     val outcome: OutcomeEventEntity,
@@ -259,6 +234,32 @@ class CorrelationEngine {
     }
 
     /**
+     * Same comparison as [analyze], pooled by FODMAP group: onion, garlic and wheat all add to "fructans",
+     * so a group reaches a verdict with far fewer meals than any single ingredient.
+     */
+    fun analyzeGroups(
+        mealsWithIngredients: List<Pair<MealEventEntity, List<Long>>>,
+        outcomes: List<OutcomeEventEntity>,
+        ingredientGroups: Map<Long, Set<String>>,
+        params: AnalysisParams
+    ): List<GroupSuspectResult> {
+        val context = buildContext(mealsWithIngredients, outcomes, params)
+        val tallies = HashMap<String, Tally>()
+        context.meals.forEach { classified ->
+            classified.ingredients
+                .flatMapTo(HashSet()) { ingredientGroups[it].orEmpty() }
+                .forEach { group -> tallies.getOrPut(group) { Tally() }.add(classified.outcome) }
+        }
+        return tallies
+            .filterValues { it.symptom + it.clear > 0 }
+            .map { (group, tally) -> GroupSuspectResult(group, computeStats(tally, context)) }
+            .sortedWith(
+                compareByDescending<GroupSuspectResult> { it.stats.rankScore }
+                    .thenByDescending { it.stats.withTotal }
+            )
+    }
+
+    /**
      * Weekly share (0–100) of diary-active days that had a qualifying symptom.
      * Weeks without any log are omitted rather than plotted as zero.
      */
@@ -319,172 +320,6 @@ class CorrelationEngine {
         return calendar.timeInMillis
     }
 
-    private fun buildContext(
-        mealsWithIngredients: List<Pair<MealEventEntity, List<Long>>>,
-        outcomes: List<OutcomeEventEntity>,
-        params: AnalysisParams
-    ): AnalysisContext {
-        val inRange = { timestamp: Long -> timestamp in params.fromTimestamp..params.toTimestamp }
-        val meals = mealsWithIngredients.filter { (meal, _) -> inRange(meal.occurredAt) }
-        val allOutcomes = outcomes.filter { inRange(it.occurredAt) }
-        val qualifying = allOutcomes.filter { qualifiesOutcome(it, params) }
-
-        val attributions = buildOutcomeAttributions(meals.map { it.first }, qualifying, params)
-        val primaryIds = attributions.mapTo(HashSet()) { it.primaryMeal.id }
-        val confoundingIds = attributions.flatMapTo(HashSet()) { a -> a.confoundingMeals.map { it.id } }
-
-        val (windowMin, windowMax) = windowBoundsHours(params)
-        val loggedTimes = (meals.map { it.first.occurredAt } + allOutcomes.map { it.occurredAt })
-            .sorted()
-            .toLongArray()
-
-        val classified = meals.map { (meal, ids) ->
-            val outcome = when {
-                meal.id in primaryIds -> ExposureOutcome.SYMPTOM
-                meal.id in confoundingIds -> ExposureOutcome.EXCLUDED
-                allOutcomes.any { outcomeMatchesMeal(meal, it, params) } -> ExposureOutcome.EXCLUDED
-                meal.occurredAt + windowMax * MS_PER_HOUR > params.toTimestamp -> ExposureOutcome.EXCLUDED
-                !hasLogBetween(
-                    loggedTimes,
-                    meal.occurredAt + windowMin * MS_PER_HOUR,
-                    meal.occurredAt + (windowMax + ENGAGEMENT_GRACE_HOURS) * MS_PER_HOUR
-                ) -> ExposureOutcome.EXCLUDED
-                else -> ExposureOutcome.CLEAR
-            }
-            ClassifiedMeal(meal, ids.toSet(), outcome)
-        }
-        return AnalysisContext(
-            meals = classified,
-            attributions = attributions,
-            symptomTotal = classified.count { it.outcome == ExposureOutcome.SYMPTOM },
-            clearTotal = classified.count { it.outcome == ExposureOutcome.CLEAR }
-        )
-    }
-
-    private fun ingredientTallies(context: AnalysisContext): Map<Long, Tally> {
-        val tallies = HashMap<Long, Tally>()
-        context.meals.forEach { classified ->
-            classified.ingredients.forEach { id ->
-                tallies.getOrPut(id) { Tally() }.add(classified.outcome)
-            }
-        }
-        return tallies
-    }
-
-    private fun computeStats(tally: Tally, context: AnalysisContext): ExposureStats {
-        val withSymptom = tally.symptom
-        val withClear = tally.clear
-        val withoutSymptom = context.symptomTotal - withSymptom
-        val withoutClear = context.clearTotal - withClear
-        val withTotal = withSymptom + withClear
-        val withoutTotal = withoutSymptom + withoutClear
-
-        val rateWith = if (withTotal == 0) 0.0 else withSymptom.toDouble() / withTotal
-        val rateWithout = if (withoutTotal == 0) null else withoutSymptom.toDouble() / withoutTotal
-        val (ciLow, ciHigh) = WilsonInterval.bounds(withSymptom, withTotal)
-        val lift = rateWithout?.let { rateWith - it }
-
-        val evidence = if (rateWithout == null || lift == null ||
-            withTotal < MIN_GROUP_MEALS || withoutTotal < MIN_GROUP_MEALS
-        ) {
-            EvidenceLevel.INSUFFICIENT
-        } else when {
-            withTotal < ESTABLISHED_MEALS -> EvidenceLevel.EARLY
-            lift >= STRONG_LIFT && ciLow > rateWithout -> EvidenceLevel.STRONG
-            lift < NO_LINK_LIFT -> EvidenceLevel.NO_LINK
-            else -> EvidenceLevel.EMERGING
-        }
-
-        return ExposureStats(
-            withSymptom = withSymptom,
-            withClear = withClear,
-            withoutSymptom = withoutSymptom,
-            withoutClear = withoutClear,
-            rateWith = rateWith,
-            rateWithout = rateWithout,
-            ciLow = ciLow,
-            ciHigh = ciHigh,
-            lift = lift,
-            evidence = evidence,
-            rankScore = ciLow - (rateWithout ?: rateWith)
-        )
-    }
-
-    private fun buildOutcomeAttributions(
-        meals: List<MealEventEntity>,
-        qualifyingOutcomes: List<OutcomeEventEntity>,
-        params: AnalysisParams
-    ): List<OutcomeAttribution> {
-        val sortedMeals = meals.sortedBy { it.occurredAt }
-        return qualifyingOutcomes.mapNotNull { outcome ->
-            val band = bandForOutcome(outcome, params)
-            val candidates = sortedMeals.filter { meal -> outcomeMatchesMeal(meal, outcome, params) }
-            if (candidates.isEmpty()) return@mapNotNull null
-            val primaryMeal = candidates.minWith(
-                compareBy<MealEventEntity> { midpointDistance(it, outcome, band) }
-                    .thenBy { it.occurredAt }
-            )
-            OutcomeAttribution(
-                outcome = outcome,
-                primaryMeal = primaryMeal,
-                confoundingMeals = candidates.filter { it.id != primaryMeal.id },
-                band = band
-            )
-        }
-    }
-
-    /** Earliest start / latest end (hours after a meal) of any window that can qualify an outcome. */
-    private fun windowBoundsHours(params: AnalysisParams): Pair<Int, Int> = when (params.outcomeType) {
-        OutcomeAnalysisType.GAS -> params.gasBand.minHours to params.gasBand.maxHours
-        OutcomeAnalysisType.BRISTOL -> {
-            val bands = (params.bristolThreshold.coerceIn(1, 7)..7).map {
-                AnalysisWindowDefaults.bandForBristolType(it, params.bristolBands)
-            }
-            bands.minOf { it.minHours } to bands.maxOf { it.maxHours }
-        }
-    }
-
-    private fun hasLogBetween(sortedTimes: LongArray, start: Long, end: Long): Boolean {
-        var index = sortedTimes.binarySearch(start)
-        if (index < 0) index = -index - 1
-        return index < sortedTimes.size && sortedTimes[index] <= end
-    }
-
-    private fun outcomeMatchesMeal(
-        meal: MealEventEntity,
-        outcome: OutcomeEventEntity,
-        params: AnalysisParams
-    ): Boolean {
-        val band = bandForOutcome(outcome, params)
-        val start = meal.occurredAt + band.minHours * MS_PER_HOUR
-        val end = meal.occurredAt + band.maxHours * MS_PER_HOUR
-        return outcome.occurredAt in start..end
-    }
-
-    private fun bandForOutcome(outcome: OutcomeEventEntity, params: AnalysisParams): TimeBand =
-        when (params.outcomeType) {
-            OutcomeAnalysisType.GAS -> params.gasBand
-            OutcomeAnalysisType.BRISTOL -> AnalysisWindowDefaults.bandForBristolType(
-                outcome.bristolType ?: 0,
-                params.bristolBands
-            )
-        }
-
-    private fun midpointDistance(
-        meal: MealEventEntity,
-        outcome: OutcomeEventEntity,
-        band: TimeBand
-    ): Double = abs(delayHoursFromMeal(meal, outcome) - AnalysisWindowDefaults.bandMidpointHours(band))
-
-    private fun delayHoursFromMeal(meal: MealEventEntity, outcome: OutcomeEventEntity): Double =
-        (outcome.occurredAt - meal.occurredAt) / MS_PER_HOUR.toDouble()
-
-    private fun qualifiesOutcome(outcome: OutcomeEventEntity, params: AnalysisParams): Boolean =
-        when (params.outcomeType) {
-            OutcomeAnalysisType.GAS -> (outcome.gasLevel ?: 0) >= params.gasThreshold
-            OutcomeAnalysisType.BRISTOL -> (outcome.bristolType ?: 0) >= params.bristolThreshold
-        }
-
     companion object {
         const val MIN_GROUP_MEALS = 3
         const val ESTABLISHED_MEALS = 5
@@ -494,6 +329,5 @@ class CorrelationEngine {
         const val PAIR_EXTRA_LIFT = 0.10
         const val ENGAGEMENT_GRACE_HOURS = 12
         const val MAX_TREND_MONTHS = 24
-        private const val MS_PER_HOUR = 3_600_000L
     }
 }

@@ -88,7 +88,9 @@ fun AppNavHost(
         enterTransition = { enterFor(initialState.destination.route, targetState.destination.route, forward = true) },
         exitTransition = { exitFor(initialState.destination.route, targetState.destination.route, forward = true) },
         popEnterTransition = { enterFor(initialState.destination.route, targetState.destination.route, forward = false) },
-        popExitTransition = { exitFor(initialState.destination.route, targetState.destination.route, forward = false) }
+        popExitTransition = { exitFor(initialState.destination.route, targetState.destination.route, forward = false) },
+        predictivePopEnterTransition = { _ -> enterFor(initialState.destination.route, targetState.destination.route, forward = false) },
+        predictivePopExitTransition = { _ -> exitFor(initialState.destination.route, targetState.destination.route, forward = false) }
     ) {
         composable(Routes.DIARY) {
             DiaryScreen(
@@ -217,7 +219,10 @@ fun AppNavHost(
             )
         }
         composable(Routes.FODMAP_ONBOARDING) {
-            FodmapOnboardingScreen(onComplete = { navController.popBackStack() })
+            FodmapOnboardingScreen(
+                onComplete = { navController.popBackStack() },
+                onEducation = { navController.navigate(Routes.FODMAP_EDUCATION) }
+            )
         }
         composable(Routes.FODMAP_EDUCATION) {
             FodmapEducationScreen(onBack = { navController.popBackStack() })

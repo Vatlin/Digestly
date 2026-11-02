@@ -49,7 +49,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import com.intolerance.tracker.R
 import com.intolerance.tracker.data.local.entity.IngredientEntity
-import com.intolerance.tracker.ui.common.FodmapLevelDot
+import com.intolerance.tracker.ui.common.FodmapBadge
 import com.intolerance.tracker.ui.common.IngredientCategories
 import com.intolerance.tracker.ui.theme.Spacing
 
@@ -223,7 +223,7 @@ internal fun IngredientResultsList(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
-                    FodmapLevelDot(ingredient.fodmapLevel)
+                    FodmapBadge(ingredient.fodmapLevel, compact = true, outlined = false)
                 }
                 if (isSelected) {
                     Icon(

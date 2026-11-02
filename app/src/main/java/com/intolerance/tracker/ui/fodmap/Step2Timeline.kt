@@ -9,27 +9,22 @@ internal sealed class Step2TimelineItem {
         override val key: String = "challenge_${challenge.id}"
     }
 
-    data class Washout(val fromDay: Int, val toDay: Int) : Step2TimelineItem() {
-        override val key: String = "washout_${fromDay}_$toDay"
+    /** The rest period shown before [beforeSubgroup]'s first dose. */
+    data class Washout(val beforeSubgroup: String) : Step2TimelineItem() {
+        override val key: String = "washout_$beforeSubgroup"
     }
 }
 
 internal fun buildStep2Timeline(
     challenges: List<ChallengeSessionEntity>
 ): List<Step2TimelineItem> {
-    if (challenges.isEmpty()) return emptyList()
-    val sorted = challenges.sortedBy { it.sequenceDay }
     val items = mutableListOf<Step2TimelineItem>()
-    var previousSubgroup = sorted.first().fodmapSubgroup
-    sorted.forEach { challenge ->
-        if (challenge.fodmapSubgroup != previousSubgroup) {
-            val gapStart = (challenge.sequenceDay - 3).coerceAtLeast(1)
-            val gapEnd = challenge.sequenceDay - 1
-            if (gapEnd >= gapStart) {
-                items.add(Step2TimelineItem.Washout(gapStart, gapEnd))
-            }
-            previousSubgroup = challenge.fodmapSubgroup
+    var previousSubgroup: String? = null
+    challenges.sortedBy { it.sequenceDay }.forEach { challenge ->
+        if (previousSubgroup != null && challenge.fodmapSubgroup != previousSubgroup) {
+            items.add(Step2TimelineItem.Washout(challenge.fodmapSubgroup))
         }
+        previousSubgroup = challenge.fodmapSubgroup
         items.add(Step2TimelineItem.Challenge(challenge))
     }
     return items

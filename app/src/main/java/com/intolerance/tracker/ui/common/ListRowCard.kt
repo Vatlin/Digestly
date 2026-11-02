@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -18,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.intolerance.tracker.ui.theme.Spacing
 
@@ -33,6 +36,7 @@ fun ListRowCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
+    leadingGap: Dp = Spacing.m,
     trailing: (@Composable () -> Unit)? = null,
     titleExtra: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit = {}
@@ -47,11 +51,11 @@ fun ListRowCard(
                 .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
                 .heightIn(min = Spacing.minTouchTarget)
                 .padding(start = Spacing.l, top = Spacing.m, bottom = Spacing.m, end = Spacing.s),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.m)
+            verticalAlignment = Alignment.CenterVertically
         ) {
             if (leading != null) {
                 Box(modifier = Modifier.size(32.dp), contentAlignment = Alignment.Center) { leading() }
+                Spacer(Modifier.width(leadingGap))
             }
             Column(
                 modifier = Modifier.weight(1f),
@@ -74,7 +78,10 @@ fun ListRowCard(
                 }
                 content()
             }
-            trailing?.invoke()
+            if (trailing != null) {
+                Spacer(Modifier.width(Spacing.m))
+                trailing()
+            }
         }
     }
 }

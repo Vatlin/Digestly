@@ -51,6 +51,15 @@ class CorrelationEngineTest {
     }
 
     @Test
+    fun loggedNoSymptomInsideWindow_countsAsClear() {
+        val meals = listOf(meal(base, listOf(1L)))
+        val outcomes = listOf(outcome(base + hours(6), gas = 0))
+        val result = analyzeFor(1L, meals, outcomes, defaultParams)
+        assertEquals(0, result.symptomCount)
+        assertEquals(1, result.clearCount)
+    }
+
+    @Test
     fun bristolType1_withinBand_isSymptom() {
         val params = bristolParams()
         val meals = listOf(meal(base, listOf(2L)))
@@ -66,6 +75,42 @@ class CorrelationEngineTest {
         val result = analyzeFor(2L, meals, outcomes, params)
         assertEquals(0, result.symptomCount)
         assertEquals(1, result.clearCount)
+    }
+
+    @Test
+    fun bristolNormalStool_isClear_withLooseThreshold() {
+        val meals = listOf(meal(base, listOf(2L)))
+        val outcomes = listOf(outcome(base + hours(20), bristol = 4))
+        val result = analyzeFor(2L, meals, outcomes, bristolParams())
+        assertEquals(0, result.symptomCount)
+        assertEquals(1, result.clearCount)
+    }
+
+    @Test
+    fun gasMode_stoolOnlyLog_isNotEvidenceOfNoGas() {
+        val meals = listOf(meal(base, listOf(1L)))
+        val outcomes = listOf(outcome(base + hours(6), bristol = 4))
+        val results = engine.analyze(meals, outcomes, mapOf(1L to "Milk"), defaultParams)
+        assertTrue(results.isEmpty())
+    }
+
+    @Test
+    fun groups_poolIngredientsSharingAGroup() {
+        val garlicMeals = (0 until 3).map { meal(base + hours(it * 24L), listOf(1L)) }
+        val onionMeals = (3 until 6).map { meal(base + hours(it * 24L), listOf(2L)) }
+        val riceMeals = (6 until 12).map { meal(base + hours(it * 24L), listOf(3L)) }
+        val outcomes = (0 until 6).map { outcome(base + hours(it * 24L + 6), gas = 3) }
+        val groups = engine.analyzeGroups(
+            garlicMeals + onionMeals + riceMeals,
+            outcomes,
+            mapOf(1L to setOf("FRUCTANS"), 2L to setOf("FRUCTANS", "GOS")),
+            defaultParams
+        )
+        val fructans = groups.first()
+        assertEquals("FRUCTANS", fructans.group)
+        assertEquals(6, fructans.stats.withSymptom)
+        assertEquals(EvidenceLevel.STRONG, fructans.stats.evidence)
+        assertEquals(3, groups.single { it.group == "GOS" }.stats.withTotal)
     }
 
     @Test
@@ -199,7 +244,7 @@ class CorrelationEngineTest {
     private fun bristolParams() = AnalysisParams(
         bristolBands = AnalysisWindowDefaults.defaultBristolBands(),
         outcomeType = OutcomeAnalysisType.BRISTOL,
-        bristolThreshold = 1
+        bristolThreshold = AnalysisWindowDefaults.DEFAULT_BRISTOL_THRESHOLD
     )
 
     private fun analyzeFor(

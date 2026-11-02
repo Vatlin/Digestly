@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Guide FODMAP</string>
+    <string name="app_name">Digestly</string>
 
     <!-- Navigation -->
     <string name="tab_diary">Journal</string>
@@ -34,6 +34,15 @@
     <string name="clear_dismiss">Non</string>
     <string name="diary_cleared">Journal effacé.</string>
     <string name="privacy_note">Toutes les données restent sur votre appareil. Aucun accès réseau.</string>
+    <string name="contact_title">Contact</string>
+    <string name="contact_cd">Contact</string>
+    <string name="contact_bug_title">Signaler un bug</string>
+    <string name="contact_bug_subtitle">Quelque chose ne fonctionne pas comme prévu</string>
+    <string name="contact_question_title">Poser une question</string>
+    <string name="contact_question_subtitle">Besoin d\'aide pour utiliser l\'application</string>
+    <string name="contact_idea_title">Proposer une amélioration</string>
+    <string name="contact_idea_subtitle">Dites-moi ce qui pourrait l\'améliorer</string>
+    <string name="contact_no_mail_app">Aucune application e-mail trouvée. Adresse de contact copiée dans le presse-papiers.</string>
 
     <!-- Settings -->
     <string name="settings_title">Paramètres</string>
@@ -54,7 +63,8 @@
     <string name="symptom_threshold_label">Compter comme symptôme à partir de</string>
     <string name="symptom_threshold_hint">L\'analyse signale les repas liés aux symptômes à ce niveau ou au-dessus.</string>
     <string name="gas_threshold_title">Seuil de symptômes gazeux</string>
-    <string name="bristol_threshold">Seuil Bristol : &gt;= %1$d</string>
+    <string name="bristol_threshold">Symptôme Bristol : types 1–2 (dures) ou &gt;= %1$d (molles)</string>
+    <string name="bristol_symptom_rule">Types 1–2 ou &gt;= %1$d</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
 
@@ -106,8 +116,7 @@
     <string name="search_ingredients">Rechercher</string>
     <string name="notes_optional">Notes (facultatif)</string>
     <string name="add_one_ingredient">Ajoutez au moins un</string>
-    <string name="save_meal">Enregistrer le repas</string>
-    <string name="save_changes">Enregistrer les modifications</string>
+    <string name="save">Sauvegarder</string>
     <string name="cd_remove_ingredient">Retirer %1$s</string>
     <string name="cd_added">Ajouté</string>
 
@@ -116,7 +125,6 @@
     <string name="edit_symptoms_title">Modifier les symptômes</string>
     <string name="log_mode_label">Mode de saisie</string>
     <string name="bristol_scale_label">Échelle de Bristol</string>
-    <string name="save_symptoms">Enregistrer les symptômes</string>
     <string name="log_mode_combined">Combiné</string>
     <string name="log_mode_gas_only">Gaz uniquement</string>
     <string name="log_mode_bristol_only">Bristol uniquement</string>
@@ -159,6 +167,8 @@
     <string name="score_confidence">Score %1$s · Confiance %2$s</string>
     <string name="suspects_clear">Suspects : %1$d · Clairs : %2$d</string>
     <string name="baseline_summary">Avec : %1$d %% symptômes · Sans : %2$d %%</string>
+    <string name="analysis_groups_title">Par groupe FODMAP</string>
+    <string name="analysis_groups_hint">Repas regroupés par groupe FODMAP : oignon, ail et blé comptent tous pour les fructanes, un groupe révèle donc une tendance plus tôt qu\'un aliment seul.</string>
     <string name="top_combinations">Combinaisons à surveiller</string>
     <string name="combinations_hint">Paires qui, ensemble, ressortent plus que chaque ingrédient seul.</string>
     <string name="no_combinations_title">Pas encore de combinaisons suspectes</string>
@@ -331,7 +341,9 @@
     <string name="eligibility_title">Éligibilité</string>
     <string name="onboarding_intro">Avant de commencer le régime pauvre en FODMAP :</string>
     <string name="onboarding_q1">• Avez-vous été évalué pour un SII ou des symptômes digestifs par un clinicien ?</string>
-    <string name="onboarding_q2">• Avez-vous d\'abord essayé des conseils alimentaires généraux ?</string>
+    <string name="onboarding_q2_prefix">• Avez-vous d\'abord essayé des </string>
+    <string name="onboarding_q2_link">conseils alimentaires généraux</string>
+    <string name="onboarding_q2_suffix"> ?</string>
     <string name="onboarding_q3">• Avez-vous des antécédents de trouble alimentaire actif ? (Si oui, ne continuez pas.)</string>
     <string name="onboarding_q4">• Signes d\'alerte : perte de poids, sang dans les selles, douleur nocturne — consultez un médecin.</string>
     <string name="onboarding_disclaimer">Cette application ne fournit pas de conseils médicaux.</string>
@@ -359,25 +371,25 @@
     <string name="step1_day_hint">Jour %1$d · Utilisez surtout des ingrédients classés verts.</string>
     <string name="step1_substitution">C\'est un régime de substitution — remplacez les aliments riches en FODMAP par des alternatives pauvres en FODMAP.</string>
     <string name="step1_source">Source : Régime FODMAP en 3 étapes de Monash</string>
+    <string name="step1_intro">Suivez un régime pauvre en FODMAP pendant 2 à 6 semaines. Remplacez les aliments riches en FODMAP par des alternatives pauvres, puis réintroduisez les groupes à l\'étape 2 quand vos symptômes s\'améliorent.</string>
+    <string name="step1_progress_caption">Jour %1$d sur %2$d · Utilisez surtout des ingrédients classés verts.</string>
     <string name="step1_proceed">Symptômes améliorés — passer à l\'étape 2</string>
     <string name="step1_exit">Pas d\'amélioration après 6 semaines — quitter</string>
     <string name="step2_title">Étape 2 : Réintroduction</string>
     <string name="step2_intro">Testez un sous-groupe FODMAP à la fois sur 8 à 12 semaines. Restez sur une base pauvre en FODMAP. Reposez-vous 2–3 jours entre les groupes.</string>
     <string name="challenge_sequence_day">Jour %1$d · %2$s (dose %3$d/3)</string>
-    <string name="challenge_skipped">Ignoré — sous-groupe arrêté plus tôt</string>
-    <string name="step2_washout">Jours de repos %1$d–%2$d — revenez à une base pauvre en FODMAP</string>
+    <string name="challenge_skipped">Non atteint — une dose précédente de ce sous-groupe n\'a pas été tolérée</string>
+    <string name="step2_washout">Repos de 3 jours — revenez à une base pauvre en FODMAP</string>
     <string name="challenge_day">%1$s — Jour %2$d</string>
     <string name="reset">Réinitialiser</string>
     <string name="tolerated">Toléré</string>
     <string name="not_tolerated">Non toléré</string>
     <string name="all_challenges_done">Tous les tests terminés — Étape 3</string>
     <string name="step3_title">Étape 3 : Personnalisation</string>
-    <string name="step3_intro">Passez en revue vos résultats de test et ajustez chaque sous-groupe FODMAP. Les résultats suggérés sont préremplis depuis l\'étape 2.</string>
-    <string name="step3_sync_from_challenges">Synchroniser depuis les tests</string>
-    <string name="step3_suggested_result">Suggéré : %1$s (d\'après les tests)</string>
-    <string name="step3_suggested_from_days">Suggéré : %1$s (jours %2$d–%3$d)</string>
-    <string name="step3_show_ingredients">Afficher les ingrédients à limiter ou éviter</string>
-    <string name="step3_hide_ingredients">Masquer les ingrédients</string>
+    <string name="step3_intro">Votre tolérance à chaque sous-groupe FODMAP, d\'après vos résultats de l\'étape 2. Les ingrédients à limiter ou à éviter sont indiqués pour chacun.</string>
+    <string name="step3_preview_title">Aperçu : étape 2 en cours</string>
+    <string name="step3_preview_body">Les résultats se mettent à jour au fil de vos tests. Ils sont définitifs une fois l\'étape 2 terminée.</string>
+    <string name="step3_not_tested">Non testé</string>
     <string name="step3_ingredients_avoid">Éviter ces ingrédients</string>
     <string name="step3_ingredients_limit">Limiter ces ingrédients</string>
     <string name="tolerance_limit">Limiter</string>
@@ -398,6 +410,7 @@
     <string name="hub_cta_continue_step1">Continuer l\'étape 1</string>
     <string name="hub_cta_continue_challenge_day">Continuer le test jour %1$d</string>
     <string name="hub_cta_open_step2">Ouvrir l\'étape 2 réintroduction</string>
+    <string name="hub_cta_go_step3">Passer à l\'étape 3</string>
     <string name="hub_cta_review_plan">Revoir votre plan personnalisé</string>
     <string name="fodmap_step_exited">Quitté</string>
 
@@ -477,10 +490,15 @@
     <string name="permission_notifications_rationale">Les rappels quotidiens vous aident à terminer chaque test de 3 jours à temps. Manquer un jour peut invalider le test.</string>
     <string name="permission_notifications_confirm">Activer</string>
     <string name="permission_notifications_dismiss">Pas maintenant</string>
-    <string name="exact_alarm_denied_banner">L\'autorisation d\'alarme exacte est désactivée. Les rappels peuvent être retardés. Appuyez pour corriger dans les paramètres système.</string>
     <string name="step2_reminder_card_title">Prochain test</string>
+    <string name="step2_reminders_turn_off">Désactiver les rappels de test</string>
+    <string name="step2_reminders_turn_on">Activer les rappels de test</string>
     <string name="step2_reminder_at">Rappel : 8h00 le %1$s</string>
     <string name="step2_no_pending_challenge">Aucun test en attente</string>
+    <string name="step2_status_due">À faire maintenant</string>
+    <string name="step2_status_not_reached">Non atteint</string>
+    <string name="step2_stop_confirm_title">Marquer comme non toléré ?</string>
+    <string name="step2_stop_confirm_body">Les doses suivantes de ce sous-groupe deviennent indisponibles tant que vous ne modifiez pas ce résultat. Les autres sous-groupes restent disponibles. Vous pouvez le changer à tout moment.</string>
 
     <!-- Daily meal reminders -->
     <string name="daily_reminder_notification_title">Enregistrez vos repas</string>
@@ -555,4 +573,8 @@
     <string name="import_warn_outcome_bad_id">Ligne de symptôme ignorée (identifiant invalide)</string>
     <string name="import_warn_outcome_bad_time">Symptôme %1$s ignoré (horodatage invalide)</string>
     <string name="import_warn_outcome_mode">Symptôme %1$s : mode invalide, utilisation de COMBINÉ</string>
+    <string name="notifications_disabled_hint">Les notifications sont désactivées pour cette application : les rappels n’apparaîtront pas.</string>
+    <string name="open_notification_settings">Ouvrir les réglages des notifications</string>
+    <string name="permission_notifications_rationale_phase">Les rappels des jours 14, 21 et 28 vous indiquent quand faire le point sur la phase d’élimination. Sans autorisation, ils ne peuvent pas s’afficher.</string>
+    <string name="daily_reminder_time_line">%1$s&#160;: %2$s</string>
 </resources>

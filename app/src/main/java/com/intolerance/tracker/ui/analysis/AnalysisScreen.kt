@@ -152,6 +152,9 @@ fun AnalysisScreen(
                             onClick = { onSuspectClick(suspect.ingredientId, state.outcomeType) }
                         )
                     }
+                    if (query.isBlank()) {
+                        AnalysisGroupListSection(analysisData?.groupSuspects.orEmpty())
+                    }
                     if (others.isNotEmpty()) {
                         item {
                             Text(

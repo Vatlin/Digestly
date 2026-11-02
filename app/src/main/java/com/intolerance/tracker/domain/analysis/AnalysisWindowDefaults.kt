@@ -78,7 +78,11 @@ object AnalysisWindowDefaults {
         val min = band.minHours.coerceIn(minAllowed)
         var max = band.maxHours.coerceIn(maxAllowed)
         if (max <= min) {
-            max = (min + 1).coerceAtMost(maxAllowed.last)
+            // min is already at the top of its allowed range: move min down instead of building a zero-width band.
+            if (min >= maxAllowed.last) {
+                return TimeBand(maxAllowed.last - 1, maxAllowed.last)
+            }
+            max = min + 1
         }
         return TimeBand(min, max)
     }

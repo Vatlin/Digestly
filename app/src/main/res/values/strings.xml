@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FODMAP Guide</string>
+    <string name="app_name">Digestly</string>
 
     <!-- Navigation -->
     <string name="tab_diary">Diary</string>
@@ -34,6 +34,15 @@
     <string name="clear_dismiss">No</string>
     <string name="diary_cleared">Diary cleared.</string>
     <string name="privacy_note">All data stays on your device. No network access.</string>
+    <string name="contact_title">Contact</string>
+    <string name="contact_cd">Contact</string>
+    <string name="contact_bug_title">Report a bug</string>
+    <string name="contact_bug_subtitle">Something is not working as expected</string>
+    <string name="contact_question_title">Ask a question</string>
+    <string name="contact_question_subtitle">Need help using the app</string>
+    <string name="contact_idea_title">Suggest an improvement</string>
+    <string name="contact_idea_subtitle">Tell me what would make it better</string>
+    <string name="contact_no_mail_app">No email app found. Contact address copied to the clipboard.</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
@@ -54,7 +63,8 @@
     <string name="symptom_threshold_label">Count as symptom when logged at or above</string>
     <string name="symptom_threshold_hint">Analysis flags meals linked to symptom logs at this level or higher.</string>
     <string name="gas_threshold_title">Gas symptom threshold</string>
-    <string name="bristol_threshold">Bristol threshold: &gt;= %1$d</string>
+    <string name="bristol_threshold">Bristol symptom: types 1–2 (hard) or &gt;= %1$d (loose)</string>
+    <string name="bristol_symptom_rule">Types 1–2 or &gt;= %1$d</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
 
@@ -106,8 +116,7 @@
     <string name="search_ingredients">Search</string>
     <string name="notes_optional">Notes (optional)</string>
     <string name="add_one_ingredient">Add at least one</string>
-    <string name="save_meal">Save meal</string>
-    <string name="save_changes">Save changes</string>
+    <string name="save">Save</string>
     <string name="cd_remove_ingredient">Remove %1$s</string>
     <string name="cd_added">Added</string>
 
@@ -116,7 +125,6 @@
     <string name="edit_symptoms_title">Edit Symptoms</string>
     <string name="log_mode_label">Log mode</string>
     <string name="bristol_scale_label">Bristol stool scale</string>
-    <string name="save_symptoms">Save symptoms</string>
     <string name="log_mode_combined">Combined</string>
     <string name="log_mode_gas_only">Gas only</string>
     <string name="log_mode_bristol_only">Bristol only</string>
@@ -159,6 +167,8 @@
     <string name="score_confidence">Score %1$s · Confidence %2$s</string>
     <string name="suspects_clear">Suspects: %1$d · Clear: %2$d</string>
     <string name="baseline_summary">With: %1$d%% symptoms · Without: %2$d%%</string>
+    <string name="analysis_groups_title">By FODMAP group</string>
+    <string name="analysis_groups_hint">Meals pooled by FODMAP group: onion, garlic and wheat all count toward fructans, so a group shows a pattern sooner than a single food.</string>
     <string name="top_combinations">Combinations worth a look</string>
     <string name="combinations_hint">Pairs that, together, stand out more than either ingredient alone.</string>
     <string name="no_combinations_title">No suspect combinations yet</string>
@@ -331,7 +341,9 @@
     <string name="eligibility_title">Eligibility</string>
     <string name="onboarding_intro">Before starting low FODMAP:</string>
     <string name="onboarding_q1">• Have you been evaluated for IBS or digestive symptoms by a clinician?</string>
-    <string name="onboarding_q2">• Have you tried general dietary advice first?</string>
+    <string name="onboarding_q2_prefix">• Have you tried </string>
+    <string name="onboarding_q2_link">general dietary advice</string>
+    <string name="onboarding_q2_suffix"> first?</string>
     <string name="onboarding_q3">• Do you have active eating disorder history? (If yes, do not proceed.)</string>
     <string name="onboarding_q4">• Red flags: weight loss, blood in stool, nocturnal pain — seek medical care.</string>
     <string name="onboarding_disclaimer">This app does not provide medical advice.</string>
@@ -359,25 +371,25 @@
     <string name="step1_day_hint">Day %1$d · Use mostly green-rated ingredients.</string>
     <string name="step1_substitution">This is a substitution diet — swap high FODMAP foods for low alternatives.</string>
     <string name="step1_source">Source: Monash 3-step FODMAP diet</string>
+    <string name="step1_intro">Follow a low-FODMAP diet for 2–6 weeks. Swap high FODMAP foods for low alternatives, then reintroduce groups in Step 2 once your symptoms improve.</string>
+    <string name="step1_progress_caption">Day %1$d of %2$d · Use mostly green-rated ingredients.</string>
     <string name="step1_proceed">Symptoms improved — proceed to Step 2</string>
     <string name="step1_exit">No improvement after 6 weeks — exit</string>
     <string name="step2_title">Step 2: Reintroduction</string>
     <string name="step2_intro">Challenge one FODMAP subgroup at a time over 8–12 weeks. Stay on a low-FODMAP baseline. Rest 2–3 days between groups.</string>
     <string name="challenge_day">%1$s — Day %2$d</string>
     <string name="challenge_sequence_day">Day %1$d · %2$s (dose %3$d/3)</string>
-    <string name="challenge_skipped">Skipped — subgroup ended early</string>
-    <string name="step2_washout">Rest days %1$d–%2$d — return to low-FODMAP baseline</string>
+    <string name="challenge_skipped">Not reached — an earlier dose in this subgroup was not tolerated</string>
+    <string name="step2_washout">Rest 3 days — return to low-FODMAP baseline</string>
     <string name="reset">Reset</string>
     <string name="tolerated">Tolerated</string>
     <string name="not_tolerated">Not tolerated</string>
     <string name="all_challenges_done">All challenges done — Step 3</string>
     <string name="step3_title">Step 3: Personalization</string>
-    <string name="step3_intro">Review your challenge results and fine-tune each FODMAP subgroup. Suggested results are pre-filled from Step 2.</string>
-    <string name="step3_sync_from_challenges">Sync from challenge results</string>
-    <string name="step3_suggested_result">Suggested: %1$s (from challenges)</string>
-    <string name="step3_suggested_from_days">Suggested: %1$s (from days %2$d–%3$d)</string>
-    <string name="step3_show_ingredients">Show ingredients to limit or avoid</string>
-    <string name="step3_hide_ingredients">Hide ingredients</string>
+    <string name="step3_intro">Your tolerance for each FODMAP subgroup, based on your Step 2 results. Ingredients to limit or avoid are listed for each.</string>
+    <string name="step3_preview_title">Preview: Step 2 in progress</string>
+    <string name="step3_preview_body">Results update as you test. They are final once Step 2 is complete.</string>
+    <string name="step3_not_tested">Not tested</string>
     <string name="step3_ingredients_avoid">Avoid these ingredients</string>
     <string name="step3_ingredients_limit">Limit these ingredients</string>
     <string name="tolerance_limit">Limit</string>
@@ -398,6 +410,7 @@
     <string name="hub_cta_continue_step1">Continue Step 1</string>
     <string name="hub_cta_continue_challenge_day">Continue Day %1$d challenge</string>
     <string name="hub_cta_open_step2">Open Step 2 reintroduction</string>
+    <string name="hub_cta_go_step3">Go to Step 3</string>
     <string name="hub_cta_review_plan">Review your personalized plan</string>
     <string name="fodmap_step_exited">Exited</string>
 
@@ -477,10 +490,15 @@
     <string name="permission_notifications_rationale">Daily reminders help you complete each 3-day challenge on schedule. Missing a day can invalidate the test.</string>
     <string name="permission_notifications_confirm">Enable</string>
     <string name="permission_notifications_dismiss">Not now</string>
-    <string name="exact_alarm_denied_banner">Exact alarm permission is off. Reminders may be delayed. Tap to fix in system settings.</string>
     <string name="step2_reminder_card_title">Next challenge</string>
+    <string name="step2_reminders_turn_off">Turn off challenge reminders</string>
+    <string name="step2_reminders_turn_on">Turn on challenge reminders</string>
     <string name="step2_reminder_at">Reminder: 8:00 AM on %1$s</string>
     <string name="step2_no_pending_challenge">No pending challenges</string>
+    <string name="step2_status_due">Due now</string>
+    <string name="step2_status_not_reached">Not reached</string>
+    <string name="step2_stop_confirm_title">Mark as not tolerated?</string>
+    <string name="step2_stop_confirm_body">The later doses in this subgroup become unavailable until you change this result. Other subgroups stay available. You can change it at any time.</string>
 
     <!-- Daily meal reminders -->
     <string name="daily_reminder_notification_title">Log your meals</string>
@@ -555,4 +573,8 @@
     <string name="import_warn_outcome_bad_id">Skipped outcome row with invalid id</string>
     <string name="import_warn_outcome_bad_time">Skipped outcome %1$s with invalid timestamp</string>
     <string name="import_warn_outcome_mode">Outcome %1$s: invalid mode, using COMBINED</string>
+    <string name="notifications_disabled_hint">Notifications are turned off for this app, so reminders will not appear.</string>
+    <string name="open_notification_settings">Open notification settings</string>
+    <string name="permission_notifications_rationale_phase">Reminders on days 14, 21 and 28 tell you when to review your progress in the elimination phase. Without permission they cannot appear.</string>
+    <string name="daily_reminder_time_line">%1$s: %2$s</string>
 </resources>

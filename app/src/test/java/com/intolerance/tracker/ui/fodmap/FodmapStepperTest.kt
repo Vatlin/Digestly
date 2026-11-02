@@ -59,7 +59,8 @@ class FodmapStepperTest {
             listOf(StepChipStatus.DONE, StepChipStatus.ACTIVE, StepChipStatus.UPCOMING),
             items.map { it.status }
         )
-        assertTrue(items[0].isOpenable)
+        // Step 1 is closed once Step 2 starts: reopening it could restart or wipe the challenges.
+        assertFalse(items[0].isOpenable)
         assertTrue(items[1].isOpenable)
         assertFalse(items[2].isOpenable)
     }

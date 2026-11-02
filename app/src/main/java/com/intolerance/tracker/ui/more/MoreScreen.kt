@@ -6,8 +6,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MailOutline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
@@ -47,12 +51,17 @@ fun MoreScreen(
 ) {
     var showClearDiaryDialog by rememberSaveable { mutableStateOf(false) }
     var diaryClearedMessage by rememberSaveable { mutableStateOf(false) }
+    var showContactSheet by rememberSaveable { mutableStateOf(false) }
     val themeMode by themeViewModel.themeMode.collectAsStateWithLifecycle(
         initialValue = AppliedThemeState.mode
     )
     val appLanguage by localeViewModel.appLanguage.collectAsStateWithLifecycle(
         initialValue = AppLocaleState.language
     )
+
+    if (showContactSheet) {
+        ContactSheet(onDismiss = { showContactSheet = false })
+    }
 
     if (showClearDiaryDialog) {
         AlertDialog(
@@ -81,7 +90,19 @@ fun MoreScreen(
 
     Scaffold(
         topBar = {
-            AppTopBar(title = stringResource(R.string.more_title), primaryStyle = true)
+            AppTopBar(
+                title = stringResource(R.string.more_title),
+                primaryStyle = true,
+                actions = {
+                    IconButton(onClick = { showContactSheet = true }) {
+                        Icon(
+                            imageVector = Icons.Default.MailOutline,
+                            contentDescription = stringResource(R.string.contact_cd),
+                            tint = MaterialTheme.colorScheme.onPrimary
+                        )
+                    }
+                }
+            )
         }
     ) { padding ->
         Column(

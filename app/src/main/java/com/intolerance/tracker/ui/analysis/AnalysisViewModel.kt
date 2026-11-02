@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.intolerance.tracker.data.preferences.SettingsRepository
 import com.intolerance.tracker.data.repository.AnalysisRepository
 import com.intolerance.tracker.data.repository.DiaryRepository
+import com.intolerance.tracker.domain.analysis.GroupSuspectResult
 import com.intolerance.tracker.domain.analysis.OutcomeAnalysisType
 import com.intolerance.tracker.domain.analysis.PairSuspectResult
 import com.intolerance.tracker.domain.analysis.SuspectResult
@@ -30,6 +31,7 @@ enum class TrendWindow(val weeks: Int?) { FOUR_WEEKS(4), TWELVE_WEEKS(12), ALL(n
 data class AnalysisData(
     val suspects: List<SuspectResult> = emptyList(),
     val pairSuspects: List<PairSuspectResult> = emptyList(),
+    val groupSuspects: List<GroupSuspectResult> = emptyList(),
     val symptomTrend: List<TrendPoint> = emptyList()
 )
 
@@ -106,10 +108,12 @@ class AnalysisViewModel @Inject constructor(
             val type = _state.value.outcomeType
             val sortMode = _state.value.sortMode
             runCatching {
+                val overview = analysisRepository.runOverview(type)
                 AnalysisData(
-                    suspects = sortSuspects(analysisRepository.runAnalysis(type), sortMode),
-                    pairSuspects = sortPairSuspects(analysisRepository.runPairAnalysis(type), sortMode),
-                    symptomTrend = analysisRepository.getSymptomTrend(type)
+                    suspects = sortSuspects(overview.suspects, sortMode),
+                    pairSuspects = sortPairSuspects(overview.pairSuspects, sortMode),
+                    groupSuspects = overview.groupSuspects,
+                    symptomTrend = overview.symptomTrend
                 )
             }.onSuccess { data ->
                 _state.update { it.copy(data = UiState.Content(data)) }

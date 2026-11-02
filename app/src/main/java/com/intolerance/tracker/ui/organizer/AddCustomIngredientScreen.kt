@@ -103,18 +103,19 @@ fun AddCustomIngredientScreen(
                 }
             }
 
-            if (state.fodmapLevel != null) {
+            val selectedLevel = state.fodmapLevel
+            if (selectedLevel != null) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    FodmapLevelDot(state.fodmapLevel!!, decorative = true)
+                    FodmapLevelDot(selectedLevel, decorative = true)
                     Text(
                         text = stringResource(
                             R.string.fodmap_level_value,
                             LocalizedLabels.fodmapLevel(state.fodmapLevel)
                         ),
-                        color = fodmapColor(state.fodmapLevel!!),
+                        color = fodmapColor(selectedLevel),
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }

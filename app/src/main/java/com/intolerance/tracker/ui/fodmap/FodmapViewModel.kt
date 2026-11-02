@@ -8,20 +8,19 @@ import com.intolerance.tracker.data.local.entity.FodmapStep
 import com.intolerance.tracker.data.local.entity.FodmapTolerance
 import com.intolerance.tracker.data.local.entity.IngredientEntity
 import com.intolerance.tracker.data.model.FoodChartCategory
+import com.intolerance.tracker.data.preferences.SettingsRepository
 import com.intolerance.tracker.data.repository.FodmapNotificationScheduler
 import com.intolerance.tracker.data.repository.FodmapRepository
 import com.intolerance.tracker.data.repository.IngredientRepository
+import com.intolerance.tracker.domain.fodmap.ChallengeBoard
+import com.intolerance.tracker.domain.fodmap.ChallengeResult
 import com.intolerance.tracker.domain.fodmap.FodmapPhaseManager
 import com.intolerance.tracker.domain.fodmap.FodmapSubgroupGroups
 import com.intolerance.tracker.domain.fodmap.FodmapToleranceDeriver
-import com.intolerance.tracker.domain.fodmap.ChallengeStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -33,6 +32,8 @@ data class FodmapHubState(
     val firstLineCompleted: Boolean = false,
     val stepStartedAt: Long? = null,
     val nextPendingSequenceDay: Int? = null,
+    /** True once every reintroduction dose has a final result, so Step 3 is ready. */
+    val step2Complete: Boolean = false,
     val daysRemainingInPhase: Int? = null,
     /** False until the first emission from the database, so the hub never flashes "not started". */
     val isLoaded: Boolean = false
@@ -65,23 +66,27 @@ data class SubgroupIngredientGuidance(
 class FodmapViewModel @Inject constructor(
     private val fodmapRepository: FodmapRepository,
     private val ingredientRepository: IngredientRepository,
-    private val notificationScheduler: FodmapNotificationScheduler
+    private val notificationScheduler: FodmapNotificationScheduler,
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
     private val _hubState = MutableStateFlow(FodmapHubState())
     val hubState = _hubState.asStateFlow()
 
     val progress = fodmapRepository.progress
     val challenges = fodmapRepository.challenges
+    val remindersEnabled = settingsRepository.fodmapRemindersEnabled
 
-    val canProceedToStep3 = challenges
-        .combine(progress) { challengeList, _ -> FodmapPhaseManager.canProceedToStep3(challengeList) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+    fun setRemindersEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setFodmapRemindersEnabled(enabled)
+            notificationScheduler.syncChallengeReminders()
+        }
+    }
 
     init {
         viewModelScope.launch {
             combine(progress, challenges) { p, challengeList ->
-                val nextPending =
-                    challengeList.firstOrNull { ChallengeStatus.fromStored(it.status) == ChallengeStatus.PENDING }
+                val nextDue = ChallengeBoard.from(challengeList).dueDose
                 val currentStep = FodmapStep.valueOf(p.currentStep)
                 val daysInStep = fodmapRepository.daysInCurrentStep(p.stepStartedAt)
                 FodmapHubState(
@@ -90,7 +95,8 @@ class FodmapViewModel @Inject constructor(
                     onboardingCompleted = p.onboardingCompleted,
                     firstLineCompleted = p.firstLineCompleted,
                     stepStartedAt = p.stepStartedAt,
-                    nextPendingSequenceDay = nextPending?.sequenceDay,
+                    nextPendingSequenceDay = nextDue?.sequenceDay,
+                    step2Complete = FodmapPhaseManager.canProceedToStep3(challengeList),
                     daysRemainingInPhase = FodmapPhaseManager.daysRemainingInPhase(
                         currentStep = currentStep,
                         daysInStep = daysInStep,
@@ -137,27 +143,13 @@ class FodmapViewModel @Inject constructor(
         viewModelScope.launch { fodmapRepository.resetFodmapProgram() }
     }
 
-    fun setTolerance(subgroup: String, tolerance: FodmapTolerance) {
-        viewModelScope.launch { fodmapRepository.setTolerance(subgroup, tolerance) }
-    }
-
-    fun recomputeTolerancesFromChallenges() {
-        viewModelScope.launch { fodmapRepository.recomputeTolerancesFromChallenges() }
-    }
-
-    fun completeChallenge(id: Long, gas: Int?, bristol: Int?, notes: String) {
-        viewModelScope.launch { fodmapRepository.completeChallenge(id, gas, bristol, notes) }
-    }
-
-    fun stopChallenge(id: Long, notes: String) {
-        viewModelScope.launch { fodmapRepository.stopChallenge(id, notes) }
+    fun answerChallenge(id: Long, result: ChallengeResult) {
+        viewModelScope.launch { fodmapRepository.answerChallenge(id, result) }
     }
 
     fun resetChallenge(id: Long) {
         viewModelScope.launch { fodmapRepository.resetChallenge(id) }
     }
-
-    fun canScheduleExactAlarms(): Boolean = notificationScheduler.canScheduleExactAlarms()
 
     suspend fun educationArticles() = fodmapRepository.loadEducationArticles()
 
@@ -167,9 +159,6 @@ class FodmapViewModel @Inject constructor(
 
     fun derivedTolerance(subgroup: String, challenges: List<ChallengeSessionEntity>): FodmapTolerance =
         FodmapToleranceDeriver.deriveTolerance(subgroup, challenges)
-
-    fun sequenceDayRange(subgroup: String, challenges: List<ChallengeSessionEntity>): Pair<Int, Int>? =
-        FodmapToleranceDeriver.sequenceDayRange(subgroup, challenges)
 
     suspend fun loadSubgroupIngredientGuidance(
         subgroup: String,
@@ -187,7 +176,8 @@ class FodmapViewModel @Inject constructor(
             when (tolerance) {
                 FodmapTolerance.AVOID -> guidance
                 FodmapTolerance.LIMIT -> guidance.copy(avoid = emptyList())
-                else -> SubgroupIngredientGuidance(emptyList(), emptyList())
+                FodmapTolerance.TOLERATED, FodmapTolerance.UNKNOWN ->
+                    SubgroupIngredientGuidance(emptyList(), emptyList())
             }
         }
     }

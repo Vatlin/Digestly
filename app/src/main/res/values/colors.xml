@@ -5,7 +5,7 @@
     <color name="brand_toxic_green">#FF4BD200</color>
     <color name="brand_acid_green">#FF9BF019</color>
     <color name="brand_fluorescent_yellow">#FFD2FF28</color>
-    <color name="ic_launcher_background">@color/brand_laurel_green</color>
+    <color name="ic_launcher_background">#FFFFFFFF</color>
     <color name="notification_icon_tint">#FFFFFFFF</color>
     <color name="window_background_light">#FFFFFFFF</color>
     <color name="window_background_dark">#FF000000</color>

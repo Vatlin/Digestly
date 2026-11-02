@@ -33,7 +33,7 @@ class NotificationHelper @Inject constructor(
         )
 
         val notification = NotificationCompat.Builder(context, CHANNEL_MEAL_REMINDERS)
-            .setSmallIcon(android.R.drawable.ic_menu_today)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.daily_reminder_notification_title))
             .setContentText(context.getString(R.string.daily_reminder_notification_body))
             .setContentIntent(pendingIntent)

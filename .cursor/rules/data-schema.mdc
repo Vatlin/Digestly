@@ -49,7 +49,7 @@ Single row `id=1`: step, onboarding flags, per-subgroup tolerances, `lastRetestR
 | `app_language` | ENGLISH | ENGLISH, FRENCH |
 | `daily_reminders_enabled` | false | + hour/minute (default 20:00) |
 | `onboarding_shown`, `diary_logging_tip_shown` | false | UI flags |
-| `ingredient_seed_version` | 0 | seed migration (`INGREDIENT_SEED_VERSION = 10`) |
+| `ingredient_seed_version` | 0 | seed migration (`INGREDIENT_SEED_VERSION` in `IngredientRepository`) |
 | `meals_clear_version` | 0 | required `2` |
 | `gas_scale_version` | 0 | required `1` |
 | `last_analysis_update` | — | timestamp |
@@ -75,7 +75,7 @@ Sections: `[MEALS]`, `[OUTCOMES]`, `[FODMAP_PROGRESS]`. V2 adds `timestamp_epoch
 
 - Regenerate via `scripts/generate_ingredients.ps1` / `scripts/build_canonical_ingredients.py` — do **not** hand-edit full ignored `ingredients*.json` dumps in context.
 - Keep EN (`ingredients.json`) and FR (`locales/fr/ingredients.json`) in sync.
-- After regenerating assets: bump `IngredientRepository.INGREDIENT_SEED_VERSION` (currently **10**).
-- Seed path: delete bundled rows → insert from language asset → remap `meal_ingredients` by `externalId` (Room auto PKs change).
+- After regenerating assets: bump `IngredientRepository.INGREDIENT_SEED_VERSION` (read the current value there; do not hardcode it in docs).
+- Seed path (one Room transaction): delete bundled rows → insert from language asset → restore favorites → remap `meal_ingredients` by `externalId` (Room auto PKs change). The seed version is saved only after the transaction commits.
 - Never change ingredient Room PKs without externalId remap awareness — meal links break otherwise.
 - Legacy: v5/v6 orphan repair uses `assets/migrations/ingredient_id_order_v5.json`.

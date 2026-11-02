@@ -2,7 +2,7 @@ package com.intolerance.tracker.ui.diary
 
 import com.intolerance.tracker.ui.common.AppFilterChip
 
-import com.intolerance.tracker.ui.common.AppButton
+import com.intolerance.tracker.ui.common.AppSaveButton
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,7 +17,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -59,34 +58,27 @@ fun LogMealScreen(
         bottomBar = {
             val formState = (screenState.form as? UiState.Content)?.value
             if (formState != null) {
-                Surface(tonalElevation = Spacing.xs) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .imePadding()
-                            .padding(horizontal = Spacing.m, vertical = Spacing.s),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-                    ) {
-                        CollapsibleNotes(notes = formState.notes, onNotesChange = viewModel::setNotes)
-                        if (formState.selectedIngredients.isEmpty()) {
-                            Text(
-                                text = stringResource(R.string.add_one_ingredient),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        AppButton(
-                            onClick = { viewModel.save(onDone) },
-                            modifier = Modifier.fillMaxWidth(),
-                            enabled = formState.selectedIngredients.isNotEmpty()
-                        ) {
-                            Text(
-                                stringResource(
-                                    if (screenState.isEditing && !isDuplicate) R.string.save_changes else R.string.save_meal
-                                )
-                            )
-                        }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .imePadding()
+                        .padding(horizontal = Spacing.m, vertical = Spacing.s),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
+                ) {
+                    CollapsibleNotes(notes = formState.notes, onNotesChange = viewModel::setNotes)
+                    if (formState.selectedIngredients.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.add_one_ingredient),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
+                    AppSaveButton(
+                        text = stringResource(R.string.save),
+                        onClick = { viewModel.save(onDone) },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = formState.selectedIngredients.isNotEmpty()
+                    )
                 }
             }
         }

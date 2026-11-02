@@ -51,7 +51,9 @@ data class TimelineKey(val isMeal: Boolean, val id: Long)
 data class DiaryUiState(
     val items: List<TimelineItem> = emptyList(),
     val gasThreshold: Int = GasSeverity.DEFAULT_THRESHOLD,
-    val bristolThreshold: Int = 5
+    val bristolThreshold: Int = 5,
+    /** False until the first timeline is built, so "no entries" is not shown while loading. */
+    val loaded: Boolean = false
 )
 
 @HiltViewModel
@@ -83,7 +85,8 @@ class DiaryViewModel @Inject constructor(
                     DiaryUiState(
                         items = buildTimeline(meals, outcomes, ingredientsById),
                         gasThreshold = gasThreshold,
-                        bristolThreshold = bristolThreshold
+                        bristolThreshold = bristolThreshold,
+                        loaded = true
                     )
                 )
             }.collect { uiState ->

@@ -2,7 +2,7 @@ package com.intolerance.tracker.ui.diary
 
 import com.intolerance.tracker.ui.common.AppFilterChip
 
-import com.intolerance.tracker.ui.common.AppButton
+import com.intolerance.tracker.ui.common.AppSaveButton
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,7 +19,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -59,29 +58,22 @@ fun LogOutcomeScreen(
         bottomBar = {
             val formState = (screenState.form as? UiState.Content)?.value
             if (formState != null) {
-                Surface(tonalElevation = Spacing.xs) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .imePadding()
-                            .padding(horizontal = Spacing.m, vertical = Spacing.s),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-                    ) {
-                        CollapsibleNotes(notes = formState.notes, onNotesChange = viewModel::setNotes)
-                        AppButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                viewModel.save(onDone)
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                stringResource(
-                                    if (screenState.isEditing) R.string.save_changes else R.string.save_symptoms
-                                )
-                            )
-                        }
-                    }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .imePadding()
+                        .padding(horizontal = Spacing.m, vertical = Spacing.s),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
+                ) {
+                    CollapsibleNotes(notes = formState.notes, onNotesChange = viewModel::setNotes)
+                    AppSaveButton(
+                        text = stringResource(R.string.save),
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            viewModel.save(onDone)
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
         }

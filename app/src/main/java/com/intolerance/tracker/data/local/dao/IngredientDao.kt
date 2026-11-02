@@ -30,7 +30,7 @@ interface IngredientDao {
     @Query("SELECT * FROM ingredients WHERE id IN (:ids)")
     suspend fun getByIds(ids: List<Long>): List<IngredientEntity>
 
-    @Query("SELECT * FROM ingredients WHERE externalId = :externalId LIMIT 1")
+    @Query("SELECT * FROM ingredients WHERE externalId = :externalId ORDER BY id ASC LIMIT 1")
     suspend fun getByExternalId(externalId: String): IngredientEntity?
 
     @Query("SELECT * FROM ingredients WHERE externalId IN (:externalIds)")
@@ -92,6 +92,9 @@ interface IngredientDao {
 
     @Query("UPDATE ingredients SET isFavorite = :favorite WHERE id = :id")
     suspend fun setFavorite(id: Long, favorite: Boolean)
+
+    @Query("UPDATE ingredients SET isFavorite = 1 WHERE isCustom = 0 AND externalId IN (:externalIds)")
+    suspend fun setFavoritesByExternalId(externalIds: List<String>)
 
     @Query("DELETE FROM ingredients WHERE isCustom = 0")
     suspend fun deleteBundled()

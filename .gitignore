@@ -10,6 +10,9 @@
 *.apk
 *.ap_
 *.aab
+*.jks
+*.keystore
+keystore.properties
 *.idsig
 *.7z
 debug-*.log
@@ -21,3 +24,8 @@ app/build/
 
 # Local reference books / research extracts (copyrighted)
 Docs/
+
+# Release outputs, Python caches, personal notes
+app/release/
+scripts/__pycache__/
+/Notes *

@@ -23,3 +23,7 @@
     public static **[] values();
     public static ** valueOf(java.lang.String);
 }
+
+# Keep source file names and line numbers so Play crash reports stay readable
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

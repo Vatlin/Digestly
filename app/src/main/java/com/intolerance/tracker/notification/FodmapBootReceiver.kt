@@ -13,7 +13,8 @@ class FodmapBootReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED &&
-            intent.action != Intent.ACTION_MY_PACKAGE_REPLACED
+            intent.action != Intent.ACTION_MY_PACKAGE_REPLACED &&
+            intent.action != Intent.ACTION_TIMEZONE_CHANGED
         ) {
             return
         }
@@ -26,7 +27,8 @@ class FodmapBootReceiver : BroadcastReceiver() {
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                scheduler.rescheduleAll()
+                // Saved state we cannot read must not crash the boot or update path.
+                runCatching { scheduler.rescheduleAll() }
             } finally {
                 pendingResult.finish()
             }

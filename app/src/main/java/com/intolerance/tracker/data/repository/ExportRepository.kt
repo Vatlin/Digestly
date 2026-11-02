@@ -37,6 +37,7 @@ class ExportRepository @Inject constructor(
 
     suspend fun exportCsv(): CsvExportResult = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+        dir.listFiles()?.forEach { it.delete() }
         val file = File(dir, "fodmap_guide_${System.currentTimeMillis()}.csv")
         val meals = mealDao.getMealsInRange(0, Long.MAX_VALUE)
         val outcomes = outcomeDao.getInRange(0, Long.MAX_VALUE)
@@ -54,8 +55,8 @@ class ExportRepository @Inject constructor(
                     val ingredient = ingredientDao.getById(link.ingredientId) ?: return@mapNotNull null
                     DiaryCsvFormat.encodeIngredientEntry(
                         externalId = ingredient.externalId,
-                        name = ingredient.name,
-                        quantityNote = link.quantityNote
+                        name = DiaryCsvFormat.guardFormula(ingredient.name),
+                        quantityNote = DiaryCsvFormat.guardFormula(link.quantityNote)
                     )
                 }.joinToString(";")
                 writer.appendLine(
@@ -65,7 +66,7 @@ class ExportRepository @Inject constructor(
                             meal.occurredAt.toString(),
                             dateFormat.format(Date(meal.occurredAt)),
                             meal.mealType,
-                            meal.notes,
+                            DiaryCsvFormat.guardFormula(meal.notes),
                             ingredientEntries
                         )
                     )
@@ -85,7 +86,7 @@ class ExportRepository @Inject constructor(
                             outcome.gasLevel?.toString().orEmpty(),
                             outcome.bristolType?.toString().orEmpty(),
                             outcome.logMode,
-                            outcome.notes
+                            DiaryCsvFormat.guardFormula(outcome.notes)
                         )
                     )
                 )
@@ -126,6 +127,7 @@ class ExportRepository @Inject constructor(
 
     suspend fun exportPdf(): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+        dir.listFiles()?.forEach { it.delete() }
         val file = File(dir, "fodmap_guide_${System.currentTimeMillis()}.pdf")
         val gasSuspects = analysisRepository.runAnalysis(OutcomeAnalysisType.GAS).take(10)
         val bristolSuspects = analysisRepository.runAnalysis(OutcomeAnalysisType.BRISTOL).take(10)

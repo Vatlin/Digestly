@@ -1,4 +1,4 @@
-# FODMAP Guide
+# Digestly (FODMAP Guide)
 
 Local-only Android app to track meals by ingredient, log gas (**1–3**) and Bristol stool scale (1–7), run local correlation analysis with **physiological min–max time bands**, and follow an evidence-based FODMAP 3-step protocol.
 
@@ -6,15 +6,15 @@ Local-only Android app to track meals by ingredient, log gas (**1–3**) and Bri
 
 - **Diary** — log meals with ingredients; combined or separate gas/Bristol entries
 - **FODMAP Advisor** — eligibility check, education hub, 3-step protocol with reintroduction challenges
-- **Ingredient database** — ~180 curated raw ingredients with FODMAP traffic-light estimates
-- **Analysis** — Top Suspects ranking (score, confidence, suspect ratio), onset histogram, intensity trends; gas default band 3–12h; Bristol bands per stool type
+- **Ingredient database** — 204 curated raw ingredients with FODMAP traffic-light estimates
+- **Analysis** — with-vs-without symptom rates per ingredient, per FODMAP group and per ingredient pair, labelled by evidence level (no numeric score); onset histogram; weekly share of logged days with symptoms; gas default band 3–12h; Bristol bands per stool type (types 1–2 or ≥ threshold count as symptoms)
 - **Export** — CSV and PDF via Android share sheet
 
 ## Requirements
 
 - Android Studio Ladybug (2024.2+) or newer
 - JDK 17
-- Android SDK 35
+- Android SDK 37 (compileSdk), targetSdk 36
 
 ## Build
 
@@ -37,7 +37,7 @@ powershell -ExecutionPolicy Bypass -File scripts/generate_ingredients.ps1
 ## Architecture
 
 - Kotlin + Jetpack Compose + Material 3
-- Room (SQLite) — all user data on device
+- Room (SQLite) — all user data on device. Schema version 3; migrations 1→2 and 2→3 only. No destructive fallback: a missing migration fails loudly instead of wiping the diary.
 - Hilt dependency injection
 - Vico charts for analysis visualizations
 - No network permission — fully offline

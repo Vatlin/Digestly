@@ -10,6 +10,8 @@ import com.intolerance.tracker.domain.analysis.OutcomeAnalysisType
 import com.intolerance.tracker.data.preferences.SettingsRepository
 import com.intolerance.tracker.domain.analysis.AnalysisParams
 import com.intolerance.tracker.domain.analysis.CorrelationEngine
+import com.intolerance.tracker.domain.analysis.GroupSuspectResult
+import com.intolerance.tracker.domain.fodmap.FodmapSubgroupGroups
 import com.intolerance.tracker.domain.analysis.PairSuspectResult
 import com.intolerance.tracker.domain.analysis.SuspectClearPoint
 import com.intolerance.tracker.domain.analysis.SuspectResult
@@ -25,7 +27,16 @@ private data class AnalysisInputs(
     val mealsWithIngredients: List<Pair<MealEventEntity, List<Long>>>,
     val outcomes: List<OutcomeEventEntity>,
     val ingredientNames: Map<Long, String>,
+    val ingredientGroups: Map<Long, Set<String>>,
     val params: AnalysisParams
+)
+
+/** Everything the analysis list screen shows, computed from one load of the diary. */
+data class AnalysisOverview(
+    val suspects: List<SuspectResult>,
+    val pairSuspects: List<PairSuspectResult>,
+    val groupSuspects: List<GroupSuspectResult>,
+    val symptomTrend: List<TrendPoint>
 )
 
 @Singleton
@@ -47,23 +58,23 @@ class AnalysisRepository @Inject constructor(
         )
     }
 
-    suspend fun runPairAnalysis(outcomeType: OutcomeAnalysisType): List<PairSuspectResult> {
+    suspend fun runOverview(outcomeType: OutcomeAnalysisType): AnalysisOverview {
         val inputs = loadAnalysisInputs(outcomeType)
-        return correlationEngine.analyzePairs(
-            inputs.mealsWithIngredients,
-            inputs.outcomes,
-            inputs.ingredientNames,
-            inputs.params
-        )
-    }
-
-    /** Weekly share of logged days with a qualifying symptom (0–100). */
-    suspend fun getSymptomTrend(outcomeType: OutcomeAnalysisType): List<TrendPoint> {
-        val inputs = loadAnalysisInputs(outcomeType)
-        return correlationEngine.computeWeeklySymptomTrend(
-            inputs.mealsWithIngredients.map { it.first },
-            inputs.outcomes,
-            inputs.params
+        val meals = inputs.mealsWithIngredients
+        return AnalysisOverview(
+            suspects = correlationEngine.analyze(meals, inputs.outcomes, inputs.ingredientNames, inputs.params),
+            pairSuspects = correlationEngine.analyzePairs(meals, inputs.outcomes, inputs.ingredientNames, inputs.params),
+            groupSuspects = correlationEngine.analyzeGroups(
+                meals,
+                inputs.outcomes,
+                inputs.ingredientGroups,
+                inputs.params
+            ),
+            symptomTrend = correlationEngine.computeWeeklySymptomTrend(
+                meals.map { it.first },
+                inputs.outcomes,
+                inputs.params
+            )
         )
     }
 
@@ -123,7 +134,16 @@ class AnalysisRepository @Inject constructor(
             meal to links.map { it.ingredientId }
         }
         val outcomes = outcomeDao.getInRange(from, to)
-        val names = ingredientDao.observeAll().first().associate { it.id to it.name }
+        val ingredients = ingredientDao.observeAll().first()
+        val names = ingredients.associate { it.id to it.name }
+        // Only HIGH/MODERATE ingredients count toward a group, as in IngredientDao.getByFodmapGroupContaining.
+        val groups = ingredients
+            .filter { it.fodmapLevel in GROUP_LEVELS }
+            .associate { ingredient ->
+                ingredient.id to ingredient.fodmapGroups.split(',')
+                    .mapNotNullTo(HashSet()) { FodmapSubgroupGroups.analysisGroupForTag(it) }
+            }
+            .filterValues { it.isNotEmpty() }
 
         val params = AnalysisParams(
             gasBand = gasBand,
@@ -135,7 +155,7 @@ class AnalysisRepository @Inject constructor(
             toTimestamp = to
         )
 
-        return AnalysisInputs(mealsWithIngredients, outcomes, names, params)
+        return AnalysisInputs(mealsWithIngredients, outcomes, names, groups, params)
     }
 
     private fun dateRangeBounds(filter: DateRangeFilter): Pair<Long, Long> {
@@ -147,5 +167,9 @@ class AnalysisRepository @Inject constructor(
             DateRangeFilter.TWELVE_MONTHS -> now - TimeUnit.DAYS.toMillis(365)
         }
         return from to now
+    }
+
+    private companion object {
+        val GROUP_LEVELS = setOf("HIGH", "MODERATE")
     }
 }

@@ -76,6 +76,7 @@ class SettingsRepository @Inject constructor(
         val themeMode = stringPreferencesKey("theme_mode")
         val appLanguage = stringPreferencesKey("app_language")
         val dailyRemindersEnabled = booleanPreferencesKey("daily_reminders_enabled")
+        val fodmapRemindersEnabled = booleanPreferencesKey("fodmap_reminders_enabled")
         val dailyReminderHour = intPreferencesKey("daily_reminder_hour")
         val dailyReminderMinute = intPreferencesKey("daily_reminder_minute")
         val gasScaleVersion = intPreferencesKey("gas_scale_version")
@@ -131,7 +132,12 @@ class SettingsRepository @Inject constructor(
         it[Keys.dailyRemindersEnabled] ?: false
     }
 
-    val dailyReminderHour: Flow<Int> = context.dataStore.data.map {
+    /** Step 2 dose reminders; on unless the user turns the bell off. */
+    val fodmapRemindersEnabled: Flow<Boolean> = context.dataStore.data.map {
+        it[Keys.fodmapRemindersEnabled] ?: true
+    }
+
+    val dailyReminderHour: Flow<Int> =context.dataStore.data.map {
         it[Keys.dailyReminderHour] ?: DEFAULT_DAILY_REMINDER_HOUR
     }
 
@@ -258,6 +264,10 @@ class SettingsRepository @Inject constructor(
         context.dataStore.edit { it[Keys.dailyRemindersEnabled] = enabled }
     }
 
+    suspend fun setFodmapRemindersEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.fodmapRemindersEnabled] = enabled }
+    }
+
     suspend fun setDailyReminderTime(hour: Int, minute: Int) {
         context.dataStore.edit {
             it[Keys.dailyReminderHour] = hour.coerceIn(0, 23)
@@ -285,8 +295,9 @@ class SettingsRepository @Inject constructor(
 
     suspend fun getMealsClearVersion(): Int =
         context.dataStore.data.map { prefs ->
+            val clearVersion = prefs[Keys.mealsClearVersion]
             when {
-                prefs[Keys.mealsClearVersion] != null -> prefs[Keys.mealsClearVersion]!!
+                clearVersion != null -> clearVersion
                 prefs[Keys.mealsWipedV1Legacy] == true -> 1
                 else -> 0
             }

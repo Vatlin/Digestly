@@ -1,11 +1,11 @@
-# FODMAP Guide — Project Context Index
+# Digestly (FODMAP Guide) — Project Context Index
 
 > Short index for AI assistants. Last updated: July 16, 2026.  
 > Always-on rules live in `.cursor/rules/` — do not paste encyclopedia content into every chat.
 
 ## Executive summary
 
-**FODMAP Guide** (`com.intolerance.tracker`) is a local-first Android app for food intolerance tracking (especially IBS): diary logging, local correlation analysis, ~180 bundled ingredients, and a Monash-style 3-step FODMAP protocol. Offline only (no INTERNET). Locales: English + French.
+**Digestly** (FODMAP Guide, `com.intolerance.tracker`) is a local-first Android app for food intolerance tracking (especially IBS): diary logging, local correlation analysis, 204 bundled ingredients, and a Monash-style 3-step FODMAP protocol. Offline only (no INTERNET). Locales: English + French.
 
 | Field | Value |
 |-------|-------|

@@ -29,6 +29,13 @@ class AnalysisWindowDefaultsTest {
     }
 
     @Test
+    fun validateTimeBand_topOfRangeMinDoesNotProduceZeroWidthBand() {
+        val validated = AnalysisWindowDefaults.validateTimeBand(TimeBand(72, 72), 1..72, 4..72)
+        assertEquals(71, validated.minHours)
+        assertEquals(72, validated.maxHours)
+    }
+
+    @Test
     fun defaultAnalysisSettings_containsAllBristolTypes() {
         val snapshot = AnalysisWindowDefaults.defaultAnalysisSettings()
         assertEquals(7, snapshot.bristolBands.size - 1)

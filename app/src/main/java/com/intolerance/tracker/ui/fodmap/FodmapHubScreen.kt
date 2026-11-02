@@ -16,6 +16,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,6 +33,9 @@ import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
 import com.intolerance.tracker.ui.common.InfoTooltipButton
 import com.intolerance.tracker.ui.theme.Spacing
+import kotlinx.coroutines.delay
+
+private const val PROGRESS_BANNER_MILLIS = 10_000L
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,6 +60,13 @@ fun FodmapHubScreen(
         if (previous != ordinal) {
             showProgress = previous != null && ordinal > previous && state.currentStep != FodmapStep.EXITED
             lastSeenStep = ordinal
+        }
+    }
+    // The banner only reappears when a new step is reached (showProgress is set above).
+    LaunchedEffect(showProgress) {
+        if (showProgress) {
+            delay(PROGRESS_BANNER_MILLIS)
+            showProgress = false
         }
     }
 
@@ -119,7 +130,11 @@ fun FodmapHubScreen(
                 },
                 onStep1 = onStep1,
                 onStep2 = onStep2,
-                onStep3 = onStep3
+                // Finishing Step 2 from the hub also starts Step 3, the same as the Step 2 screen's button.
+                onStep3 = {
+                    viewModel.startStep3()
+                    onStep3()
+                }
             )
             Column(
                 modifier = Modifier

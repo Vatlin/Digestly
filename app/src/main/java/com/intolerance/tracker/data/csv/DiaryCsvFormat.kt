@@ -109,14 +109,50 @@ object DiaryCsvFormat {
         return result
     }
 
+    /** Splits CSV text into records; newlines inside quoted fields do not end a record. */
+    fun splitRecords(content: String): List<String> {
+        val records = mutableListOf<String>()
+        val current = StringBuilder()
+        var inQuotes = false
+        for (ch in content) {
+            when {
+                ch == '"' -> {
+                    inQuotes = !inQuotes
+                    current.append(ch)
+                }
+                ch == '\n' && !inQuotes -> {
+                    records.add(current.toString().trimEnd('\r'))
+                    current.clear()
+                }
+                else -> current.append(ch)
+            }
+        }
+        if (current.isNotEmpty()) records.add(current.toString().trimEnd('\r'))
+        return records
+    }
+
+    /** Prefixes a quote so spreadsheet apps do not run a leading = + - @ as a formula. */
+    fun guardFormula(value: String): String =
+        if (value.isNotEmpty() && value[0] in "=+-@") "'$value" else value
+
+    /** Reverses [guardFormula] on import. */
+    fun unguardFormula(value: String): String =
+        if (value.length > 1 && value[0] == '\'' && value[1] in "=+-@") value.substring(1) else value
+
     data class IngredientEntry(
         val externalId: String = "",
         val name: String,
         val quantityNote: String = ""
     )
 
+    private fun escapePart(s: String): String =
+        s.replace("%", "%25").replace("|", "%7C").replace(";", "%3B")
+
+    private fun unescapePart(s: String): String =
+        s.replace("%7C", "|").replace("%3B", ";").replace("%25", "%")
+
     fun encodeIngredientEntry(externalId: String, name: String, quantityNote: String): String =
-        listOf(externalId, name, quantityNote).joinToString("|")
+        listOf(externalId, name, quantityNote).joinToString("|") { escapePart(it) }
 
     fun parseIngredientEntries(raw: String): List<IngredientEntry> {
         if (raw.isBlank()) return emptyList()
@@ -125,15 +161,15 @@ object DiaryCsvFormat {
             if (trimmed.isEmpty()) return@mapNotNull null
             val parts = trimmed.split("|", limit = 3)
             when (parts.size) {
-                1 -> IngredientEntry(name = parts[0].trim())
+                1 -> IngredientEntry(name = unescapePart(parts[0].trim()))
                 2 -> IngredientEntry(
-                    externalId = parts[0].trim(),
-                    name = parts[1].trim()
+                    externalId = unescapePart(parts[0].trim()),
+                    name = unescapePart(parts[1].trim())
                 )
                 else -> IngredientEntry(
-                    externalId = parts[0].trim(),
-                    name = parts[1].trim(),
-                    quantityNote = parts[2].trim()
+                    externalId = unescapePart(parts[0].trim()),
+                    name = unescapePart(parts[1].trim()),
+                    quantityNote = unescapePart(parts[2].trim())
                 )
             }
         }

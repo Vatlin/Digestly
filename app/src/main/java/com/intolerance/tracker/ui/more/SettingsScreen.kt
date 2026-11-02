@@ -170,7 +170,11 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMo
             }
             if (dailyRemindersEnabled) {
                 Text(
-                    text = "${stringResource(R.string.daily_reminder_time_label)}: $formattedReminderTime",
+                    text = stringResource(
+                        R.string.daily_reminder_time_line,
+                        stringResource(R.string.daily_reminder_time_label),
+                        formattedReminderTime
+                    ),
                     modifier = Modifier.clickable { showTimePicker = true },
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface

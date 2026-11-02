@@ -1,7 +1,7 @@
 # Analysis Feature
 
 ## Entry points
-- `AnalysisScreen.kt`: weekly symptom-day trend, top triggers (highlight cards) + other ingredients, combinations, "How this works" sheet
+- `AnalysisScreen.kt`: weekly symptom-day trend, top triggers (highlight cards), FODMAP groups (`AnalysisGroupListSection`), other ingredients, combinations, "How this works" sheet
 - `AnalysisViewModel.kt`: `AnalysisUiState`, diary-driven auto-refresh, sort (`STRONGEST`/`MOST_DATA`), trend window (4w/12w/all)
 - `AnalysisDetailScreen.kt`: verdict + with-vs-without bars, onset chart, monthly exposure chart, collapsible details
 - `AnalysisDetailViewModel.kt`: `AnalysisDetailContent`, diary-driven reload

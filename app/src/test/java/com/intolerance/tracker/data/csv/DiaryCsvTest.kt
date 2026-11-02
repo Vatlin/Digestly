@@ -176,4 +176,27 @@ class DiaryCsvTest {
         val ingredients = DiaryCsvFormat.parseIngredientEntries(mealRows[0][4])
         assertEquals(listOf("Apple", "Bread"), ingredients.map { it.name })
     }
+
+    @Test
+    fun splitRecords_keepsMultilineNoteInOneRecord() {
+        val row = DiaryCsvFormat.formatCsvRow(listOf("1", "2", "x", "LUNCH", "line1\nline2", ""))
+        val records = DiaryCsvFormat.splitRecords(row + "\n")
+        assertEquals(1, records.size)
+        assertEquals("line1\nline2", DiaryCsvFormat.parseCsvLine(records[0])[4])
+    }
+
+    @Test
+    fun encodeIngredientEntry_escapesDelimitersRoundTrip() {
+        val encoded = DiaryCsvFormat.encodeIngredientEntry("x", "A;B|C", "1%")
+        val parsed = DiaryCsvFormat.parseIngredientEntries(encoded).single()
+        assertEquals("x", parsed.externalId)
+        assertEquals("A;B|C", parsed.name)
+        assertEquals("1%", parsed.quantityNote)
+    }
+
+    @Test
+    fun guardFormula_roundTripsAndLeavesPlainText() {
+        assertEquals("=SUM(A1)", DiaryCsvFormat.unguardFormula(DiaryCsvFormat.guardFormula("=SUM(A1)")))
+        assertEquals("hello", DiaryCsvFormat.guardFormula("hello"))
+    }
 }

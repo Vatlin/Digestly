@@ -28,6 +28,11 @@ fun stepperItems(currentStep: FodmapStep, stepStartedAt: Long?): List<StepperIte
         StepperItem(
             step = step,
             status = status,
-            isOpenable = status != FodmapPhaseManager.StepChipStatus.UPCOMING || previewable
+            isOpenable = when (step) {
+                // Step 1 is only open while it is the running step. Once Step 2 starts, its start date
+                // and buttons belong to Step 2, so reopening Step 1 could restart or wipe Step 2.
+                FodmapStep.STEP1_RESTRICTION -> status == FodmapPhaseManager.StepChipStatus.ACTIVE
+                else -> status != FodmapPhaseManager.StepChipStatus.UPCOMING || previewable
+            }
         )
     }

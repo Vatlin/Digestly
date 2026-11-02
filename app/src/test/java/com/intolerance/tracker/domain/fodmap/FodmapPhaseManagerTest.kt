@@ -8,7 +8,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.util.concurrent.TimeUnit
 
 class FodmapPhaseManagerTest {
 
@@ -50,21 +49,27 @@ class FodmapPhaseManagerTest {
     }
 
     @Test
-    fun canProceedToStep3_whenAllTerminal() {
+    fun canProceedToStep3_whenNoSubgroupIsOpen() {
         val challenges = listOf(
             challenge(1, "COMPLETED"),
             challenge(2, "STOPPED"),
-            challenge(3, "SKIPPED")
+            challenge(3, "UNANSWERED")
         )
         assertTrue(FodmapPhaseManager.canProceedToStep3(challenges))
     }
 
     @Test
-    fun cannotProceedToStep3_withPendingChallenge() {
+    fun cannotProceedToStep3_whileASubgroupIsOpen() {
         val challenges = listOf(
             challenge(1, "COMPLETED"),
-            challenge(2, "PENDING")
+            challenge(2, "UNANSWERED")
         )
+        assertFalse(FodmapPhaseManager.canProceedToStep3(challenges))
+    }
+
+    @Test
+    fun cannotProceedToStep3_withoutAnyAnswer() {
+        val challenges = listOf(challenge(1, "UNANSWERED"), challenge(2, "UNANSWERED"))
         assertFalse(FodmapPhaseManager.canProceedToStep3(challenges))
     }
 
@@ -102,32 +107,35 @@ class FodmapPhaseManagerTest {
     }
 
     @Test
-    fun daysRemainingInPhase_step2_fromLastChallenge() {
-        val now = System.currentTimeMillis()
-        val inTenDays = now + TimeUnit.DAYS.toMillis(10)
+    fun daysRemainingInPhase_step2_countsDosesAndRestDaysStillAhead() {
         val challenges = listOf(
-            challenge(1, "COMPLETED", scheduledAt = now),
-            challenge(2, "PENDING", scheduledAt = inTenDays)
+            challenge(1, "UNANSWERED", dayNumber = 1),
+            challenge(2, "UNANSWERED", dayNumber = 2),
+            challenge(3, "UNANSWERED", dayNumber = 3),
+            challenge(4, "UNANSWERED", subgroup = "FRUCTANS", dayNumber = 1),
+            challenge(5, "UNANSWERED", subgroup = "FRUCTANS", dayNumber = 2),
+            challenge(6, "UNANSWERED", subgroup = "FRUCTANS", dayNumber = 3)
         )
         val remaining = FodmapPhaseManager.daysRemainingInPhase(
             currentStep = FodmapStep.STEP2_REINTRODUCTION,
             daysInStep = 5,
-            stepStartedAt = now,
-            challenges = challenges,
-            nowMillis = now
+            stepStartedAt = 1L,
+            challenges = challenges
         )
-        assertEquals(10, remaining)
+        assertEquals(6 + 3, remaining)
     }
 
     private fun challenge(
         sequenceDay: Int,
         status: String,
-        scheduledAt: Long = 0L
+        subgroup: String = "LACTOSE",
+        dayNumber: Int = sequenceDay
     ) = ChallengeSessionEntity(
-        fodmapSubgroup = "LACTOSE",
-        dayNumber = sequenceDay,
+        id = sequenceDay.toLong(),
+        fodmapSubgroup = subgroup,
+        dayNumber = dayNumber,
         sequenceDay = sequenceDay,
-        scheduledAt = scheduledAt,
+        scheduledAt = 0L,
         status = status,
         challengeFood = "food",
         portionText = "portion"

@@ -1,6 +1,8 @@
 package com.intolerance.tracker.data.repository
 
 import android.content.Context
+import androidx.room.withTransaction
+import com.intolerance.tracker.data.local.AppDatabase
 import com.intolerance.tracker.data.local.dao.IngredientDao
 import com.intolerance.tracker.data.local.dao.MealDao
 import com.intolerance.tracker.data.local.entity.IngredientEntity
@@ -23,7 +25,8 @@ class IngredientRepository @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val ingredientDao: IngredientDao,
     private val mealDao: MealDao,
-    private val settingsRepository: SettingsRepository
+    private val settingsRepository: SettingsRepository,
+    private val database: AppDatabase
 ) {
     val allIngredients: Flow<List<IngredientEntity>> = ingredientDao.observeAll()
     val favorites: Flow<List<IngredientEntity>> = ingredientDao.observeFavorites()
@@ -44,29 +47,37 @@ class IngredientRepository @Inject constructor(
             recoverOrphanLinksFromV5Order()
         }
 
-        mealDao.deleteOrphanMealIngredients()
-        val oldIdToExternal = ingredientDao.observeAll().first()
-            .associate { it.id to it.externalId }
-        if (ingredientCount > 0) {
-            ingredientDao.deleteBundled()
-        }
-        insertBundledFromAssets()
-        val newExternalToId = ingredientDao.observeAll().first()
-            .associate { it.externalId to it.id }
+        val bundled = loadBundledEntities()
         val aliasMap = loadExternalIdAliases()
-        remapMealIngredientIds(oldIdToExternal, newExternalToId, aliasMap)
+        database.withTransaction {
+            mealDao.deleteOrphanMealIngredients()
+            val existing = ingredientDao.observeAll().first()
+            val oldIdToExternal = existing.associate { it.id to it.externalId }
+            val favoriteExternalIds = existing
+                .filter { it.isFavorite && !it.isCustom }
+                .map { it.externalId }
+            if (ingredientCount > 0) {
+                ingredientDao.deleteBundled()
+            }
+            ingredientDao.insertAll(bundled)
+            if (favoriteExternalIds.isNotEmpty()) {
+                ingredientDao.setFavoritesByExternalId(favoriteExternalIds)
+            }
+            val newExternalToId = ingredientDao.observeAll().first()
+                .associate { it.externalId to it.id }
+            remapMealIngredientIds(oldIdToExternal, newExternalToId, aliasMap)
+        }
 
         settingsRepository.setIngredientSeedVersion(INGREDIENT_SEED_VERSION)
     }
 
-    private suspend fun insertBundledFromAssets() {
+    private suspend fun loadBundledEntities(): List<IngredientEntity> {
         val language = settingsRepository.getAppLanguage()
         val json = context.assets.open(assetPathFor(language)).bufferedReader().use { it.readText() }
         val array = JSONObject(json).getJSONArray("ingredients")
-        val entities = (0 until array.length()).map { i ->
+        return (0 until array.length()).map { i ->
             IngredientAsset.fromJson(array.getJSONObject(i)).toEntity()
         }
-        ingredientDao.insertAll(entities)
     }
 
     /**
@@ -200,7 +211,7 @@ class IngredientRepository @Inject constructor(
         require(category in VALID_CATEGORIES) { "Invalid category: $category" }
         require(fodmapLevel in VALID_FODMAP_LEVELS) { "Invalid FODMAP level: $fodmapLevel" }
 
-        val externalId = "custom_${System.currentTimeMillis()}"
+        val externalId = "custom_${java.util.UUID.randomUUID()}"
         ingredientDao.insert(
             IngredientEntity(
                 externalId = externalId,
@@ -264,8 +275,9 @@ class IngredientRepository @Inject constructor(
     )
 
     private companion object {
-        const val INGREDIENT_SEED_VERSION = 19
+        const val INGREDIENT_SEED_VERSION = 20
         const val V5_ID_ORDER_ASSET = "migrations/ingredient_id_order_v5.json"
+        // Hand-maintained. AliasAssetTest fails if a target id does not exist in ingredients.json.
         const val V11_ALIAS_ASSET = "migrations/ingredient_external_id_aliases_v11.json"
 
         val VALID_CATEGORIES = setOf(

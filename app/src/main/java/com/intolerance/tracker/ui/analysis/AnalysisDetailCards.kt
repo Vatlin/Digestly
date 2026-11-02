@@ -231,7 +231,10 @@ internal fun DetailsCard(content: AnalysisDetailContent) {
                             R.string.gas_threshold_at,
                             LocalizedLabels.gasLevelLabel(content.gasThreshold)
                         )
-                        OutcomeAnalysisType.BRISTOL -> ">= ${content.bristolThreshold}"
+                        OutcomeAnalysisType.BRISTOL -> stringResource(
+                            R.string.bristol_symptom_rule,
+                            content.bristolThreshold
+                        )
                     }
                 )
                 SummaryRow(

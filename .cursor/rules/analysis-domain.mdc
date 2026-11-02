@@ -11,12 +11,13 @@ Method: within-person with-vs-without comparison (case-crossover / N-of-1 style)
 ## Time bands
 - Gas: `mealTime + min ≤ outcomeTime ≤ mealTime + max` (defaults 3–12h) — `AnalysisWindowDefaults`, `TimeBand`
 - Bristol: band from **logged** Bristol type 1–7 (per-type min/max)
+- Bristol symptom = type 1–2 (hard) **or** type ≥ threshold (`BristolScale.isSymptom`, also used by diary pills)
 
 ## Meal classification (`buildContext`, once per run)
 1. Qualifying outcomes → candidate meals in band; primary = closest to band midpoint (tie → earlier)
 2. Primary meal → **SYMPTOM**; other candidates → **EXCLUDED** (confounded)
-3. Sub-threshold outcome in band → **EXCLUDED**
-4. Otherwise **CLEAR** only if the window has elapsed (`toTimestamp`) **and** something was logged between window start and window end + 12h. Otherwise EXCLUDED (a missing log is not "no symptom").
+3. Sub-threshold outcome in band → counts as engagement (CLEAR evidence), never excludes
+4. Otherwise **CLEAR** only if the window has elapsed (`toTimestamp`) **and** a meal or an outcome **of the analysed kind** (gas mode: `gasLevel != null`; Bristol: `bristolType != null`) was logged between window start and window end + 12h. Otherwise EXCLUDED (a missing log is not "no symptom").
 
 ## Stats per ingredient / pair (`ExposureStats`)
 2×2 of meals: with/without × symptom/clear → `rateWith`, `rateWithout`, `lift = rateWith − rateWithout`, Wilson 95% `ciLow/ciHigh`.
@@ -27,6 +28,8 @@ Defaults: gas threshold `≥ 2`, Bristol threshold `≥ 5` (`SettingsRepository`
 
 ## Outputs
 - `SuspectResult`: `stats`, average onset hours, 13-bin onset histogram, excluded/confounding counts
+- Groups: `analyzeGroups` — same 2×2 per FODMAP group; a meal is "with" when any HIGH/MODERATE ingredient carries the group. Tags map via `FodmapSubgroupGroups.analysisGroupForTag` (FRUCTANS, GOS, LACTOSE, EXCESS_FRUCTOSE, POLYOLS = sorbitol + mannitol + polyols). Shown under the top suspects.
+- `AnalysisRepository.runOverview` loads the diary once and returns ingredients, pairs, groups and weekly trend for the list screen.
 - Pairs: `analyzePairs` (min 3 exposures; dropped when a single ingredient explains them, pair lift ≤ best single + 10pts) → UI top 5
 - Trends: `computeWeeklySymptomTrend` = % of logged days with a qualifying symptom per week (unlogged weeks omitted); `computeMonthlyExposureTrend` = calendar months, symptom vs clear meals
 

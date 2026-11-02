@@ -44,13 +44,15 @@ class AddCustomIngredientViewModel @Inject constructor(
     fun save(onDone: () -> Unit) {
         val current = _state.value
         if (!current.canSave) return
+        val category = current.category ?: return
+        val fodmapLevel = current.fodmapLevel ?: return
 
         viewModelScope.launch {
             _state.update { it.copy(isSaving = true) }
             ingredientRepository.addCustomIngredient(
                 name = current.name,
-                category = current.category!!,
-                fodmapLevel = current.fodmapLevel!!
+                category = category,
+                fodmapLevel = fodmapLevel
             )
             onDone()
         }
