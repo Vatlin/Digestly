@@ -13,8 +13,11 @@ import com.intolerance.tracker.ui.locale.AppLocaleState
 import com.intolerance.tracker.ui.locale.LocaleHelper
 import com.intolerance.tracker.ui.theme.applyThemeMode
 import dagger.hilt.android.HiltAndroidApp
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 import javax.inject.Inject
 
@@ -26,6 +29,8 @@ class FodmapGuideApp : Application(), Configuration.Provider, LocaleAwareApplica
 
     @Inject
     lateinit var settingsRepository: SettingsRepository
+
+    private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     private var localizedResources: Resources? = null
 
@@ -48,12 +53,22 @@ class FodmapGuideApp : Application(), Configuration.Provider, LocaleAwareApplica
         super.onCreate()
         // Apply stored theme and locale before the first activity so cold start
         // does not briefly render with system-night resources.
-        // The values come from a small synchronous cache. Only the first launch after an update
-        // (cache still empty) reads DataStore, once, and fills the cache for every later launch.
-        val (theme, language) = settingsRepository.cachedStartupPrefs() ?: runBlocking {
-            settingsRepository.refreshStartupCache()
-            settingsRepository.cachedStartupPrefs() ?: (ThemeMode.SYSTEM to AppLanguage.ENGLISH)
+        // The values come from a small synchronous cache, so nothing here waits on DataStore.
+        val cached = settingsRepository.cachedStartupPrefs()
+        if (cached != null) {
+            applyStartupPrefs(cached.first, cached.second)
+            return
         }
+        // Only the first launch after an update has no cache yet. It starts with the defaults and
+        // switches as soon as DataStore has been read, which also fills the cache for later launches.
+        applicationScope.launch {
+            settingsRepository.refreshStartupCache()
+            val stored = settingsRepository.cachedStartupPrefs() ?: return@launch
+            withContext(Dispatchers.Main) { applyStartupPrefs(stored.first, stored.second) }
+        }
+    }
+
+    private fun applyStartupPrefs(theme: ThemeMode, language: AppLanguage) {
         applyThemeMode(theme, this)
         AppLocaleState.language = language
         LocaleHelper.applyProcessLocale(this, language)
