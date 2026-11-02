@@ -15,7 +15,8 @@ class CorrelationEngineTest {
     private val defaultParams = AnalysisParams(
         gasBand = AnalysisWindowDefaults.DEFAULT_GAS_BAND,
         outcomeType = OutcomeAnalysisType.GAS,
-        gasThreshold = 2
+        gasThreshold = 2,
+        toTimestamp = Long.MAX_VALUE
     )
     private val base = 1_700_000_000_000L
 
@@ -244,7 +245,8 @@ class CorrelationEngineTest {
     private fun bristolParams() = AnalysisParams(
         bristolBands = AnalysisWindowDefaults.defaultBristolBands(),
         outcomeType = OutcomeAnalysisType.BRISTOL,
-        bristolThreshold = AnalysisWindowDefaults.DEFAULT_BRISTOL_THRESHOLD
+        bristolThreshold = AnalysisWindowDefaults.DEFAULT_BRISTOL_THRESHOLD,
+        toTimestamp = Long.MAX_VALUE
     )
 
     private fun analyzeFor(

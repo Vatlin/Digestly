@@ -30,6 +30,8 @@ class StartupInitializer @Inject constructor(
         mutex.withLock {
             if (hasRun) return
 
+            // Keeps the synchronous theme/language cache in step with DataStore.
+            settingsRepository.refreshStartupCache()
             ingredientRepository.ensureSeeded()
             ingredientRepository.refreshBundledLocale(settingsRepository.getAppLanguage())
             fodmapRepository.ensureInitialized()

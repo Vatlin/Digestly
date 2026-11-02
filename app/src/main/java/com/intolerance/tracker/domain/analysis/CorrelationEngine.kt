@@ -81,8 +81,11 @@ data class AnalysisParams(
     val gasThreshold: Int = GasSeverity.DEFAULT_THRESHOLD,
     val bristolThreshold: Int = 5,
     val fromTimestamp: Long = 0L,
-    /** Callers must pass the current time; the default disables the immaturity guard. */
-    val toTimestamp: Long = Long.MAX_VALUE
+    /**
+     * End of the analysed window; production passes the current time. Required, because
+     * `Long.MAX_VALUE` disables the guard that keeps still-maturing meals out of the "clear" group.
+     */
+    val toTimestamp: Long
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

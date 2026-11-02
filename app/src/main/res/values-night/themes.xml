@@ -6,9 +6,9 @@
     </style>
 
     <style name="Theme.FodmapGuide.Starting" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/window_background_light</item>
+        <item name="windowSplashScreenBackground">@color/window_background_dark</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
-        <item name="windowSplashScreenIconBackgroundColor">@color/window_background_light</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/window_background_dark</item>
         <item name="postSplashScreenTheme">@style/Theme.FodmapGuide</item>
         <item name="android:windowAnimationStyle">@style/WindowAnimationNone</item>
     </style>

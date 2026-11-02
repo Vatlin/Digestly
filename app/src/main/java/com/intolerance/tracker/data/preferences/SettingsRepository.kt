@@ -65,6 +65,8 @@ enum class AppLanguage {
 class SettingsRepository @Inject constructor(
     @param:ApplicationContext private val context: Context
 ) {
+    private val startupCache by lazy { context.getSharedPreferences(CACHE_FILE, Context.MODE_PRIVATE) }
+
     private object Keys {
         val analysisWindowHours = intPreferencesKey("analysis_window_hours")
         val gasWindowMinHours = intPreferencesKey("gas_window_min_hours")
@@ -89,6 +91,9 @@ class SettingsRepository @Inject constructor(
     }
 
     companion object {
+        private const val CACHE_FILE = "startup_cache"
+        private const val CACHE_THEME = "theme"
+        private const val CACHE_LANGUAGE = "language"
         const val REQUIRED_GAS_SCALE_VERSION = 1
         const val DEFAULT_DAILY_REMINDER_HOUR = 20
         const val DEFAULT_DAILY_REMINDER_MINUTE = 0
@@ -251,6 +256,25 @@ class SettingsRepository @Inject constructor(
 
     suspend fun setThemeMode(mode: ThemeMode) {
         context.dataStore.edit { it[Keys.themeMode] = mode.name }
+        startupCache.edit().putString(CACHE_THEME, mode.name).apply()
+    }
+
+    /**
+     * Theme and language from a tiny synchronous cache, so `Application.onCreate` does not have to
+     * block on DataStore. Null until the cache has been written once.
+     */
+    fun cachedStartupPrefs(): Pair<ThemeMode, AppLanguage>? {
+        val theme = ThemeMode.parseOrNull(startupCache.getString(CACHE_THEME, null)) ?: return null
+        val language = AppLanguage.parseOrNull(startupCache.getString(CACHE_LANGUAGE, null)) ?: return null
+        return theme to language
+    }
+
+    /** Copies the DataStore values into the cache; also repairs a cache that drifted from them. */
+    suspend fun refreshStartupCache() {
+        startupCache.edit()
+            .putString(CACHE_THEME, themeMode.first().name)
+            .putString(CACHE_LANGUAGE, getAppLanguage().name)
+            .apply()
     }
 
     suspend fun getAppLanguage(): AppLanguage =
@@ -260,6 +284,7 @@ class SettingsRepository @Inject constructor(
 
     suspend fun setAppLanguage(language: AppLanguage) {
         context.dataStore.edit { it[Keys.appLanguage] = language.name }
+        startupCache.edit().putString(CACHE_LANGUAGE, language.name).apply()
     }
 
     suspend fun setDailyRemindersEnabled(enabled: Boolean) {

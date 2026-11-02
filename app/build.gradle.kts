@@ -147,3 +147,19 @@ detekt {
     config.setFrom(files("$rootDir/detekt.yml"))
     ignoreFailures = true
 }
+
+// A release build without signing keys used to come out unsigned without a word. Fail up front instead.
+// Only the packaging tasks are guarded, so debug builds, unit tests and lint work without keys.
+val hasReleaseSigning = keystoreProperties.containsKey("storeFile")
+val requireReleaseSigning by tasks.registering {
+    doFirst {
+        if (!hasReleaseSigning) {
+            throw GradleException(
+                "Release builds need keystore.properties (storeFile, storePassword, keyAlias, keyPassword) in the project root."
+            )
+        }
+    }
+}
+tasks.matching { it.name == "packageRelease" || it.name == "packageReleaseBundle" }.configureEach {
+    dependsOn(requireReleaseSigning)
+}

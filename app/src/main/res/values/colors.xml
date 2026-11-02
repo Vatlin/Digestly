@@ -6,6 +6,7 @@
     <color name="brand_acid_green">#FF9BF019</color>
     <color name="brand_fluorescent_yellow">#FFD2FF28</color>
     <color name="ic_launcher_background">#FFFFFFFF</color>
+    <color name="launcher_accent">#FFFF6B5A</color>
     <color name="notification_icon_tint">#FFFFFFFF</color>
     <color name="window_background_light">#FFFFFFFF</color>
     <color name="window_background_dark">#FF000000</color>

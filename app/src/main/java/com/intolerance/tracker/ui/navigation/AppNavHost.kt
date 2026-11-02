@@ -42,38 +42,6 @@ import com.intolerance.tracker.ui.organizer.AddCustomIngredientScreen
 import com.intolerance.tracker.ui.organizer.IngredientBrowserScreen
 import com.intolerance.tracker.ui.organizer.IngredientDetailScreen
 
-private fun popBackStackToFodmapHub(navController: NavHostController) {
-    if (!navController.popBackStack(Routes.FODMAP, inclusive = false)) {
-        navController.navigate(Routes.FODMAP) {
-            launchSingleTop = true
-        }
-    }
-}
-
-private const val NAV_ANIM_MS = 260
-private val TopLevelRoutes = setOf(
-    Routes.DIARY, Routes.ANALYSIS, Routes.INGREDIENTS, Routes.FODMAP, Routes.MORE
-)
-
-private fun isTabSwitch(from: String?, to: String?) = from in TopLevelRoutes && to in TopLevelRoutes
-
-/** Tab switches cross-fade; drill-down screens slide in the direction of travel. */
-private fun enterFor(from: String?, to: String?, forward: Boolean): EnterTransition =
-    if (isTabSwitch(from, to)) {
-        fadeIn(tween(NAV_ANIM_MS, delayMillis = 60))
-    } else {
-        slideInHorizontally(tween(NAV_ANIM_MS)) { full -> if (forward) full / 4 else -full / 4 } +
-            fadeIn(tween(NAV_ANIM_MS))
-    }
-
-private fun exitFor(from: String?, to: String?, forward: Boolean): ExitTransition =
-    if (isTabSwitch(from, to)) {
-        fadeOut(tween(90))
-    } else {
-        slideOutHorizontally(tween(NAV_ANIM_MS)) { full -> if (forward) -full / 4 else full / 4 } +
-            fadeOut(tween(NAV_ANIM_MS))
-    }
-
 @Composable
 fun AppNavHost(
     navController: NavHostController,

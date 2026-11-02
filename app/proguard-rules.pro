@@ -14,8 +14,7 @@
 -keep class * extends androidx.work.ListenableWorker
 -keep class com.intolerance.tracker.worker.FodmapReminderWorker { *; }
 
-# Vico
--keep class com.patrykandpatrick.vico.** { *; }
+# Vico (the library ships consumer rules; only suppress warnings here)
 -dontwarn com.patrykandpatrick.vico.**
 
 # Enums deserialized via valueOf() at runtime
