@@ -68,7 +68,7 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMo
     val gasBand by viewModel.gasBand.collectAsStateWithLifecycle()
     val bristolBands by viewModel.bristolBands.collectAsStateWithLifecycle()
 
-    val timeFormat = remember { SimpleDateFormat("HH:mm", Locale.getDefault()) }
+    val timeFormat = remember(context) { android.text.format.DateFormat.getTimeFormat(context) }
     val formattedReminderTime = remember(dailyReminderHour, dailyReminderMinute) {
         val cal = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, dailyReminderHour)

@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
+import com.intolerance.tracker.domain.model.DatePatterns
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.BottomFade
 import com.intolerance.tracker.ui.common.EmptyState
@@ -70,7 +71,7 @@ fun DiaryScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
-    val dateFormat = remember(locale) { SimpleDateFormat("EEE, MMM d", locale) }
+    val dateFormat = remember(locale) { SimpleDateFormat(DatePatterns.weekdayMonthDay(locale), locale) }
     val timeFormat = remember(context) { android.text.format.DateFormat.getTimeFormat(context) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()

@@ -13,6 +13,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -100,6 +102,7 @@ fun SafeLineChart(
     } else {
         rememberLineCartesianLayer()
     }
+    val description = chartDescription(yAxisLabel, values)
     ThemedChartHost {
         CartesianChartHost(
             chart = rememberCartesianChart(
@@ -112,6 +115,7 @@ fun SafeLineChart(
             modifier = modifier
                 .fillMaxWidth()
                 .height(ChartHeight)
+                .semantics { contentDescription = description }
         )
     }
     yAxisLabel?.let { ChartAxisLabel(it) }
@@ -151,6 +155,7 @@ fun SafeColumnChart(
     } else {
         rememberVicoScrollState(scrollEnabled = false)
     }
+    val description = chartDescription(yAxisLabel, values)
     ThemedChartHost {
         CartesianChartHost(
             chart = rememberCartesianChart(
@@ -164,6 +169,7 @@ fun SafeColumnChart(
             modifier = modifier
                 .fillMaxWidth()
                 .height(ChartHeight)
+                .semantics { contentDescription = description }
         )
     }
     yAxisLabel?.let { ChartAxisLabel(it) }
@@ -193,6 +199,7 @@ fun SafeStackedColumnChart(
             }
         }
     }
+    val description = stackedChartDescription(yAxisLabel, suspectValues, clearValues)
     ThemedChartHost {
         CartesianChartHost(
             chart = rememberCartesianChart(
@@ -207,6 +214,7 @@ fun SafeStackedColumnChart(
             modifier = modifier
                 .fillMaxWidth()
                 .height(ChartHeight)
+                .semantics { contentDescription = description }
         )
     }
     yAxisLabel?.let { ChartAxisLabel(it) }

@@ -39,6 +39,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.domain.fodmap.FodmapPhaseManager
+import com.intolerance.tracker.domain.model.DatePatterns
 import com.intolerance.tracker.ui.common.AppButton
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
@@ -65,7 +66,7 @@ fun FodmapStep1Screen(
 
     val locale = LocalConfiguration.current.locales[0]
     val dateFormatter = remember(locale) {
-        DateTimeFormatter.ofPattern("MMM d, yyyy", locale)
+        DateTimeFormatter.ofPattern(DatePatterns.mediumDate(locale), locale)
     }
     val startedAt = progress?.stepStartedAt
     val shouldWarn = progress?.let { p ->

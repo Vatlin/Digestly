@@ -13,6 +13,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -36,11 +37,12 @@ fun ExposureComparison(
     ) {
         WithWithoutBars(
             withLabel = stringResource(R.string.baseline_with, name),
-            withDetail = stringResource(R.string.meals_fraction, stats.withSymptom, stats.withTotal),
+            withDetail = pluralStringResource(R.plurals.meals_fraction, stats.withTotal, stats.withSymptom, stats.withTotal),
             withRate = stats.rateWith,
             withoutLabel = stringResource(R.string.baseline_without, name),
-            withoutDetail = stringResource(
-                R.string.meals_fraction,
+            withoutDetail = pluralStringResource(
+                R.plurals.meals_fraction,
+                stats.withoutTotal,
                 stats.withoutSymptom,
                 stats.withoutTotal
             ),
@@ -49,8 +51,8 @@ fun ExposureComparison(
         val needWith = (CorrelationEngine.MIN_GROUP_MEALS - stats.withTotal).coerceAtLeast(0)
         val needWithout = (CorrelationEngine.MIN_GROUP_MEALS - stats.withoutTotal).coerceAtLeast(0)
         when {
-            needWith > 0 -> NeedsMoreHint(stringResource(R.string.needs_more_with, needWith))
-            needWithout > 0 -> NeedsMoreHint(stringResource(R.string.needs_more_without, needWithout))
+            needWith > 0 -> NeedsMoreHint(pluralStringResource(R.plurals.needs_more_with, needWith, needWith))
+            needWithout > 0 -> NeedsMoreHint(pluralStringResource(R.plurals.needs_more_without, needWithout, needWithout))
         }
     }
 }

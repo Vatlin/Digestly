@@ -1,5 +1,6 @@
 package com.intolerance.tracker.domain.analysis
 
+import com.intolerance.tracker.domain.model.DatePatterns
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -53,5 +54,5 @@ internal class CorrelationTrendEngine {
     }
 
     private fun formatDayLabel(timestamp: Long): String =
-        SimpleDateFormat("MMM d", Locale.getDefault()).format(Date(timestamp))
+        Locale.getDefault().let { SimpleDateFormat(DatePatterns.monthDay(it), it) }.format(Date(timestamp))
 }

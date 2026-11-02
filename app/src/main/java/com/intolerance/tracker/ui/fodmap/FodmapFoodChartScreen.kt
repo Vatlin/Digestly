@@ -29,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -89,7 +91,13 @@ fun FodmapFoodChartScreen(
                             AppFilterChip(
                                 selected = selectedIndex == index,
                                 onClick = { selectedIndex = index },
-                                label = { Text("${category.emoji} ${category.label}") }
+                                label = {
+                                    // The emoji is decoration: screen readers announce the plain category name only.
+                                    Text(
+                                        text = "${category.emoji} ${category.label}",
+                                        modifier = Modifier.semantics { contentDescription = category.label }
+                                    )
+                                }
                             )
                         }
                     }

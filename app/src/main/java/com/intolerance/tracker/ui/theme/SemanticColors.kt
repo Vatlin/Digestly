@@ -43,11 +43,11 @@ data class AppSemanticColors(
 )
 
 val LightSemanticColors = AppSemanticColors(
-    success = Color(0xFF1B7F5C),
+    success = Color(0xFF187050),
     onSuccess = Color.White,
     successContainer = Color(0xFFD5EFE3),
     onSuccessContainer = Color(0xFF07301F),
-    warning = Color(0xFFA86200),
+    warning = Color(0xFF9A5800),
     onWarning = Color.White,
     warningContainer = Color(0xFFFFEFD2),
     onWarningContainer = Color(0xFF4A2C00),
@@ -62,7 +62,7 @@ val LightSemanticColors = AppSemanticColors(
     gasAccentLight = Color(0xFFE8A898),
     gasAccentDeep = Color(0xFF8F3A25),
     gasAccentPale = Color(0xFFFBE9E3),
-    stoolAccent = Color(0xFF8A6D3B),
+    stoolAccent = Color(0xFF7D6232),
     stoolAccentLight = Color(0xFFC4A464),
     stoolAccentDeep = Color(0xFF5C4515),
     stoolAccentPale = Color(0xFFF3EAD6)

@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.intolerance.tracker.R
 
@@ -31,7 +32,7 @@ fun AppTimePickerDialog(
     val state = rememberTimePickerState(
         initialHour = initialHour.coerceIn(0, 23),
         initialMinute = initialMinute.coerceIn(0, 59),
-        is24Hour = true
+        is24Hour = android.text.format.DateFormat.is24HourFormat(LocalContext.current)
     )
 
     AlertDialog(

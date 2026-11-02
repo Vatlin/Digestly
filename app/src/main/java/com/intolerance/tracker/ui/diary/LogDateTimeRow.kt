@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.intolerance.tracker.R
+import com.intolerance.tracker.domain.model.DatePatterns
 import com.intolerance.tracker.ui.common.AppTimePickerDialog
 import com.intolerance.tracker.ui.theme.Spacing
 import java.text.SimpleDateFormat
@@ -45,7 +46,7 @@ internal fun LogDateTimeRow(
 
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
-    val dateFormat = remember(locale) { SimpleDateFormat("MMM d, yyyy", locale) }
+    val dateFormat = remember(locale) { SimpleDateFormat(DatePatterns.mediumDate(locale), locale) }
     val timeFormat = remember(context) { android.text.format.DateFormat.getTimeFormat(context) }
 
     if (showDatePicker) {
@@ -112,12 +113,14 @@ internal fun LogDateTimeRow(
             value = dateFormat.format(Date(occurredAt)),
             onClick = { showDatePicker = true },
             icon = Icons.Default.CalendarToday,
+            label = stringResource(R.string.date_label),
             modifier = Modifier.weight(1f)
         )
         CompactDateTimeField(
             value = timeFormat.format(Date(occurredAt)),
             onClick = { showTimePicker = true },
             icon = Icons.Default.Schedule,
+            label = stringResource(R.string.time_label),
             modifier = Modifier.weight(1f)
         )
     }

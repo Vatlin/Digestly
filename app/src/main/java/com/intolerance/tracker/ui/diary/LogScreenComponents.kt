@@ -11,6 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -18,6 +20,7 @@ internal fun CompactDateTimeField(
     value: String,
     onClick: () -> Unit,
     icon: ImageVector,
+    label: String,
     modifier: Modifier = Modifier
 ) {
     Box(modifier = modifier.fillMaxWidth()) {
@@ -39,6 +42,7 @@ internal fun CompactDateTimeField(
         Box(
             modifier = Modifier
                 .matchParentSize()
+                .semantics { contentDescription = "$label: $value" }
                 .clickable(role = Role.Button, onClick = onClick)
         )
     }

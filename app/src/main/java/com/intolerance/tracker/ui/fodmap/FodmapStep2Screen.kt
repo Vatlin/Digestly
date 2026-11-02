@@ -41,6 +41,7 @@ import com.intolerance.tracker.data.local.entity.ChallengeSessionEntity
 import com.intolerance.tracker.data.local.entity.FodmapProgressEntity
 import com.intolerance.tracker.domain.fodmap.ChallengeBoard
 import com.intolerance.tracker.domain.fodmap.ChallengeReminderPlanner
+import com.intolerance.tracker.domain.model.DatePatterns
 import com.intolerance.tracker.domain.fodmap.ChallengeResult
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
@@ -101,7 +102,7 @@ fun FodmapStep2Screen(
     }
     val locale = LocalConfiguration.current.locales[0]
     val reminderFormatter = remember(locale) {
-        DateTimeFormatter.ofPattern("EEEE, MMM d", locale)
+        DateTimeFormatter.ofPattern(DatePatterns.fullWeekdayMonthDay(locale), locale)
     }
     val timelineItems = remember(sortedChallenges) {
         buildStep2Timeline(sortedChallenges)

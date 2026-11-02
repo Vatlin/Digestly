@@ -222,8 +222,9 @@ class ExportRepository @Inject constructor(
         }
         suspects.forEachIndexed { index, suspect ->
             newLine(
-                context.getString(
-                    R.string.export_suspect_line,
+                context.resources.getQuantityString(
+                    R.plurals.export_suspect_line,
+                    suspect.totalExposures,
                     index + 1,
                     suspect.ingredientName,
                     suspect.symptomCount,

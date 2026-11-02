@@ -21,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -64,7 +65,7 @@ internal fun VerdictCard(content: AnalysisDetailContent) {
             text = when (stats.evidence) {
                 EvidenceLevel.STRONG -> stringResource(R.string.verdict_strong, name)
                 EvidenceLevel.EMERGING -> stringResource(R.string.verdict_emerging, name)
-                EvidenceLevel.EARLY -> stringResource(R.string.verdict_early, name, stats.withTotal)
+                EvidenceLevel.EARLY -> pluralStringResource(R.plurals.verdict_early, stats.withTotal, name, stats.withTotal)
                 EvidenceLevel.INSUFFICIENT -> stringResource(R.string.verdict_insufficient, name)
                 EvidenceLevel.NO_LINK -> stringResource(R.string.verdict_no_link, name)
             },

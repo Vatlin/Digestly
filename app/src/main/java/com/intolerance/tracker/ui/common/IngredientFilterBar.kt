@@ -17,6 +17,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.theme.appSemanticColors
@@ -54,7 +56,14 @@ fun IngredientFilterBar(
                 AppFilterChip(
                     selected = selectedCategory == category.id,
                     onClick = { onCategorySelected(category.id) },
-                    label = { Text("${category.emoji} ${IngredientCategories.labelFor(category.id)}") }
+                    label = {
+                        val plainLabel = IngredientCategories.labelFor(category.id)
+                        // The emoji is decoration: screen readers announce the plain category name only.
+                        Text(
+                            text = "${category.emoji} $plainLabel",
+                            modifier = Modifier.semantics { contentDescription = plainLabel }
+                        )
+                    }
                 )
             }
         }

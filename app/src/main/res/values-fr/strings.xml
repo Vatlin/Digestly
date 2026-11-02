@@ -85,7 +85,7 @@
     <string name="today">Aujourd\'hui</string>
     <string name="yesterday">Hier</string>
     <string name="cd_back">Retour</string>
-    <string name="cd_bristol_type">Bristol type %1$d</string>
+    <string name="cd_bristol_type">Type de Bristol %1$d</string>
     <string name="bristol_type_title">Type %1$d — %2$s</string>
     <string name="bristol_scale_legend">Types 1–2 : constipation · 3–4 : normal · 5–7 : selles molles</string>
     <string name="gas_severity_intro">Évaluez vos symptômes de gaz en ce moment : ballonnements, pression et distension abdominale.</string>
@@ -185,10 +185,8 @@
     <string name="summary_intensity">INTENSITÉ</string>
     <string name="summary_analysis">ANALYSE</string>
     <string name="summary_hours">24 heures</string>
-    <string name="summary_hours_format">%1$d heures</string>
     <string name="summary_score">SCORE</string>
     <string name="summary_confidence">CONFIANCE</string>
-    <string name="summary_confidence_events">%1$s (%2$d événements)</string>
     <string name="summary_suspect_ratio">RATIO SUSPECT</string>
     <string name="summary_outcome_appears">APPARITION DU SYMPTÔME</string>
     <string name="outcome_appears_hours">%.1f heures plus tard (moyenne)</string>
@@ -457,7 +455,6 @@
     <string name="export_disclaimer_2">Ce rapport est à des fins éducatives uniquement.</string>
     <string name="export_disclaimer_3">Consultez un diététicien agréé ou un professionnel de santé.</string>
     <string name="export_no_data">Aucune donnée disponible.</string>
-    <string name="export_suspect_line">%1$d. %2$s — symptômes après %3$d repas sur %4$d · %5$s</string>
     <string name="export_csv_meals">=== REPAS ===</string>
     <string name="export_csv_outcomes">=== SYMPTÔMES ===</string>
     <string name="export_csv_fodmap">=== PROGRESSION FODMAP ===</string>
@@ -466,10 +463,10 @@
     <string name="import_csv_warning_body">L\'importation supprimera tous les repas et symptômes existants, puis restaurera les données du fichier. Cette action est irréversible.</string>
     <string name="import_confirm">Oui, importer</string>
     <string name="import_cancel">Annuler</string>
-    <string name="import_success">%1$d repas et %2$d symptômes importés</string>
+    <string name="import_success">Importé — repas : %1$d, symptômes : %2$d</string>
     <string name="import_error">Échec de l\'importation : %1$s</string>
     <string name="import_warnings_title">Importation terminée avec des avertissements</string>
-    <string name="export_success">%1$d repas et %2$d symptômes exportés</string>
+    <string name="export_success">Exporté — repas : %1$d, symptômes : %2$d</string>
     <string name="export_error">Échec de l\'exportation : %1$s</string>
 
     <!-- Notification channels -->
@@ -529,9 +526,6 @@
     <string name="sort_strongest">Signal le plus fort</string>
     <string name="sort_most_data">Plus de données</string>
     <string name="others_title">Autres ingrédients</string>
-    <string name="meals_fraction">%1$d repas sur %2$d suivis de symptômes</string>
-    <string name="needs_more_with">Notez encore %1$d repas avec cet ingrédient pour comparer.</string>
-    <string name="needs_more_without">Notez encore %1$d repas sans lui pour comparer.</string>
     <string name="trend_range_4w">4 sem.</string>
     <string name="trend_range_12w">12 sem.</string>
     <string name="symptom_trend_title">Jours avec symptômes par semaine</string>
@@ -539,7 +533,6 @@
     <string name="symptom_trend_y">% des jours renseignés</string>
     <string name="verdict_strong">Les symptômes suivent %1$s nettement plus souvent que les autres repas.</string>
     <string name="verdict_emerging">Les symptômes suivent %1$s un peu plus souvent, mais ce n\'est pas encore net.</string>
-    <string name="verdict_early">Trop tôt pour conclure : seulement %2$d repas avec %1$s pour l\'instant.</string>
     <string name="verdict_insufficient">Pas encore assez de données pour comparer %1$s.</string>
     <string name="verdict_no_link">Pas de lien net : les symptômes suivent %1$s à peu près aussi souvent que les autres repas.</string>
     <string name="compare_title">Avec vs sans %1$s</string>
@@ -578,4 +571,31 @@
     <string name="open_notification_settings">Ouvrir les réglages des notifications</string>
     <string name="permission_notifications_rationale_phase">Les rappels des jours 14, 21 et 28 vous indiquent quand faire le point sur la phase d’élimination. Sans autorisation, ils ne peuvent pas s’afficher.</string>
     <string name="daily_reminder_time_line">%1$s&#160;: %2$s</string>
+    <plurals name="needs_more_with">
+        <item quantity="one">Notez encore %1$d repas avec cet ingrédient pour comparer.</item>
+        <item quantity="many">Notez encore %1$d repas avec cet ingrédient pour comparer.</item>
+        <item quantity="other">Notez encore %1$d repas avec cet ingrédient pour comparer.</item>
+    </plurals>
+    <plurals name="needs_more_without">
+        <item quantity="one">Notez encore %1$d repas sans lui pour comparer.</item>
+        <item quantity="many">Notez encore %1$d repas sans lui pour comparer.</item>
+        <item quantity="other">Notez encore %1$d repas sans lui pour comparer.</item>
+    </plurals>
+    <plurals name="verdict_early">
+        <item quantity="one">Trop tôt pour conclure : seulement %2$d repas avec %1$s pour l\'instant.</item>
+        <item quantity="many">Trop tôt pour conclure : seulement %2$d repas avec %1$s pour l\'instant.</item>
+        <item quantity="other">Trop tôt pour conclure : seulement %2$d repas avec %1$s pour l\'instant.</item>
+    </plurals>
+    <plurals name="meals_fraction">
+        <item quantity="one">%1$d repas sur %2$d suivis de symptômes</item>
+        <item quantity="many">%1$d repas sur %2$d suivis de symptômes</item>
+        <item quantity="other">%1$d repas sur %2$d suivis de symptômes</item>
+    </plurals>
+    <plurals name="export_suspect_line">
+        <item quantity="one">%1$d. %2$s — symptômes après %3$d repas sur %4$d · %5$s</item>
+        <item quantity="many">%1$d. %2$s — symptômes après %3$d repas sur %4$d · %5$s</item>
+        <item quantity="other">%1$d. %2$s — symptômes après %3$d repas sur %4$d · %5$s</item>
+    </plurals>
+    <string name="chart_summary">%1$d points de données. Minimum %2$s, maximum %3$s, dernier %4$s.</string>
+    <string name="chart_summary_stacked">%1$d points de données. Repas suspects : dernier %2$s, maximum %3$s. Repas sans symptôme : dernier %4$s, maximum %5$s.</string>
 </resources>

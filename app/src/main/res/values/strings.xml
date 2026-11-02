@@ -185,10 +185,8 @@
     <string name="summary_intensity">INTENSITY</string>
     <string name="summary_analysis">ANALYSIS</string>
     <string name="summary_hours">24 hours</string>
-    <string name="summary_hours_format">%1$d hours</string>
     <string name="summary_score">SCORE</string>
     <string name="summary_confidence">CONFIDENCE</string>
-    <string name="summary_confidence_events">%1$s (%2$d events)</string>
     <string name="summary_suspect_ratio">SUSPECT RATIO</string>
     <string name="summary_outcome_appears">OUTCOME APPEARS</string>
     <string name="outcome_appears_hours">%.1f hours later (average)</string>
@@ -457,7 +455,6 @@
     <string name="export_disclaimer_2">This report is for educational purposes only.</string>
     <string name="export_disclaimer_3">Consult a registered dietitian or healthcare provider.</string>
     <string name="export_no_data">No data available.</string>
-    <string name="export_suspect_line">%1$d. %2$s — symptoms after %3$d of %4$d meals · %5$s</string>
     <string name="export_csv_meals">=== MEALS ===</string>
     <string name="export_csv_outcomes">=== OUTCOMES ===</string>
     <string name="export_csv_fodmap">=== FODMAP PROGRESS ===</string>
@@ -466,10 +463,10 @@
     <string name="import_csv_warning_body">Importing will delete all existing meals and outcomes, then restore data from the file. This cannot be undone.</string>
     <string name="import_confirm">Yes, import</string>
     <string name="import_cancel">Cancel</string>
-    <string name="import_success">Imported %1$d meals and %2$d outcomes</string>
+    <string name="import_success">Imported — meals: %1$d, outcomes: %2$d</string>
     <string name="import_error">Import failed: %1$s</string>
     <string name="import_warnings_title">Import completed with warnings</string>
-    <string name="export_success">Exported %1$d meals and %2$d outcomes</string>
+    <string name="export_success">Exported — meals: %1$d, outcomes: %2$d</string>
     <string name="export_error">Export failed: %1$s</string>
 
     <!-- Notification channels -->
@@ -529,9 +526,6 @@
     <string name="sort_strongest">Strongest signal</string>
     <string name="sort_most_data">Most data</string>
     <string name="others_title">Other ingredients</string>
-    <string name="meals_fraction">%1$d of %2$d meals followed by symptoms</string>
-    <string name="needs_more_with">Log %1$d more meal(s) with this ingredient to compare.</string>
-    <string name="needs_more_without">Log %1$d more meal(s) without it to compare.</string>
     <string name="trend_range_4w">4 wks</string>
     <string name="trend_range_12w">12 wks</string>
     <string name="symptom_trend_title">Symptom days per week</string>
@@ -539,7 +533,6 @@
     <string name="symptom_trend_y">% of logged days</string>
     <string name="verdict_strong">Symptoms follow %1$s clearly more often than other meals.</string>
     <string name="verdict_emerging">Symptoms follow %1$s somewhat more often, but it is not clear yet.</string>
-    <string name="verdict_early">Too early to say: only %2$d meals with %1$s so far.</string>
     <string name="verdict_insufficient">Not enough data yet to compare %1$s.</string>
     <string name="verdict_no_link">No clear link: symptoms follow %1$s about as often as other meals.</string>
     <string name="compare_title">With vs without %1$s</string>
@@ -578,4 +571,26 @@
     <string name="open_notification_settings">Open notification settings</string>
     <string name="permission_notifications_rationale_phase">Reminders on days 14, 21 and 28 tell you when to review your progress in the elimination phase. Without permission they cannot appear.</string>
     <string name="daily_reminder_time_line">%1$s: %2$s</string>
+    <plurals name="needs_more_with">
+        <item quantity="one">Log %1$d more meal with this ingredient to compare.</item>
+        <item quantity="other">Log %1$d more meals with this ingredient to compare.</item>
+    </plurals>
+    <plurals name="needs_more_without">
+        <item quantity="one">Log %1$d more meal without it to compare.</item>
+        <item quantity="other">Log %1$d more meals without it to compare.</item>
+    </plurals>
+    <plurals name="verdict_early">
+        <item quantity="one">Too early to say: only %2$d meal with %1$s so far.</item>
+        <item quantity="other">Too early to say: only %2$d meals with %1$s so far.</item>
+    </plurals>
+    <plurals name="meals_fraction">
+        <item quantity="one">%1$d of %2$d meal followed by symptoms</item>
+        <item quantity="other">%1$d of %2$d meals followed by symptoms</item>
+    </plurals>
+    <plurals name="export_suspect_line">
+        <item quantity="one">%1$d. %2$s — symptoms after %3$d of %4$d meal · %5$s</item>
+        <item quantity="other">%1$d. %2$s — symptoms after %3$d of %4$d meals · %5$s</item>
+    </plurals>
+    <string name="chart_summary">%1$d data points. Minimum %2$s, maximum %3$s, latest %4$s.</string>
+    <string name="chart_summary_stacked">%1$d data points. Suspect meals: latest %2$s, peak %3$s. Clear meals: latest %4$s, peak %5$s.</string>
 </resources>
