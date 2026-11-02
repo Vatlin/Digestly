@@ -91,7 +91,10 @@ fun ExportScreen(
                             onError = { message ->
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.import_error, message.ifBlank { context.getString(R.string.import_failed_generic) })
+                                        context.getString(
+                                            R.string.import_error,
+                                            message.ifBlank { context.getString(R.string.import_failed_generic) }
+                                        )
                                     )
                                 }
                             }
@@ -164,7 +167,10 @@ fun ExportScreen(
                             onError = { message ->
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.export_error, message.ifBlank { context.getString(R.string.unknown_error) })
+                                        context.getString(
+                                            R.string.export_error,
+                                            message.ifBlank { context.getString(R.string.unknown_error) }
+                                        )
                                     )
                                 }
                             }
@@ -191,7 +197,10 @@ fun ExportScreen(
                             onError = { message ->
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.export_error, message.ifBlank { context.getString(R.string.unknown_error) })
+                                        context.getString(
+                                            R.string.export_error,
+                                            message.ifBlank { context.getString(R.string.unknown_error) }
+                                        )
                                     )
                                 }
                             }

@@ -34,7 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.intolerance.tracker.R
 
-private const val ContactEmail = "digestly.public504@passmail.net"
+private const val CONTACT_EMAIL = "digestly.public504@passmail.net"
 
 private enum class ContactType(
     val subjectTag: String,
@@ -86,7 +86,7 @@ private fun sendContactEmail(context: Context, subjectTag: String) {
         "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n" +
         "${Build.MANUFACTURER} ${Build.MODEL}\n"
     val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
-        putExtra(Intent.EXTRA_EMAIL, arrayOf(ContactEmail))
+        putExtra(Intent.EXTRA_EMAIL, arrayOf(CONTACT_EMAIL))
         putExtra(Intent.EXTRA_SUBJECT, "[$subjectTag] $appName $version")
         putExtra(Intent.EXTRA_TEXT, body)
     }
@@ -94,7 +94,7 @@ private fun sendContactEmail(context: Context, subjectTag: String) {
         context.startActivity(intent)
     } catch (_: ActivityNotFoundException) {
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        clipboard.setPrimaryClip(ClipData.newPlainText(appName, ContactEmail))
+        clipboard.setPrimaryClip(ClipData.newPlainText(appName, CONTACT_EMAIL))
         Toast.makeText(context, context.getString(R.string.contact_no_mail_app), Toast.LENGTH_LONG).show()
     }
 }

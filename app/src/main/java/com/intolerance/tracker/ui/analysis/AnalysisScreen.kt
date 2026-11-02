@@ -153,7 +153,7 @@ fun AnalysisScreen(
                         )
                     }
                     if (query.isBlank()) {
-                        AnalysisGroupListSection(analysisData?.groupSuspects.orEmpty())
+                        analysisGroupListSection(analysisData?.groupSuspects.orEmpty())
                     }
                     if (others.isNotEmpty()) {
                         item {
@@ -175,7 +175,7 @@ fun AnalysisScreen(
                             )
                         }
                     }
-                    AnalysisPairListSection(pairSuspects)
+                    analysisPairListSection(pairSuspects)
                 }
             }
 

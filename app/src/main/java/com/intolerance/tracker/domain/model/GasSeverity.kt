@@ -26,7 +26,8 @@ object GasSeverity {
         GasSeverityLevel(
             level = 3,
             label = "Excessive",
-            hint = "Strong bloating, cramping, or visible swelling. Seek medical advice if persistent or with severe pain, weight loss, or blood in stool."
+            hint = "Strong bloating, cramping, or visible swelling. Seek medical advice if persistent " +
+                "or with severe pain, weight loss, or blood in stool."
         )
     )
 

@@ -28,19 +28,19 @@ import com.intolerance.tracker.R
 private val BaseTopBarHeight = 32.dp
 private val BaseTopBarIconSize = 20.dp
 private val BaseTopBarHorizontalPadding = 8.dp
-private const val TopBarSizeScale = 1.5f
+private const val TOP_BAR_SIZE_SCALE = 1.5f
 
-private val AppTopBarHeight = BaseTopBarHeight * TopBarSizeScale
-private val AppTopBarIconSize = BaseTopBarIconSize * TopBarSizeScale
-private val AppTopBarHorizontalPadding = BaseTopBarHorizontalPadding * TopBarSizeScale
+private val AppTopBarHeight = BaseTopBarHeight * TOP_BAR_SIZE_SCALE
+private val AppTopBarIconSize = BaseTopBarIconSize * TOP_BAR_SIZE_SCALE
+private val AppTopBarHorizontalPadding = BaseTopBarHorizontalPadding * TOP_BAR_SIZE_SCALE
 
 @Composable
 private fun appTopBarTitleStyle(): TextStyle {
     val base = MaterialTheme.typography.titleSmall
     return base.copy(
-        fontSize = base.fontSize * TopBarSizeScale,
-        lineHeight = base.lineHeight * TopBarSizeScale,
-        letterSpacing = base.letterSpacing * TopBarSizeScale,
+        fontSize = base.fontSize * TOP_BAR_SIZE_SCALE,
+        lineHeight = base.lineHeight * TOP_BAR_SIZE_SCALE,
+        letterSpacing = base.letterSpacing * TOP_BAR_SIZE_SCALE,
         fontWeight = FontWeight.SemiBold
     )
 }
@@ -83,7 +83,7 @@ fun AppTopBar(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = 4.dp * TopBarSizeScale)
+                .padding(horizontal = 4.dp * TOP_BAR_SIZE_SCALE)
                 .semantics { heading() }
         )
         actions()

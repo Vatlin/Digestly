@@ -21,7 +21,7 @@ import com.intolerance.tracker.ui.common.InfoCard
 
 private const val MAX_PAIRS = 5
 
-fun LazyListScope.AnalysisPairListSection(pairSuspects: List<PairSuspectResult>) {
+fun LazyListScope.analysisPairListSection(pairSuspects: List<PairSuspectResult>) {
     val shown = pairSuspects
         .filter { it.stats.evidence != EvidenceLevel.NO_LINK }
         .take(MAX_PAIRS)

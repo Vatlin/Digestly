@@ -178,11 +178,6 @@ class DiaryRepository @Inject constructor(
     suspend fun getMealIngredientsForMeals(mealIds: List<Long>): List<MealIngredientEntity> =
         if (mealIds.isEmpty()) emptyList() else mealDao.getIngredientsForMeals(mealIds)
 
-    suspend fun buildTimeline(): List<DiaryEntry> {
-        val meals = mealDao.observeAllMeals()
-        return emptyList()
-    }
-
     suspend fun getMealWithIngredientNames(mealId: Long): Pair<MealEventEntity, List<String>> {
         val meal = mealDao.getMealById(mealId) ?: error("Meal not found")
         val links = mealDao.getIngredientsForMeal(mealId)

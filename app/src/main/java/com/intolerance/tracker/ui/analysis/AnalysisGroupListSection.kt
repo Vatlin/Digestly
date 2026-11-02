@@ -18,7 +18,7 @@ import com.intolerance.tracker.ui.common.InfoCard
 import com.intolerance.tracker.ui.common.LocalizedLabels
 
 /** FODMAP groups ranked like ingredients; hidden until at least one group appears in a classified meal. */
-fun LazyListScope.AnalysisGroupListSection(groups: List<GroupSuspectResult>) {
+fun LazyListScope.analysisGroupListSection(groups: List<GroupSuspectResult>) {
     if (groups.isEmpty()) return
 
     item {

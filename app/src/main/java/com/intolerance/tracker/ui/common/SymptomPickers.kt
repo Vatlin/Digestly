@@ -35,7 +35,6 @@ import com.intolerance.tracker.ui.theme.appSemanticColors
 private fun PickerTile(
     selected: Boolean,
     accent: Color,
-    pale: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
@@ -84,7 +83,6 @@ fun GasPicker(
                 PickerTile(
                     selected = selected,
                     accent = semantic.gasAccent,
-                    pale = semantic.gasAccentPale,
                     onClick = { onLevelSelected(level.level) },
                     modifier = Modifier.weight(1f)
                 ) {
@@ -149,7 +147,6 @@ fun BristolPicker(
                     PickerTile(
                         selected = selected,
                         accent = semantic.stoolAccent,
-                        pale = semantic.stoolAccentPale,
                         onClick = { onTypeSelected(type) },
                         modifier = Modifier.weight(1f)
                     ) {

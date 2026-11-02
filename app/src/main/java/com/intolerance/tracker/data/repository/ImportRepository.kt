@@ -84,7 +84,8 @@ class ImportRepository @Inject constructor(
                     mealsImported++
                 }.onFailure { e ->
                     if (e is CancellationException) throw e
-                    warnings.add(context.getString(R.string.import_warn_meal_row, meal.id, e.message ?: context.getString(R.string.import_warn_failed)))
+                    val reason = e.message ?: context.getString(R.string.import_warn_failed)
+                    warnings.add(context.getString(R.string.import_warn_meal_row, meal.id, reason))
                 }
             }
 
@@ -101,7 +102,8 @@ class ImportRepository @Inject constructor(
                     outcomesImported++
                 }.onFailure { e ->
                     if (e is CancellationException) throw e
-                    warnings.add(context.getString(R.string.import_warn_outcome_row, outcome.id, e.message ?: context.getString(R.string.import_warn_failed)))
+                    val reason = e.message ?: context.getString(R.string.import_warn_failed)
+                    warnings.add(context.getString(R.string.import_warn_outcome_row, outcome.id, reason))
                 }
             }
 
@@ -111,7 +113,8 @@ class ImportRepository @Inject constructor(
                     fodmapImported = true
                 }.onFailure { e ->
                     if (e is CancellationException) throw e
-                    warnings.add(context.getString(R.string.import_warn_progress, e.message ?: context.getString(R.string.import_warn_failed)))
+                    val reason = e.message ?: context.getString(R.string.import_warn_failed)
+                    warnings.add(context.getString(R.string.import_warn_progress, reason))
                 }
             }
 
