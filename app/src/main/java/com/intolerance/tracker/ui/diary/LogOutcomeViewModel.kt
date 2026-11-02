@@ -71,7 +71,8 @@ class LogOutcomeViewModel @Inject constructor(
             runCatching {
                 diaryRepository.getOutcomeForEdit(outcomeId)
             }.onSuccess { outcome ->
-                val mode = OutcomeLogMode.valueOf(outcome.logMode)
+                val mode = runCatching { OutcomeLogMode.valueOf(outcome.logMode) }
+                    .getOrDefault(OutcomeLogMode.COMBINED)
                 _state.update {
                     it.copy(
                         outcomeId = outcomeId,

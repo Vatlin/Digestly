@@ -111,14 +111,15 @@ class ChallengeReminderPlannerTest {
     }
 
     @Test
-    fun noSubgroupOpen_afterTheRestPeriodHasPassed_isSkipped() {
+    fun noSubgroupOpen_afterTheRestPeriodHasPassed_remindsAtTheNextEightAm() {
         val reminder = ChallengeReminderPlanner.plan(
             board(Triple(1, tolerated, at(6, 9)), Triple(2, tolerated, at(6, 10)), Triple(3, tolerated, at(6, 20))),
             stepStartedAt = at(1, 9),
             now = at(11, 9),
             zone = zone
         )
-        assertNull(reminder)
+        assertEquals(4L, reminder?.challengeId)
+        assertEquals(at(12, 8), reminder?.triggerAt)
     }
 
     @Test
@@ -134,14 +135,15 @@ class ChallengeReminderPlannerTest {
     }
 
     @Test
-    fun beforeAnyAnswer_isSkippedOnceTheMorningHasPassed() {
+    fun beforeAnyAnswer_onceTheMorningHasPassed_remindsAtTheNextEightAm() {
         val reminder = ChallengeReminderPlanner.plan(
             board(),
             stepStartedAt = at(6, 10),
             now = at(8, 9),
             zone = zone
         )
-        assertNull(reminder)
+        assertEquals(1L, reminder?.challengeId)
+        assertEquals(at(9, 8), reminder?.triggerAt)
     }
 
     @Test

@@ -107,8 +107,7 @@ fun FodmapStep2Screen(
         buildStep2Timeline(sortedChallenges)
     }
     val finishStep3: () -> Unit = {
-        viewModel.startStep3()
-        onProceedStep3()
+        viewModel.startStep3 { started -> if (started) onProceedStep3() }
     }
 
     LaunchedEffect(deepLinkChallengeId, timelineItems) {
@@ -220,7 +219,7 @@ fun FodmapStep2Screen(
                 AppButton(
                     onClick = finishStep3,
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = board.isComplete
+                    enabled = loadedChallenges != null && board.isComplete
                 ) {
                     Text(stringResource(R.string.all_challenges_done))
                 }

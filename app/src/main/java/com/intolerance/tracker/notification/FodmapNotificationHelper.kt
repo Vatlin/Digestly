@@ -59,6 +59,14 @@ class FodmapNotificationHelper @Inject constructor(
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(
+                // The lock screen shows the title only: the food and portion are health details.
+                NotificationCompat.Builder(context, CHANNEL_CHALLENGE)
+                    .setSmallIcon(R.drawable.ic_notification)
+                    .setContentTitle(context.getString(R.string.notif_challenge_title))
+                    .build()
+            )
             .setAutoCancel(true)
             .setContentIntent(createChallengePendingIntent(challenge.id))
             .build()

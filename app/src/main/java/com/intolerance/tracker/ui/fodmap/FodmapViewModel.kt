@@ -87,7 +87,8 @@ class FodmapViewModel @Inject constructor(
         viewModelScope.launch {
             combine(progress, challenges) { p, challengeList ->
                 val nextDue = ChallengeBoard.from(challengeList).dueDose
-                val currentStep = FodmapStep.valueOf(p.currentStep)
+                val currentStep = runCatching { FodmapStep.valueOf(p.currentStep) }
+                    .getOrDefault(FodmapStep.NOT_STARTED)
                 val daysInStep = fodmapRepository.daysInCurrentStep(p.stepStartedAt)
                 FodmapHubState(
                     currentStep = currentStep,
@@ -131,8 +132,9 @@ class FodmapViewModel @Inject constructor(
         viewModelScope.launch { fodmapRepository.startStep2() }
     }
 
-    fun startStep3() {
-        viewModelScope.launch { fodmapRepository.startStep3() }
+    /** Reports whether Step 3 was actually started, so callers navigate only on success. */
+    fun startStep3(onResult: (Boolean) -> Unit) {
+        viewModelScope.launch { onResult(fodmapRepository.startStep3()) }
     }
 
     fun exitFodmap() {

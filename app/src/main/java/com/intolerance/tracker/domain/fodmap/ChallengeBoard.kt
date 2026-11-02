@@ -74,8 +74,11 @@ class ChallengeBoard private constructor(doses: List<ChallengeSessionEntity>) {
     /** Subgroups nobody has started yet. */
     val untouchedSubgroups: List<String> = subgroups.keys.filter { !isTouched(it) }
 
-    /** Step 2 is complete once every subgroup is finished or stopped: none is open and none is untouched. */
-    val isComplete: Boolean = openSubgroup == null && untouchedSubgroups.isEmpty()
+    /**
+     * Step 2 is complete once every subgroup is finished or stopped: none is open and none is untouched.
+     * An empty board (rows missing or not loaded yet) is never complete.
+     */
+    val isComplete: Boolean = subgroups.isNotEmpty() && openSubgroup == null && untouchedSubgroups.isEmpty()
 
     /**
      * Rough count for the hub: doses still to answer, plus the rest days between the subgroups

@@ -12,7 +12,8 @@ import java.time.ZoneId
  *   morning has passed, the next 08:00 is used instead.
  * - No subgroup is open: the next subgroup is reminded on the fourth morning after the latest answer,
  *   which leaves the three rest days. Before any answer, the reminder is the morning after the step
- *   started. A reminder whose morning has passed is dropped.
+ *   started. If that morning has passed (alarm already fired, phone off, app opened later), the
+ *   next 08:00 is used so the reminder keeps coming until the user answers.
  */
 object ChallengeReminderPlanner {
 
@@ -34,7 +35,7 @@ object ChallengeReminderPlanner {
             val restOver = board.lastAnsweredAt
                 ?.let { morningAfter(it, ChallengeBoard.REST_DAYS + 1, zone) }
                 ?: morningAfter(stepStartedAt ?: now, 1, zone)
-            restOver.takeIf { it > now } ?: return null
+            if (restOver > now) restOver else nextMorning(now, zone)
         }
         return Reminder(due.id, triggerAt)
     }

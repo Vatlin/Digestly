@@ -132,8 +132,7 @@ fun FodmapHubScreen(
                 onStep2 = onStep2,
                 // Finishing Step 2 from the hub also starts Step 3, the same as the Step 2 screen's button.
                 onStep3 = {
-                    viewModel.startStep3()
-                    onStep3()
+                    viewModel.startStep3 { started -> if (started) onStep3() }
                 }
             )
             Column(

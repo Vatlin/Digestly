@@ -118,10 +118,15 @@ class FodmapRepository @Inject constructor(
         notificationScheduler.syncChallengeReminders()
     }
 
-    /** Moves from Step 2 to Step 3 once every subgroup is finished or stopped. Later calls do nothing, so the step timer is kept. */
-    suspend fun startStep3() {
-        if (currentStep() != FodmapStep.STEP2_REINTRODUCTION) return
-        if (!ChallengeBoard.from(fodmapDao.getAllChallengesOrdered()).isComplete) return
+    /**
+     * Moves from Step 2 to Step 3 once every subgroup is finished or stopped. Later calls do nothing,
+     * so the step timer is kept. Returns true when the program is in Step 3 afterwards.
+     */
+    suspend fun startStep3(): Boolean {
+        val step = currentStep()
+        if (step == FodmapStep.STEP3_PERSONALIZATION) return true
+        if (step != FodmapStep.STEP2_REINTRODUCTION) return false
+        if (!ChallengeBoard.from(fodmapDao.getAllChallengesOrdered()).isComplete) return false
         notificationScheduler.cancelChallengeReminders()
         updateProgress {
             it.copy(
@@ -129,6 +134,7 @@ class FodmapRepository @Inject constructor(
                 stepStartedAt = System.currentTimeMillis()
             )
         }
+        return true
     }
 
     /** Keeps every stored subgroup tolerance equal to what the challenge results say. */

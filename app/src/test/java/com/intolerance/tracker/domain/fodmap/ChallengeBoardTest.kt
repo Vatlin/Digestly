@@ -47,6 +47,11 @@ class ChallengeBoardTest {
     private val notTolerated = ChallengeResult.NOT_TOLERATED.stored
 
     @Test
+    fun emptyBoard_isNotComplete() {
+        assertFalse(ChallengeBoard.from(emptyList()).isComplete)
+    }
+
+    @Test
     fun freshBoard_firstDoseOfEverySubgroupIsDueAndNothingIsOpen() {
         val board = ChallengeBoard.from(fresh())
         assertNull(board.openSubgroup)
