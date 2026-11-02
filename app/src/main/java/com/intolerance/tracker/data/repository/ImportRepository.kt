@@ -13,8 +13,10 @@ import com.intolerance.tracker.data.local.entity.FodmapTolerance
 import com.intolerance.tracker.data.local.entity.MealType
 import com.intolerance.tracker.data.local.entity.OutcomeLogMode
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.Reader
 import java.text.SimpleDateFormat
 import java.util.Locale
 import javax.inject.Inject
@@ -35,15 +37,11 @@ class ImportRepository @Inject constructor(
     }
 
     suspend fun importCsv(uri: Uri, replaceExisting: Boolean): ImportResult = withContext(Dispatchers.IO) {
-        val content = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+        val content = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { readCapped(it) }
             ?: throw ImportException(context.getString(R.string.import_err_read_file))
 
-        if (content.length > MAX_IMPORT_CHARS) {
-            throw ImportException(context.getString(R.string.import_err_read_file))
-        }
-
         val parsed = parseCsv(content)
-        if (parsed.meals.isEmpty() && parsed.outcomes.isEmpty()) {
+        if (parsed.meals.isEmpty() && parsed.outcomes.isEmpty() && parsed.fodmapProgress == null) {
             throw ImportException(context.getString(R.string.import_err_no_data))
         }
 
@@ -54,9 +52,12 @@ class ImportRepository @Inject constructor(
         var outcomesImported = 0
         var fodmapImported = false
 
+        // A progress-only file must not wipe the diary it does not contain.
+        val replaceDiary = replaceExisting && (parsed.meals.isNotEmpty() || parsed.outcomes.isNotEmpty())
+
         // One transaction: if anything below throws, the delete of existing data is rolled back too.
         database.withTransaction {
-            if (replaceExisting) {
+            if (replaceDiary) {
                 diaryRepository.deleteAllMeals()
                 diaryRepository.deleteAllOutcomes()
             }
@@ -82,6 +83,7 @@ class ImportRepository @Inject constructor(
                     )
                     mealsImported++
                 }.onFailure { e ->
+                    if (e is CancellationException) throw e
                     warnings.add(context.getString(R.string.import_warn_meal_row, meal.id, e.message ?: context.getString(R.string.import_warn_failed)))
                 }
             }
@@ -98,6 +100,7 @@ class ImportRepository @Inject constructor(
                     )
                     outcomesImported++
                 }.onFailure { e ->
+                    if (e is CancellationException) throw e
                     warnings.add(context.getString(R.string.import_warn_outcome_row, outcome.id, e.message ?: context.getString(R.string.import_warn_failed)))
                 }
             }
@@ -107,12 +110,13 @@ class ImportRepository @Inject constructor(
                     fodmapDao.insertProgress(progress)
                     fodmapImported = true
                 }.onFailure { e ->
+                    if (e is CancellationException) throw e
                     warnings.add(context.getString(R.string.import_warn_progress, e.message ?: context.getString(R.string.import_warn_failed)))
                 }
             }
 
             // Replacing everything with nothing would silently wipe the diary: roll back instead.
-            if (replaceExisting && mealsImported == 0 && outcomesImported == 0) {
+            if (replaceDiary && mealsImported == 0 && outcomesImported == 0) {
                 throw ImportException(context.getString(R.string.import_err_no_data))
             }
         }
@@ -125,6 +129,21 @@ class ImportRepository @Inject constructor(
             fodmapImported = fodmapImported,
             warnings = warnings
         )
+    }
+
+    /** Reads at most [MAX_IMPORT_CHARS] characters; fails instead of buffering an oversized file. */
+    private fun readCapped(reader: Reader): String {
+        val out = StringBuilder()
+        val buffer = CharArray(8192)
+        while (true) {
+            val n = reader.read(buffer)
+            if (n < 0) break
+            out.append(buffer, 0, n)
+            if (out.length > MAX_IMPORT_CHARS) {
+                throw ImportException(context.getString(R.string.import_err_read_file))
+            }
+        }
+        return out.toString()
     }
 
     private suspend fun resolveIngredient(
@@ -250,7 +269,7 @@ class ImportRepository @Inject constructor(
             warnings.add(context.getString(R.string.import_warn_outcome_bad_time, id))
             return null
         }
-        val gasLevel = map["gas"]?.toIntOrNull()
+        val gasLevel = map["gas"]?.toIntOrNull()?.takeIf { it >= 1 }
         val bristolType = map["bristol"]?.toIntOrNull()?.takeIf { it in 1..7 }
         val logMode = runCatching {
             OutcomeLogMode.valueOf(map["mode"].orEmpty().ifBlank { OutcomeLogMode.COMBINED.name })

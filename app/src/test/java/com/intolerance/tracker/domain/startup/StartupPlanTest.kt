@@ -10,8 +10,6 @@ class StartupPlanTest {
     @Test
     fun calculateStartupPlan_whenVersionsLow_and_remindersEnabled() {
         val plan = calculateStartupPlan(
-            mealsClearVersion = 0,
-            requiredMealsClearVersion = 2,
             gasScaleVersion = 0,
             requiredGasScaleVersion = 1,
             dailyRemindersEnabled = true,
@@ -19,7 +17,6 @@ class StartupPlanTest {
             dailyReminderMinute = 30
         )
 
-        assertTrue(plan.shouldClearMeals)
         assertTrue(plan.shouldMigrateGasScale)
         assertEquals(RemindersPlanAction.Schedule, plan.remindersPlan.action)
         assertEquals(8, plan.remindersPlan.hour)
@@ -29,8 +26,6 @@ class StartupPlanTest {
     @Test
     fun calculateStartupPlan_whenRemindersDisabled() {
         val plan = calculateStartupPlan(
-            mealsClearVersion = 2,
-            requiredMealsClearVersion = 2,
             gasScaleVersion = 1,
             requiredGasScaleVersion = 1,
             dailyRemindersEnabled = false,
@@ -38,7 +33,6 @@ class StartupPlanTest {
             dailyReminderMinute = 0
         )
 
-        assertFalse(plan.shouldClearMeals)
         assertFalse(plan.shouldMigrateGasScale)
         assertEquals(RemindersPlanAction.Cancel, plan.remindersPlan.action)
         assertEquals(0, plan.remindersPlan.hour)

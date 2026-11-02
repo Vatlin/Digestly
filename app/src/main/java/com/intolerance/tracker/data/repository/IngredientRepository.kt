@@ -1,6 +1,7 @@
 package com.intolerance.tracker.data.repository
 
 import android.content.Context
+import android.util.Log
 import androidx.room.withTransaction
 import com.intolerance.tracker.data.local.AppDatabase
 import com.intolerance.tracker.data.local.dao.IngredientDao
@@ -38,18 +39,18 @@ class IngredientRepository @Inject constructor(
 
         // v6 was orphan-link repair only (same asset generation). Newer bumps replace bundled rows.
         if (storedVersion == 6 && INGREDIENT_SEED_VERSION == 6) {
-            recoverOrphanLinksFromV5Order()
+            database.withTransaction { recoverOrphanLinksFromV5Order() }
             settingsRepository.setIngredientSeedVersion(INGREDIENT_SEED_VERSION)
             return@withContext
         }
 
-        if (storedVersion == 6) {
-            recoverOrphanLinksFromV5Order()
-        }
-
+        // Both assets are read before any write: a broken asset must abort the reseed, not drop links.
         val bundled = loadBundledEntities()
-        val aliasMap = loadExternalIdAliases()
+        val aliasAsset = loadExternalIdAliases()
         database.withTransaction {
+            if (storedVersion == 6) {
+                recoverOrphanLinksFromV5Order()
+            }
             mealDao.deleteOrphanMealIngredients()
             val existing = ingredientDao.observeAll().first()
             val oldIdToExternal = existing.associate { it.id to it.externalId }
@@ -65,7 +66,7 @@ class IngredientRepository @Inject constructor(
             }
             val newExternalToId = ingredientDao.observeAll().first()
                 .associate { it.externalId to it.id }
-            remapMealIngredientIds(oldIdToExternal, newExternalToId, aliasMap)
+            remapMealIngredientIds(oldIdToExternal, newExternalToId, aliasAsset.aliases, aliasAsset.intentionalDrops)
         }
 
         settingsRepository.setIngredientSeedVersion(INGREDIENT_SEED_VERSION)
@@ -92,19 +93,22 @@ class IngredientRepository @Inject constructor(
         }
         val newExternalToId = ingredientDao.observeAll().first()
             .associate { it.externalId to it.id }
-        remapMealIngredientIds(oldIdToExternal, newExternalToId, emptyMap())
+        remapMealIngredientIds(oldIdToExternal, newExternalToId, emptyMap(), emptySet())
     }
 
     private suspend fun remapMealIngredientIds(
         oldIdToExternal: Map<Long, String>,
         newExternalToId: Map<String, Long>,
-        externalAliases: Map<String, String>
+        externalAliases: Map<String, String>,
+        intentionalDrops: Set<String>
     ) {
         if (oldIdToExternal.isEmpty()) return
         for ((oldId, externalId) in oldIdToExternal) {
             val resolvedExternal = resolveExternalId(externalId, newExternalToId, externalAliases)
             val newId = resolvedExternal?.let { newExternalToId[it] }
             if (newId == null) {
+                val reason = if (externalId in intentionalDrops) "retired" else "UNMAPPED"
+                Log.w(TAG, "Dropping meal links for $reason ingredient '$externalId'")
                 mealDao.deleteMealIngredientsByIngredientId(oldId)
                 continue
             }
@@ -138,22 +142,25 @@ class IngredientRepository @Inject constructor(
         return null
     }
 
-    private fun loadExternalIdAliases(): Map<String, String> = try {
+    private class AliasAsset(val aliases: Map<String, String>, val intentionalDrops: Set<String>)
+
+    /** Throws when the asset is missing or malformed so the reseed aborts before touching data. */
+    private fun loadExternalIdAliases(): AliasAsset {
         val json = context.assets.open(V11_ALIAS_ASSET).bufferedReader().use { it.readText() }
         val root = JSONObject(json)
-        val aliases = root.optJSONObject("aliases") ?: return emptyMap()
+        val aliases = root.getJSONObject("aliases")
         val out = mutableMapOf<String, String>()
         val keys = aliases.keys()
         while (keys.hasNext()) {
             val key = keys.next()
-            val value = aliases.optString(key).trim()
+            val value = aliases.getString(key).trim()
             if (value.isNotEmpty()) {
                 out[key.trim()] = value
             }
         }
-        out
-    } catch (_: Exception) {
-        emptyMap()
+        val drops = root.optJSONArray("intentionalDrops")
+        val dropped = (0 until (drops?.length() ?: 0)).map { drops!!.getString(it) }.toSet()
+        return AliasAsset(out, dropped)
     }
 
     suspend fun search(query: String, limit: Int = 50): List<IngredientEntity> {
@@ -275,6 +282,7 @@ class IngredientRepository @Inject constructor(
     )
 
     private companion object {
+        const val TAG = "IngredientRepository"
         const val INGREDIENT_SEED_VERSION = 20
         const val V5_ID_ORDER_ASSET = "migrations/ingredient_id_order_v5.json"
         // Hand-maintained. AliasAssetTest fails if a target id does not exist in ingredients.json.

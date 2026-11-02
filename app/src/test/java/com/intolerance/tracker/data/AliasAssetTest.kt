@@ -28,6 +28,39 @@ class AliasAssetTest {
     }
 
     @Test
+    fun intentionalDropsAreNotAliasedAndNotCurrentIds() {
+        val ids = ingredientIds("src/main/assets/ingredients.json")
+        val root = JSONObject(
+            File("src/main/assets/migrations/ingredient_external_id_aliases_v11.json").readText()
+        )
+        val aliases = root.getJSONObject("aliases")
+        val drops = root.getJSONArray("intentionalDrops")
+        val bad = (0 until drops.length()).map { drops.getString(it) }
+            .filter { it in ids || aliases.has(it) }
+        assertTrue("Intentional drops that now exist or are aliased: $bad", bad.isEmpty())
+    }
+
+    @Test
+    fun everyReleasedIdResolvesOrIsAnIntentionalDrop() {
+        val current = ingredientIds("src/main/assets/ingredients.json")
+        val root = JSONObject(
+            File("src/main/assets/migrations/ingredient_external_id_aliases_v11.json").readText()
+        )
+        val aliases = root.getJSONObject("aliases")
+        val drops = root.getJSONArray("intentionalDrops")
+        val allowed = (0 until drops.length()).map { drops.getString(it) }.toSet()
+        val released = releasedIdsSnapshot()
+        val orphaned = released.filter { it !in current && !aliases.has(it) && it !in allowed }
+        assertTrue("Released ids with no alias and not allow-listed: $orphaned", orphaned.isEmpty())
+    }
+
+    /** Ids shipped in v1.0.1-1.0.3 (commit 6086e21 asset), kept in src/test/resources. */
+    private fun releasedIdsSnapshot(): Set<String> {
+        val array = JSONArray(File("src/test/resources/released_ingredient_ids.json").readText())
+        return (0 until array.length()).map { array.getString(it) }.toSet()
+    }
+
+    @Test
     fun englishAndFrenchHaveSameIngredientIds() {
         val en = ingredientIds("src/main/assets/ingredients.json")
         val fr = ingredientIds("src/main/assets/locales/fr/ingredients.json")

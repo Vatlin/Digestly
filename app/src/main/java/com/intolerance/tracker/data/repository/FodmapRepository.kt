@@ -1,6 +1,8 @@
 package com.intolerance.tracker.data.repository
 
 import android.content.Context
+import androidx.room.withTransaction
+import com.intolerance.tracker.data.local.AppDatabase
 import com.intolerance.tracker.data.local.dao.FodmapDao
 import com.intolerance.tracker.domain.model.GasSeverity
 import com.intolerance.tracker.data.local.entity.ChallengeSessionEntity
@@ -31,7 +33,8 @@ class FodmapRepository @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val fodmapDao: FodmapDao,
     private val notificationScheduler: FodmapNotificationScheduler,
-    private val settingsRepository: SettingsRepository
+    private val settingsRepository: SettingsRepository,
+    private val database: AppDatabase
 ) {
     private var cachedChallenges: List<ChallengeAsset>? = null
     private var cachedEducation: List<Pair<String, String>>? = null
@@ -102,13 +105,15 @@ class FodmapRepository @Inject constructor(
         notificationScheduler.cancelPhaseReminders()
         // Reminders are read from the rows, so they are cleared before the rows are replaced.
         notificationScheduler.cancelChallengeReminders()
-        fodmapDao.deleteAllChallenges()
-        fodmapDao.insertChallenges(buildChallengeRows(baseTime = System.currentTimeMillis()))
-        updateProgress {
-            it.copy(
-                currentStep = FodmapStep.STEP2_REINTRODUCTION.name,
-                stepStartedAt = System.currentTimeMillis()
-            )
+        database.withTransaction {
+            fodmapDao.deleteAllChallenges()
+            fodmapDao.insertChallenges(buildChallengeRows(baseTime = System.currentTimeMillis()))
+            updateProgress {
+                it.copy(
+                    currentStep = FodmapStep.STEP2_REINTRODUCTION.name,
+                    stepStartedAt = System.currentTimeMillis()
+                )
+            }
         }
         notificationScheduler.syncChallengeReminders()
     }
@@ -163,26 +168,29 @@ class FodmapRepository @Inject constructor(
      */
     private suspend fun updateChallengeResult(challengeId: Long, result: ChallengeResult?) {
         if (currentStep() != FodmapStep.STEP2_REINTRODUCTION) return
-        val rows = fodmapDao.getAllChallengesOrdered()
-        val board = ChallengeBoard.from(rows)
-        val allowed = if (result == null) {
-            board.canReset(challengeId)
-        } else {
-            board.stateOf(challengeId) == DoseState.DUE
-        }
-        if (!allowed) return
-        val challenge = rows.firstOrNull { it.id == challengeId } ?: return
-        fodmapDao.updateChallenge(
-            challenge.copy(
-                status = result?.stored ?: ChallengeResult.UNANSWERED,
-                completedAt = result?.let { System.currentTimeMillis() },
-                gasLevel = null,
-                bristolType = null,
-                symptomNotes = ""
+        val changed = database.withTransaction {
+            val rows = fodmapDao.getAllChallengesOrdered()
+            val board = ChallengeBoard.from(rows)
+            val allowed = if (result == null) {
+                board.canReset(challengeId)
+            } else {
+                board.stateOf(challengeId) == DoseState.DUE
+            }
+            if (!allowed) return@withTransaction false
+            val challenge = rows.firstOrNull { it.id == challengeId } ?: return@withTransaction false
+            fodmapDao.updateChallenge(
+                challenge.copy(
+                    status = result?.stored ?: ChallengeResult.UNANSWERED,
+                    completedAt = result?.let { System.currentTimeMillis() },
+                    gasLevel = null,
+                    bristolType = null,
+                    symptomNotes = ""
+                )
             )
-        )
-        syncTolerancesFromChallenges()
-        notificationScheduler.syncChallengeReminders()
+            syncTolerancesFromChallenges()
+            true
+        }
+        if (changed) notificationScheduler.syncChallengeReminders()
     }
 
     /**

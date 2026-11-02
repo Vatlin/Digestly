@@ -36,26 +36,18 @@ class StartupInitializer @Inject constructor(
             fodmapRepository.refreshChallengeLocale()
             fodmapRepository.normalizeChallengeLayout()
 
-            val mealsClearVersion = settingsRepository.getMealsClearVersion()
             val gasScaleVersion = settingsRepository.getGasScaleVersion()
             val dailyRemindersEnabled = settingsRepository.dailyRemindersEnabled.first()
             val dailyReminderHour = settingsRepository.dailyReminderHour.first()
             val dailyReminderMinute = settingsRepository.dailyReminderMinute.first()
 
             val plan = calculateStartupPlan(
-                mealsClearVersion = mealsClearVersion,
-                requiredMealsClearVersion = SettingsRepository.REQUIRED_MEALS_CLEAR_VERSION,
                 gasScaleVersion = gasScaleVersion,
                 requiredGasScaleVersion = SettingsRepository.REQUIRED_GAS_SCALE_VERSION,
                 dailyRemindersEnabled = dailyRemindersEnabled,
                 dailyReminderHour = dailyReminderHour,
                 dailyReminderMinute = dailyReminderMinute
             )
-
-            if (plan.shouldClearMeals) {
-                diaryRepository.deleteAllMeals()
-                settingsRepository.setMealsClearVersion(SettingsRepository.REQUIRED_MEALS_CLEAR_VERSION)
-            }
 
             if (plan.shouldMigrateGasScale) {
                 diaryRepository.migrateGasScaleIfNeeded()

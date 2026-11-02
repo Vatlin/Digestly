@@ -2,9 +2,11 @@ package com.intolerance.tracker.data.preferences
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -20,7 +22,10 @@ import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "settings",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
+)
 
 enum class DateRangeFilter {
     ALL, THREE_MONTHS, SIX_MONTHS, TWELVE_MONTHS;
@@ -71,8 +76,6 @@ class SettingsRepository @Inject constructor(
         val diaryLoggingTipShown = booleanPreferencesKey("diary_logging_tip_shown")
         val lastAnalysisUpdate = longPreferencesKey("last_analysis_update")
         val ingredientSeedVersion = intPreferencesKey("ingredient_seed_version")
-        val mealsClearVersion = intPreferencesKey("meals_clear_version")
-        val mealsWipedV1Legacy = booleanPreferencesKey("meals_wiped_v1")
         val themeMode = stringPreferencesKey("theme_mode")
         val appLanguage = stringPreferencesKey("app_language")
         val dailyRemindersEnabled = booleanPreferencesKey("daily_reminders_enabled")
@@ -86,7 +89,6 @@ class SettingsRepository @Inject constructor(
     }
 
     companion object {
-        const val REQUIRED_MEALS_CLEAR_VERSION = 2
         const val REQUIRED_GAS_SCALE_VERSION = 1
         const val DEFAULT_DAILY_REMINDER_HOUR = 20
         const val DEFAULT_DAILY_REMINDER_MINUTE = 0
@@ -291,20 +293,6 @@ class SettingsRepository @Inject constructor(
 
     suspend fun setIngredientSeedVersion(version: Int) {
         context.dataStore.edit { it[Keys.ingredientSeedVersion] = version }
-    }
-
-    suspend fun getMealsClearVersion(): Int =
-        context.dataStore.data.map { prefs ->
-            val clearVersion = prefs[Keys.mealsClearVersion]
-            when {
-                clearVersion != null -> clearVersion
-                prefs[Keys.mealsWipedV1Legacy] == true -> 1
-                else -> 0
-            }
-        }.first()
-
-    suspend fun setMealsClearVersion(version: Int) {
-        context.dataStore.edit { it[Keys.mealsClearVersion] = version }
     }
 
     suspend fun getGasScaleVersion(): Int =

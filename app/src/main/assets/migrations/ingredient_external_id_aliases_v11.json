@@ -27,5 +27,12 @@
     "millet_puffed_millet": "millet",
     "tomatoes": "tomato",
     "white_peaches": "peach"
-  }
+  },
+  "intentionalDrops": [
+    "nutritional_yeast",
+    "stevia",
+    "psyllium_husk",
+    "couscous_gluten_free",
+    "cream"
+  ]
 }

@@ -37,7 +37,7 @@ class ExportRepository @Inject constructor(
 
     suspend fun exportCsv(): CsvExportResult = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-        dir.listFiles()?.forEach { it.delete() }
+        clearOldExports(dir)
         val file = File(dir, "fodmap_guide_${System.currentTimeMillis()}.csv")
         val meals = mealDao.getMealsInRange(0, Long.MAX_VALUE)
         val outcomes = outcomeDao.getInRange(0, Long.MAX_VALUE)
@@ -125,69 +125,89 @@ class ExportRepository @Inject constructor(
         )
     }
 
+    /** Removes stale exports only, so a file that is still being shared is not deleted underneath its recipient. */
+    private fun clearOldExports(dir: File) {
+        val cutoff = System.currentTimeMillis() - EXPORT_RETENTION_MS
+        dir.listFiles()?.forEach { if (it.lastModified() < cutoff) it.delete() }
+    }
+
     suspend fun exportPdf(): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-        dir.listFiles()?.forEach { it.delete() }
+        clearOldExports(dir)
         val file = File(dir, "fodmap_guide_${System.currentTimeMillis()}.pdf")
         val gasSuspects = analysisRepository.runAnalysis(OutcomeAnalysisType.GAS).take(10)
         val bristolSuspects = analysisRepository.runAnalysis(OutcomeAnalysisType.BRISTOL).take(10)
         val progress = fodmapDao.getProgress()
 
         val document = PdfDocument()
-        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-        var page = document.startPage(pageInfo)
-        var canvas = page.canvas
-        var y = 40f
+        try {
+            val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+            var page = document.startPage(pageInfo)
+            var canvas = page.canvas
+            var y = 40f
 
-        val titlePaint = Paint().apply {
-            textSize = 18f
-            isFakeBoldText = true
-        }
-        val bodyPaint = Paint().apply { textSize = 11f }
-        val smallPaint = Paint().apply {
-            textSize = 9f
-            color = 0xFF666666.toInt()
-        }
-
-        fun newLine(text: String, paint: Paint = bodyPaint, lineHeight: Float = 16f) {
-            if (y > 800f) {
-                document.finishPage(page)
-                val newPageInfo = PdfDocument.PageInfo.Builder(595, 842, document.pages.size + 1).create()
-                page = document.startPage(newPageInfo)
-                canvas = page.canvas
-                y = 40f
+            val titlePaint = Paint().apply {
+                textSize = 18f
+                isFakeBoldText = true
             }
-            canvas.drawText(text, 40f, y, paint)
-            y += lineHeight
+            val bodyPaint = Paint().apply { textSize = 11f }
+            val smallPaint = Paint().apply {
+                textSize = 9f
+                color = 0xFF666666.toInt()
+            }
+
+            fun newLine(text: String, paint: Paint = bodyPaint, lineHeight: Float = 16f) {
+                var start = 0
+                do {
+                    if (y > 800f) {
+                        document.finishPage(page)
+                        val newPageInfo = PdfDocument.PageInfo.Builder(595, 842, document.pages.size + 1).create()
+                        page = document.startPage(newPageInfo)
+                        canvas = page.canvas
+                        y = 40f
+                    }
+                    var end = start + paint.breakText(text, start, text.length, true, PDF_TEXT_WIDTH, null)
+                    if (end <= start) end = text.length
+                    if (end < text.length) {
+                        val space = text.lastIndexOf(' ', end)
+                        if (space > start) end = space
+                    }
+                    canvas.drawText(text.substring(start, end), 40f, y, paint)
+                    y += lineHeight
+                    start = end
+                    while (start < text.length && text[start] == ' ') start++
+                } while (start < text.length)
+            }
+
+            newLine(context.getString(R.string.export_pdf_title), titlePaint, 24f)
+            newLine(
+                context.getString(R.string.export_generated, dateFormat.format(Date())),
+                smallPaint
+            )
+            y += 8f
+
+            val phaseLabel = progress?.currentStep?.let(::fodmapStepLabel)
+                ?: context.getString(R.string.export_not_started)
+            newLine(context.getString(R.string.export_fodmap_phase, phaseLabel), bodyPaint)
+            y += 12f
+
+            newLine(context.getString(R.string.export_top_gas), titlePaint, 20f)
+            writeSuspects(gasSuspects, ::newLine)
+            y += 12f
+
+            newLine(context.getString(R.string.export_top_bristol), titlePaint, 20f)
+            writeSuspects(bristolSuspects, ::newLine)
+            y += 20f
+
+            newLine(context.getString(R.string.export_disclaimer_1), smallPaint)
+            newLine(context.getString(R.string.export_disclaimer_2), smallPaint)
+            newLine(context.getString(R.string.export_disclaimer_3), smallPaint)
+
+            document.finishPage(page)
+            file.outputStream().use { document.writeTo(it) }
+        } finally {
+            document.close()
         }
-
-        newLine(context.getString(R.string.export_pdf_title), titlePaint, 24f)
-        newLine(
-            context.getString(R.string.export_generated, dateFormat.format(Date())),
-            smallPaint
-        )
-        y += 8f
-
-        val phaseLabel = progress?.currentStep?.let(::fodmapStepLabel)
-            ?: context.getString(R.string.export_not_started)
-        newLine(context.getString(R.string.export_fodmap_phase, phaseLabel), bodyPaint)
-        y += 12f
-
-        newLine(context.getString(R.string.export_top_gas), titlePaint, 20f)
-        writeSuspects(gasSuspects, ::newLine)
-        y += 12f
-
-        newLine(context.getString(R.string.export_top_bristol), titlePaint, 20f)
-        writeSuspects(bristolSuspects, ::newLine)
-        y += 20f
-
-        newLine(context.getString(R.string.export_disclaimer_1), smallPaint)
-        newLine(context.getString(R.string.export_disclaimer_2), smallPaint)
-        newLine(context.getString(R.string.export_disclaimer_3), smallPaint)
-
-        document.finishPage(page)
-        file.outputStream().use { document.writeTo(it) }
-        document.close()
         file
     }
 
@@ -234,5 +254,10 @@ class ExportRepository @Inject constructor(
         EvidenceLevel.EARLY -> context.getString(R.string.evidence_early)
         EvidenceLevel.INSUFFICIENT -> context.getString(R.string.evidence_insufficient)
         EvidenceLevel.NO_LINK -> context.getString(R.string.evidence_no_link)
+    }
+
+    private companion object {
+        const val PDF_TEXT_WIDTH = 515f
+        const val EXPORT_RETENTION_MS = 60 * 60 * 1000L
     }
 }

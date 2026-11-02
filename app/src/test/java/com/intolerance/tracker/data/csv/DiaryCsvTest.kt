@@ -199,4 +199,12 @@ class DiaryCsvTest {
         assertEquals("=SUM(A1)", DiaryCsvFormat.unguardFormula(DiaryCsvFormat.guardFormula("=SUM(A1)")))
         assertEquals("hello", DiaryCsvFormat.guardFormula("hello"))
     }
+
+    @Test
+    fun guardFormula_preservesUserTypedLeadingQuote() {
+        for (value in listOf("'=x", "''+1", "'@a", "'hello", "'", "\t=x", "plain")) {
+            assertEquals(value, DiaryCsvFormat.unguardFormula(DiaryCsvFormat.guardFormula(value)))
+        }
+        assertEquals("''=x", DiaryCsvFormat.guardFormula("'=x"))
+    }
 }

@@ -12,21 +12,17 @@ data class RemindersPlan(
 )
 
 data class StartupPlan(
-    val shouldClearMeals: Boolean,
     val shouldMigrateGasScale: Boolean,
     val remindersPlan: RemindersPlan
 )
 
 fun calculateStartupPlan(
-    mealsClearVersion: Int,
-    requiredMealsClearVersion: Int,
     gasScaleVersion: Int,
     requiredGasScaleVersion: Int,
     dailyRemindersEnabled: Boolean,
     dailyReminderHour: Int,
     dailyReminderMinute: Int
 ): StartupPlan = StartupPlan(
-    shouldClearMeals = mealsClearVersion < requiredMealsClearVersion,
     shouldMigrateGasScale = gasScaleVersion < requiredGasScaleVersion,
     remindersPlan = if (dailyRemindersEnabled) {
         RemindersPlan(

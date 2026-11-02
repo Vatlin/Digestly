@@ -1,6 +1,7 @@
 package com.intolerance.tracker.data.local.entity
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 enum class MealType {
@@ -26,7 +27,8 @@ data class MealEventEntity(
 
 @Entity(
     tableName = "meal_ingredients",
-    primaryKeys = ["mealId", "ingredientId"]
+    primaryKeys = ["mealId", "ingredientId"],
+    indices = [Index(value = ["ingredientId"])]
 )
 data class MealIngredientEntity(
     val mealId: Long,

@@ -24,7 +24,7 @@ import com.intolerance.tracker.data.local.entity.OutcomeEventEntity
         FodmapProgressEntity::class,
         ChallengeSessionEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -47,6 +47,35 @@ abstract class AppDatabase : RoomDatabase() {
                 )
                 db.execSQL(
                     "ALTER TABLE ingredients ADD COLUMN classificationsJson TEXT NOT NULL DEFAULT ''"
+                )
+            }
+        }
+
+        /** Dedupes `ingredients.externalId` (keeping the lowest id), then enforces uniqueness. */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                val duplicateIds =
+                    "SELECT id FROM ingredients WHERE id NOT IN (SELECT MIN(id) FROM ingredients GROUP BY externalId)"
+                db.execSQL(
+                    "UPDATE ingredients SET isFavorite = 1 WHERE id IN " +
+                        "(SELECT MIN(id) FROM ingredients GROUP BY externalId) " +
+                        "AND externalId IN (SELECT externalId FROM ingredients WHERE isFavorite = 1)"
+                )
+                db.execSQL(
+                    "UPDATE OR IGNORE meal_ingredients SET ingredientId = (" +
+                        "SELECT MIN(k.id) FROM ingredients k WHERE k.externalId = " +
+                        "(SELECT d.externalId FROM ingredients d WHERE d.id = meal_ingredients.ingredientId)) " +
+                        "WHERE ingredientId IN ($duplicateIds)"
+                )
+                db.execSQL("DELETE FROM meal_ingredients WHERE ingredientId IN ($duplicateIds)")
+                db.execSQL("DELETE FROM ingredients WHERE id IN ($duplicateIds)")
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_ingredients_externalId` " +
+                        "ON `ingredients` (`externalId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_meal_ingredients_ingredientId` " +
+                        "ON `meal_ingredients` (`ingredientId`)"
                 )
             }
         }

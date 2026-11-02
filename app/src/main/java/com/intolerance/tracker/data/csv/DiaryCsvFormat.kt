@@ -131,13 +131,23 @@ object DiaryCsvFormat {
         return records
     }
 
-    /** Prefixes a quote so spreadsheet apps do not run a leading = + - @ as a formula. */
-    fun guardFormula(value: String): String =
-        if (value.isNotEmpty() && value[0] in "=+-@") "'$value" else value
+    private const val FORMULA_TRIGGERS = "=+-@\t\r"
+
+    /**
+     * Prefixes a quote so spreadsheet apps do not run a leading = + - @ (or tab/CR) as a formula.
+     * A user-typed leading quote before such a character is guarded too, so [unguardFormula] only
+     * ever removes the quote this function added.
+     */
+    fun guardFormula(value: String): String = when {
+        value.isEmpty() -> value
+        value[0] in FORMULA_TRIGGERS -> "'$value"
+        value[0] == '\'' && value.length > 1 && value[1] in "'$FORMULA_TRIGGERS" -> "'$value"
+        else -> value
+    }
 
     /** Reverses [guardFormula] on import. */
     fun unguardFormula(value: String): String =
-        if (value.length > 1 && value[0] == '\'' && value[1] in "=+-@") value.substring(1) else value
+        if (value.length > 1 && value[0] == '\'' && value[1] in "'$FORMULA_TRIGGERS") value.substring(1) else value
 
     data class IngredientEntry(
         val externalId: String = "",

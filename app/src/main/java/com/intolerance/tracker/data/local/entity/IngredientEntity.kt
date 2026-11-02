@@ -1,9 +1,13 @@
 package com.intolerance.tracker.data.local.entity
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "ingredients")
+@Entity(
+    tableName = "ingredients",
+    indices = [Index(value = ["externalId"], unique = true)]
+)
 data class IngredientEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val externalId: String,
