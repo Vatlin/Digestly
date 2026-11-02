@@ -1,0 +1,242 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:AnalysisContext.kt$rateWithout == null || lift == null || withTotal &lt; CorrelationEngine.MIN_GROUP_MEALS || withoutTotal &lt; CorrelationEngine.MIN_GROUP_MEALS</ID>
+    <ID>ComplexCondition:FodmapBootReceiver.kt$FodmapBootReceiver$intent.action != Intent.ACTION_BOOT_COMPLETED &amp;&amp; intent.action != Intent.ACTION_MY_PACKAGE_REPLACED &amp;&amp; intent.action != Intent.ACTION_TIMEZONE_CHANGED &amp;&amp; intent.action != Intent.ACTION_TIME_CHANGED</ID>
+    <ID>CyclomaticComplexMethod:BristolStoolChart.kt$@Composable fun BristolTypeIcon( type: Int, modifier: Modifier = Modifier, tint: Color? = null )</ID>
+    <ID>CyclomaticComplexMethod:ExportRepository.kt$ExportRepository$suspend fun exportPdf(): File</ID>
+    <ID>CyclomaticComplexMethod:FodmapHubParts.kt$@Composable internal fun FodmapStepper( state: FodmapHubState, onStep1: () -&gt; Unit, onStep2: () -&gt; Unit, onStep3: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>CyclomaticComplexMethod:FodmapStep2Screen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapStep2Screen( onProceedStep3: () -&gt; Unit, onBack: () -&gt; Unit, deepLinkChallengeId: Long? = null, viewModel: FodmapViewModel = hiltViewModel() )</ID>
+    <ID>CyclomaticComplexMethod:ImportRepository.kt$ImportRepository$suspend fun importCsv(uri: Uri, replaceExisting: Boolean): ImportResult</ID>
+    <ID>CyclomaticComplexMethod:UiCrossFeatureImportTest.kt$UiCrossFeatureImportTest$@Test fun ui_feature_files_doNotImportOtherUiFeatures()</ID>
+    <ID>FunctionNaming:AddChooserScreen.kt$@Composable private fun EventCard( title: String, containerColor: androidx.compose.ui.graphics.Color, contentColor: androidx.compose.ui.graphics.Color, onClick: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:AddChooserScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AddChooserScreen( onLogMeal: () -&gt; Unit, onLogOutcome: () -&gt; Unit, onBack: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:AddCustomIngredientScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AddCustomIngredientScreen( onDone: () -&gt; Unit, onBack: () -&gt; Unit, viewModel: AddCustomIngredientViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:AnalysisBandSettingsSection.kt$@Composable fun AnalysisBandSettingsSection( gasMinHours: Int, gasMaxHours: Int, bristolBands: Array&lt;TimeBand&gt;, onGasMinChange: (Int) -&gt; Unit, onGasMaxChange: (Int) -&gt; Unit, onBristolMinChange: (Int, Int) -&gt; Unit, onBristolMaxChange: (Int, Int) -&gt; Unit, onResetClick: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:AnalysisBandSettingsSection.kt$@Composable private fun BristolTypeBandRow( type: Int, minHours: Int, maxHours: Int, onMinChange: (Int) -&gt; Unit, onMaxChange: (Int) -&gt; Unit )</ID>
+    <ID>FunctionNaming:AnalysisComponents.kt$@Composable fun ChartLegendItem(color: Color, text: String, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:AnalysisComponents.kt$@Composable fun EvidenceChip(level: EvidenceLevel, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:AnalysisComponents.kt$@Composable fun RateBar( label: String, detail: String, rate: Double, color: Color, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:AnalysisComponents.kt$@Composable fun WithWithoutBars( withLabel: String, withDetail: String, withRate: Double, withoutLabel: String, withoutDetail: String, withoutRate: Double?, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:AnalysisDetailCards.kt$@Composable internal fun ExposureTrendCard( content: AnalysisDetailContent, onRangeChange: (TrendRange) -&gt; Unit )</ID>
+    <ID>FunctionNaming:AnalysisDetailCards.kt$@Composable internal fun OnsetCard(content: AnalysisDetailContent)</ID>
+    <ID>FunctionNaming:AnalysisDetailCards.kt$@Composable internal fun VerdictCard(content: AnalysisDetailContent)</ID>
+    <ID>FunctionNaming:AnalysisDetailScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AnalysisDetailScreen( ingredientId: Long, outcomeType: OutcomeAnalysisType, onBack: () -&gt; Unit, viewModel: AnalysisDetailViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:AnalysisDetailsCard.kt$@Composable internal fun DetailsCard(content: AnalysisDetailContent)</ID>
+    <ID>FunctionNaming:AnalysisDetailsCard.kt$@Composable private fun SummaryRow(label: String, value: String)</ID>
+    <ID>FunctionNaming:AnalysisGroupListSection.kt$fun LazyListScope.AnalysisGroupListSection(groups: List&lt;GroupSuspectResult&gt;)</ID>
+    <ID>FunctionNaming:AnalysisIntensityTrendCard.kt$@Composable fun AnalysisIntensityTrendCard( outcomeType: OutcomeAnalysisType, symptomTrend: List&lt;TrendPoint&gt;, window: TrendWindow, onWindowChange: (TrendWindow) -&gt; Unit, dataState: UiState&lt;*&gt; )</ID>
+    <ID>FunctionNaming:AnalysisListParts.kt$@Composable internal fun AnalysisFilters( sortMode: SortMode, onSortChange: (SortMode) -&gt; Unit, query: String, onQueryChange: (String) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:AnalysisListParts.kt$@Composable internal fun SuspectCard( rank: Int?, suspect: SuspectResult, onClick: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:AnalysisPairListSection.kt$@Composable private fun AnalysisPairListItem( index: Int, pair: PairSuspectResult )</ID>
+    <ID>FunctionNaming:AnalysisPairListSection.kt$fun LazyListScope.AnalysisPairListSection(pairSuspects: List&lt;PairSuspectResult&gt;)</ID>
+    <ID>FunctionNaming:AnalysisScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AnalysisScreen( onSuspectClick: (Long, OutcomeAnalysisType) -&gt; Unit, viewModel: AnalysisViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:AnalysisSharedUi.kt$@Composable fun ExposureComparison( name: String, stats: ExposureStats, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:AnalysisSharedUi.kt$@Composable private fun NeedsMoreHint(text: String)</ID>
+    <ID>FunctionNaming:AnalysisSharedUi.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HowItWorksSheet(onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:AppBottomBar.kt$@Composable fun AppBottomBar( currentRoute: String?, onNavigate: (String) -&gt; Unit )</ID>
+    <ID>FunctionNaming:AppControls.kt$@Composable fun AppButton( onClick: () -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, accent: Color = MaterialTheme.colorScheme.primary, content: @Composable RowScope.() -&gt; Unit )</ID>
+    <ID>FunctionNaming:AppControls.kt$@Composable fun AppFilterChip( selected: Boolean, onClick: () -&gt; Unit, label: @Composable () -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, leadingIcon: (@Composable () -&gt; Unit)? = null, trailingIcon: (@Composable () -&gt; Unit)? = null, accent: Color = MaterialTheme.colorScheme.primary )</ID>
+    <ID>FunctionNaming:AppControls.kt$@Composable fun AppSaveButton( text: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true )</ID>
+    <ID>FunctionNaming:AppLocaleHost.kt$@Composable fun AppLocaleHost( viewModel: LocaleViewModel = hiltViewModel(), content: @Composable () -&gt; Unit )</ID>
+    <ID>FunctionNaming:AppLocaleHost.kt$@Composable fun AppLocaleProvider( language: AppLanguage, content: @Composable () -&gt; Unit )</ID>
+    <ID>FunctionNaming:AppNavHost.kt$@Composable fun AppNavHost( navController: NavHostController, modifier: Modifier, onAddClick: (String) -&gt; Unit, step2DeepLinkChallengeId: Long?, )</ID>
+    <ID>FunctionNaming:AppRoot.kt$@Composable fun FodmapGuideAppRoot( deepLink: DeepLink? = null, onDeepLinkConsumed: () -&gt; Unit = {}, startupViewModel: StartupViewModel = hiltViewModel(), navigationViewModel: AppNavigationViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:AppTimePickerDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppTimePickerDialog( title: String, initialHour: Int, initialMinute: Int, onDismiss: () -&gt; Unit, onConfirm: (hour: Int, minute: Int) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:AppTopBar.kt$@Composable fun AppTopBar( title: String, primaryStyle: Boolean = false, navigationIcon: @Composable (() -&gt; Unit)? = null, actions: @Composable RowScope.() -&gt; Unit = {} )</ID>
+    <ID>FunctionNaming:AppTopBar.kt$@Composable fun AppTopBarBackButton(onClick: () -&gt; Unit, primaryStyle: Boolean = false)</ID>
+    <ID>FunctionNaming:BottomFade.kt$@Composable fun BottomFade(modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:BristolStoolChart.kt$@Composable fun BristolSelectedPreview( selectedType: Int, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:BristolStoolChart.kt$@Composable fun BristolTypeIcon( type: Int, modifier: Modifier = Modifier, tint: Color? = null )</ID>
+    <ID>FunctionNaming:BristolStoolChartList.kt$@Composable fun BristolStoolChart( selectedType: Int? = null, onTypeSelected: ((Int) -&gt; Unit)? = null, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:BristolStoolChartList.kt$@Composable private fun BristolChartRow( type: BristolType, isSelected: Boolean, onClick: (() -&gt; Unit)? )</ID>
+    <ID>FunctionNaming:ChallengeCard.kt$@Composable internal fun ChallengeCard( challenge: ChallengeSessionEntity, state: DoseState, canReset: Boolean, isBlocked: Boolean, isLastAnswered: Boolean, isDeepLinked: Boolean, onTolerated: () -&gt; Unit, onNotTolerated: () -&gt; Unit, onReset: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:ChallengeCard.kt$@Composable internal fun PillRow(icon: ImageVector?, label: String, color: Color)</ID>
+    <ID>FunctionNaming:ChallengeCard.kt$@Composable private fun OutcomeButton( label: String, color: Color, onClick: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:ChallengeCard.kt$@Composable private fun OutcomeButtons( onTolerated: () -&gt; Unit, onNotTolerated: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:ChallengeCard.kt$@Composable private fun StatusPill(state: DoseState)</ID>
+    <ID>FunctionNaming:ChartAxisHelpers.kt$@Composable internal fun ChartAxisLabel( text: String, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:ChartAxisHelpers.kt$@Composable internal fun ThemedChartHost(content: @Composable () -&gt; Unit)</ID>
+    <ID>FunctionNaming:ChartComponents.kt$@Composable fun SafeColumnChart( values: List&lt;Float&gt;, modifier: Modifier = Modifier, xLabels: List&lt;String&gt; = emptyList(), yAxisLabel: String? = null, axisConfig: ChartAxisConfig? = null, barThickness: Dp? = null, scrollable: Boolean = false, emptyLabel: String? = null )</ID>
+    <ID>FunctionNaming:ChartComponents.kt$@Composable fun SafeLineChart( values: List&lt;Float&gt;, modifier: Modifier = Modifier, xLabels: List&lt;String&gt; = emptyList(), yAxisLabel: String? = null, axisConfig: ChartAxisConfig? = null, emptyLabel: String? = null )</ID>
+    <ID>FunctionNaming:ChartComponents.kt$@Composable fun SafeStackedColumnChart( suspectValues: List&lt;Float&gt;, clearValues: List&lt;Float&gt;, modifier: Modifier = Modifier, xLabels: List&lt;String&gt; = emptyList(), yAxisLabel: String? = null, emptyLabel: String? = null )</ID>
+    <ID>FunctionNaming:ChartComponents.kt$@Composable private fun ChartEmptyState(label: String?)</ID>
+    <ID>FunctionNaming:Components.kt$@Composable fun DisclaimerBanner(text: String, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:Components.kt$@Composable fun ExpandToggleButton( expanded: Boolean, onToggle: () -&gt; Unit, showLabel: String, hideLabel: String, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:Components.kt$@Composable fun InfoCard( title: String? = null, modifier: Modifier = Modifier, contentPadding: PaddingValues = PaddingValues(16.dp), content: @Composable () -&gt; Unit )</ID>
+    <ID>FunctionNaming:ContactSheet.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ContactSheet(onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:CountBarCharts.kt$@Composable fun CountBarChart( values: List&lt;Int&gt;, xLabels: List&lt;String&gt;, summary: String, modifier: Modifier = Modifier, highlight: IntRange? = null, highlightColor: Color = MaterialTheme.colorScheme.primary, baseColor: Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f) )</ID>
+    <ID>FunctionNaming:CountBarCharts.kt$@Composable fun StackedCountBarChart( symptomValues: List&lt;Int&gt;, clearValues: List&lt;Int&gt;, xLabels: List&lt;String&gt;, summary: String, symptomColor: Color, clearColor: Color, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:CountBarCharts.kt$@Composable private fun BarColumn( label: String?, segments: List&lt;Pair&lt;Int, Color&gt;&gt;, maxValue: Int, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:CountBarCharts.kt$@Composable private fun ChartBaseline()</ID>
+    <ID>FunctionNaming:CountBarCharts.kt$@Composable private fun ChartXLabels(labels: List&lt;String&gt;)</ID>
+    <ID>FunctionNaming:DesignSystemPreviews.kt$@Composable private fun DesignSystemSample()</ID>
+    <ID>FunctionNaming:DesignSystemPreviews.kt$@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES) @Composable private fun PreviewDark()</ID>
+    <ID>FunctionNaming:DesignSystemPreviews.kt$@Preview(name = "Font 200%", showBackground = true, fontScale = 2f) @Composable private fun PreviewLargeFont()</ID>
+    <ID>FunctionNaming:DesignSystemPreviews.kt$@Preview(name = "French", showBackground = true, locale = "fr") @Composable private fun PreviewFrench()</ID>
+    <ID>FunctionNaming:DesignSystemPreviews.kt$@Preview(name = "Light", showBackground = true) @Composable private fun PreviewLight()</ID>
+    <ID>FunctionNaming:DiaryCards.kt$@Composable internal fun MealCard( item: TimelineItem, time: String, onCopy: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:DiaryCards.kt$@Composable internal fun OutcomeCard( item: TimelineItem, time: String, gasThreshold: Int, bristolThreshold: Int, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:DiaryCards.kt$@Composable private fun EntryTrailing(time: String, menu: @Composable () -&gt; Unit)</ID>
+    <ID>FunctionNaming:DiaryEntryText.kt$@OptIn(ExperimentalLayoutApi::class) @Composable internal fun MealIngredientsText(ingredients: List&lt;MealIngredientDisplay&gt;)</ID>
+    <ID>FunctionNaming:DiaryEntryText.kt$@OptIn(ExperimentalLayoutApi::class) @Composable internal fun OutcomeSubtitle( item: TimelineItem, gasThreshold: Int, bristolThreshold: Int, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:DiaryParts.kt$@Composable internal fun AddEntryMenu( expanded: Boolean, onToggle: () -&gt; Unit, onLogMeal: () -&gt; Unit, onLogOutcome: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:DiaryParts.kt$@Composable internal fun DaySummaryText(summary: DaySummary, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:DiaryParts.kt$@Composable internal fun EntryOverflowMenu( editLabel: String, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier, onCopy: (() -&gt; Unit)? = null )</ID>
+    <ID>FunctionNaming:DiaryParts.kt$@Composable internal fun NotePreview(notes: String, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:DiaryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DiaryScreen( onLogMeal: () -&gt; Unit, onLogOutcome: () -&gt; Unit, onEditMeal: (Long) -&gt; Unit, onEditDuplicatedMeal: (Long) -&gt; Unit, onEditOutcome: (Long) -&gt; Unit, viewModel: DiaryViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:EmptyState.kt$@Composable fun EmptyState( icon: ImageVector, title: String, body: String, modifier: Modifier = Modifier, actionLabel: String? = null, onAction: (() -&gt; Unit)? = null )</ID>
+    <ID>FunctionNaming:ExportScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ExportScreen( onBack: () -&gt; Unit, viewModel: ExportViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:FodmapBadge.kt$@Composable fun FodmapBadge( level: String, modifier: Modifier = Modifier, compact: Boolean = false, decorative: Boolean = false, label: String? = null, outlined: Boolean = true )</ID>
+    <ID>FunctionNaming:FodmapEducationScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapEducationScreen( onBack: () -&gt; Unit, viewModel: FodmapEducationViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:FodmapFoodChartScreen.kt$@Composable private fun FoodChartSection( title: String, items: List&lt;ResolvedFoodChartItem&gt;, headerColor: Color, onIngredientClick: (String) -&gt; Unit )</ID>
+    <ID>FunctionNaming:FodmapFoodChartScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapFoodChartScreen( onBack: () -&gt; Unit, onIngredientClick: (String) -&gt; Unit, viewModel: FodmapFoodChartViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:FodmapHubParts.kt$@Composable internal fun FodmapStepper( state: FodmapHubState, onStep1: () -&gt; Unit, onStep2: () -&gt; Unit, onStep3: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:FodmapHubParts.kt$@Composable internal fun HubOverflowMenu(tint: Color, onReset: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:FodmapHubParts.kt$@Composable internal fun NextStepCard(state: FodmapHubState, action: HubCta?, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:FodmapHubQuickAccess.kt$@Composable fun FodmapHubQuickAccessRow( onFoodChart: () -&gt; Unit, onEducation: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:FodmapHubQuickAccess.kt$@Composable private fun FodmapHubQuickAccessTile( icon: ImageVector, label: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:FodmapHubScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapHubScreen( isTopLevel: Boolean = false, onOnboarding: () -&gt; Unit, onEducation: () -&gt; Unit, onStep1: () -&gt; Unit, onStep2: () -&gt; Unit, onStep3: () -&gt; Unit, onFoodChart: () -&gt; Unit, onBack: () -&gt; Unit = {}, viewModel: FodmapViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:FodmapOnboardingScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapOnboardingScreen( onComplete: () -&gt; Unit, onEducation: () -&gt; Unit, viewModel: FodmapViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:FodmapProgressBanner.kt$@Composable internal fun FodmapProgressBanner(modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:FodmapStep1Cards.kt$@Composable internal fun StartCard(onStart: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:FodmapStep1Cards.kt$@Composable internal fun StartedCard(startedDate: String, daysInStep: Int, onReset: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:FodmapStep1Cards.kt$@Composable internal fun WarningCard()</ID>
+    <ID>FunctionNaming:FodmapStep1Screen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapStep1Screen( onProceedStep2: () -&gt; Unit, onBack: () -&gt; Unit, viewModel: FodmapViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:FodmapStep2Permissions.kt$@Composable internal fun NotificationPermissionPrompt(rationale: Int = R.string.permission_notifications_rationale)</ID>
+    <ID>FunctionNaming:FodmapStep2Screen.kt$@Composable private fun RestPeriodRow(text: String)</ID>
+    <ID>FunctionNaming:FodmapStep2Screen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapStep2Screen( onProceedStep3: () -&gt; Unit, onBack: () -&gt; Unit, deepLinkChallengeId: Long? = null, viewModel: FodmapViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:FodmapStep3Screen.kt$@Composable private fun IngredientRow(name: String, externalId: String, onIngredientClick: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:FodmapStep3Screen.kt$@Composable private fun SubgroupResultCard( subgroup: String, tolerance: FodmapTolerance, onIngredientClick: (String) -&gt; Unit, loadGuidance: suspend (FodmapTolerance) -&gt; SubgroupIngredientGuidance )</ID>
+    <ID>FunctionNaming:FodmapStep3Screen.kt$@Composable private fun TolerancePill(tolerance: FodmapTolerance)</ID>
+    <ID>FunctionNaming:FodmapStep3Screen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapStep3Screen( onBack: () -&gt; Unit, onIngredientClick: (String) -&gt; Unit = {}, viewModel: FodmapViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:GasLevelIcon.kt$@Composable fun GasLevelIcon( level: Int, modifier: Modifier = Modifier, tint: Color = MaterialTheme.colorScheme.primary )</ID>
+    <ID>FunctionNaming:GasSeveritySelector.kt$@Composable fun GasSelectedPreview( selectedLevel: Int, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:GasSeveritySelector.kt$@Composable fun GasSeveritySelector( selectedLevel: Int, onLevelSelected: (Int) -&gt; Unit, modifier: Modifier = Modifier, showIntro: Boolean = true, title: String? = null )</ID>
+    <ID>FunctionNaming:GasSeveritySelector.kt$@Composable fun GasSeveritySlider( selectedLevel: Int, onLevelSelected: (Int) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:GasSeveritySelector.kt$@Composable private fun GasSeverityRow( level: GasSeverityLevel, isSelected: Boolean, onClick: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:InfoTooltipButton.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InfoTooltipButton(text: String, tint: Color)</ID>
+    <ID>FunctionNaming:IngredientDetailScreen.kt$@Composable fun IngredientDetailBody( ingredient: IngredientEntity, onToggleFavorite: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:IngredientDetailScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun IngredientDetailScreen( onBack: () -&gt; Unit, viewModel: IngredientDetailViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:IngredientDetailSections.kt$@Composable internal fun LevelSection(ingredient: IngredientEntity, disagree: Boolean)</ID>
+    <ID>FunctionNaming:IngredientDetailSections.kt$@Composable private fun PortionsList(portions: List&lt;ServingPortion&gt;)</ID>
+    <ID>FunctionNaming:IngredientDetailSections.kt$@OptIn(ExperimentalLayoutApi::class) @Composable internal fun MoleculesSection(molecules: List&lt;String&gt;)</ID>
+    <ID>FunctionNaming:IngredientDetailSources.kt$@Composable internal fun DetailsSection(sources: List&lt;String&gt;, classifications: List&lt;ListClassificationAsset&gt;)</ID>
+    <ID>FunctionNaming:IngredientDetailSources.kt$@Composable internal fun SourcesSection(sources: List&lt;String&gt;)</ID>
+    <ID>FunctionNaming:IngredientDetailSources.kt$@OptIn(ExperimentalLayoutApi::class) @Composable internal fun ConflictsSection(classifications: List&lt;ListClassificationAsset&gt;)</ID>
+    <ID>FunctionNaming:IngredientFilterBar.kt$@Composable fun FodmapLevelDot(level: String, modifier: Modifier = Modifier, decorative: Boolean = false)</ID>
+    <ID>FunctionNaming:IngredientFilterBar.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun IngredientFilterBar( selectedCategory: String?, lowFodmapOnly: Boolean, onCategorySelected: (String?) -&gt; Unit, onLowFodmapOnlyChanged: (Boolean) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:IngredientFilters.kt$@Composable internal fun IngredientFilterRow( category: String?, level: String?, onCategorySelected: (String?) -&gt; Unit, onLevelSelected: (String?) -&gt; Unit, onAddCustom: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:IngredientFilters.kt$@Composable internal fun SourcesDifferTag()</ID>
+    <ID>FunctionNaming:IngredientFilters.kt$@Composable private fun CategoryOption(label: String, selected: Boolean, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:IngredientFilters.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CategorySheet( selected: String?, onSelect: (String?) -&gt; Unit, onDismiss: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:ListRowCard.kt$@Composable fun ListRowCard( title: String, modifier: Modifier = Modifier, onClick: (() -&gt; Unit)? = null, leading: (@Composable () -&gt; Unit)? = null, leadingGap: Dp = Spacing.m, trailing: (@Composable () -&gt; Unit)? = null, titleExtra: (@Composable () -&gt; Unit)? = null, content: @Composable ColumnScope.() -&gt; Unit = {} )</ID>
+    <ID>FunctionNaming:LogDateTimeRow.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun LogDateTimeRow( occurredAt: Long, onChange: (Long) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:LogFormParts.kt$@Composable internal fun CollapsibleNotes( notes: String, onNotesChange: (String) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:LogFormParts.kt$@Composable internal fun DiscardDuplicateButton(onConfirm: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:LogMealParts.kt$@Composable internal fun IngredientChipRow( title: String, ingredients: List&lt;IngredientEntity&gt;, onAdd: (IngredientEntity) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:LogMealParts.kt$@Composable internal fun IngredientResultsList( results: List&lt;IngredientEntity&gt;, selectedIds: Set&lt;Long&gt;, query: String, onAdd: (IngredientEntity) -&gt; Unit, onAddCustom: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:LogMealParts.kt$@Composable internal fun IngredientSearchField( query: String, onQueryChange: (String) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:LogMealParts.kt$@OptIn(ExperimentalLayoutApi::class) @Composable internal fun SelectedIngredientsTray( selected: List&lt;IngredientEntity&gt;, onRemove: (Long) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:LogMealScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun LogMealScreen( onDone: () -&gt; Unit, isDuplicate: Boolean = false, onAddCustom: () -&gt; Unit = {}, viewModel: LogMealViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:LogOutcomeScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun LogOutcomeScreen( onDone: () -&gt; Unit, viewModel: LogOutcomeViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:LogScreenComponents.kt$@Composable internal fun CompactDateTimeField( value: String, onClick: () -&gt; Unit, icon: ImageVector, label: String, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:MoreScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun MoreScreen( onSettings: () -&gt; Unit, onExport: () -&gt; Unit, viewModel: MoreViewModel = hiltViewModel(), themeViewModel: ThemeViewModel = hiltViewModel(), localeViewModel: LocaleViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:NotificationSettingsLink.kt$@Composable fun NotificationSettingsLink()</ID>
+    <ID>FunctionNaming:OrganizerScreens.kt$@OptIn(ExperimentalLayoutApi::class) @Composable private fun IngredientListRow( ingredient: IngredientEntity, onClick: (() -&gt; Unit)?, onToggleFavorite: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:OrganizerScreens.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun IngredientBrowserScreen( isTopLevel: Boolean = false, onBack: () -&gt; Unit = {}, onIngredientClick: ((String) -&gt; Unit)? = null, onAddCustomClick: () -&gt; Unit = {}, viewModel: IngredientBrowserViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:SaveResultEffect.kt$@Composable fun SaveResultEffect( saved: Boolean, saveFailed: Boolean, snackbarHostState: SnackbarHostState, onSaved: () -&gt; Unit, onFailureShown: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:SectionHeader.kt$@Composable fun SectionHeader( text: String, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:SettingsScreen.kt$@Composable fun SettingsScreen(onBack: () -&gt; Unit, viewModel: SettingsViewModel = hiltViewModel())</ID>
+    <ID>FunctionNaming:SeverityPill.kt$@Composable fun SeverityPill( text: String, isHigh: Boolean, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:SymptomPickers.kt$@Composable fun BristolPicker( selectedType: Int, onTypeSelected: (Int) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:SymptomPickers.kt$@Composable fun GasPicker( selectedLevel: Int, onLevelSelected: (Int) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:SymptomPickers.kt$@Composable private fun PickerTile( selected: Boolean, accent: Color, pale: Color, onClick: () -&gt; Unit, modifier: Modifier = Modifier, content: @Composable () -&gt; Unit )</ID>
+    <ID>FunctionNaming:SymptomSliders.kt$@Composable fun BristolSliderPicker( selectedType: Int, onTypeSelected: (Int) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:SymptomSliders.kt$@Composable fun GasSliderPicker( selectedLevel: Int, onLevelSelected: (Int) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:Theme.kt$@Suppress("SpellCheckingInspection") @Composable fun FodmapGuideTheme( darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -&gt; Unit )</ID>
+    <ID>FunctionNaming:ThemeHost.kt$@Composable fun FodmapGuideThemeHost( deepLink: DeepLink? = null, onDeepLinkConsumed: () -&gt; Unit = {}, onContentReady: () -&gt; Unit = {}, viewModel: ThemeViewModel = hiltViewModel(), content: @Composable () -&gt; Unit = { FodmapGuideAppRoot( deepLink = deepLink, onDeepLinkConsumed = onDeepLinkConsumed ) } )</ID>
+    <ID>FunctionNaming:UiState.kt$@Composable fun &lt;T&gt; UiStateContent( state: UiState&lt;T&gt;, modifier: Modifier = Modifier, loading: @Composable (Modifier) -&gt; Unit = { DefaultLoadingContent(it) }, onRetry: (() -&gt; Unit)? = null, error: @Composable (String, Modifier) -&gt; Unit = { _, contentModifier -&gt; // Exception messages are English JVM text; always show the localized generic error. DefaultErrorContent(message = "", modifier = contentModifier, onRetry = onRetry) }, content: @Composable (T, Modifier) -&gt; Unit )</ID>
+    <ID>FunctionNaming:UiState.kt$@Composable fun DefaultErrorContent( message: String, modifier: Modifier = Modifier, onRetry: (() -&gt; Unit)? = null )</ID>
+    <ID>FunctionNaming:UiState.kt$@Composable fun DefaultLoadingContent(modifier: Modifier = Modifier)</ID>
+    <ID>LongMethod:AddCustomIngredientScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AddCustomIngredientScreen( onDone: () -&gt; Unit, onBack: () -&gt; Unit, viewModel: AddCustomIngredientViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:AnalysisScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AnalysisScreen( onSuspectClick: (Long, OutcomeAnalysisType) -&gt; Unit, viewModel: AnalysisViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:AppNavHost.kt$@Composable fun AppNavHost( navController: NavHostController, modifier: Modifier, onAddClick: (String) -&gt; Unit, step2DeepLinkChallengeId: Long?, )</ID>
+    <ID>LongMethod:AppRoot.kt$@Composable fun FodmapGuideAppRoot( deepLink: DeepLink? = null, onDeepLinkConsumed: () -&gt; Unit = {}, startupViewModel: StartupViewModel = hiltViewModel(), navigationViewModel: AppNavigationViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:BristolStoolChart.kt$@Composable fun BristolTypeIcon( type: Int, modifier: Modifier = Modifier, tint: Color? = null )</ID>
+    <ID>LongMethod:ChallengeCard.kt$@Composable internal fun ChallengeCard( challenge: ChallengeSessionEntity, state: DoseState, canReset: Boolean, isBlocked: Boolean, isLastAnswered: Boolean, isDeepLinked: Boolean, onTolerated: () -&gt; Unit, onNotTolerated: () -&gt; Unit, onReset: () -&gt; Unit )</ID>
+    <ID>LongMethod:DiaryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DiaryScreen( onLogMeal: () -&gt; Unit, onLogOutcome: () -&gt; Unit, onEditMeal: (Long) -&gt; Unit, onEditDuplicatedMeal: (Long) -&gt; Unit, onEditOutcome: (Long) -&gt; Unit, viewModel: DiaryViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:ExportRepository.kt$ExportRepository$suspend fun exportCsv(): CsvExportResult</ID>
+    <ID>LongMethod:ExportScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ExportScreen( onBack: () -&gt; Unit, viewModel: ExportViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:FodmapFoodChartScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapFoodChartScreen( onBack: () -&gt; Unit, onIngredientClick: (String) -&gt; Unit, viewModel: FodmapFoodChartViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:FodmapHubScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapHubScreen( isTopLevel: Boolean = false, onOnboarding: () -&gt; Unit, onEducation: () -&gt; Unit, onStep1: () -&gt; Unit, onStep2: () -&gt; Unit, onStep3: () -&gt; Unit, onFoodChart: () -&gt; Unit, onBack: () -&gt; Unit = {}, viewModel: FodmapViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:FodmapStep1Screen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapStep1Screen( onProceedStep2: () -&gt; Unit, onBack: () -&gt; Unit, viewModel: FodmapViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:FodmapStep2Screen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FodmapStep2Screen( onProceedStep3: () -&gt; Unit, onBack: () -&gt; Unit, deepLinkChallengeId: Long? = null, viewModel: FodmapViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:ImportRepository.kt$ImportRepository$suspend fun importCsv(uri: Uri, replaceExisting: Boolean): ImportResult</ID>
+    <ID>LongMethod:LogDateTimeRow.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun LogDateTimeRow( occurredAt: Long, onChange: (Long) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>LongMethod:LogMealScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun LogMealScreen( onDone: () -&gt; Unit, isDuplicate: Boolean = false, onAddCustom: () -&gt; Unit = {}, viewModel: LogMealViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:LogOutcomeScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun LogOutcomeScreen( onDone: () -&gt; Unit, viewModel: LogOutcomeViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:MoreScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun MoreScreen( onSettings: () -&gt; Unit, onExport: () -&gt; Unit, viewModel: MoreViewModel = hiltViewModel(), themeViewModel: ThemeViewModel = hiltViewModel(), localeViewModel: LocaleViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:OrganizerScreens.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun IngredientBrowserScreen( isTopLevel: Boolean = false, onBack: () -&gt; Unit = {}, onIngredientClick: ((String) -&gt; Unit)? = null, onAddCustomClick: () -&gt; Unit = {}, viewModel: IngredientBrowserViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:SettingsScreen.kt$@Composable fun SettingsScreen(onBack: () -&gt; Unit, viewModel: SettingsViewModel = hiltViewModel())</ID>
+    <ID>LongParameterList:AnalysisBandSettingsSection.kt$( gasMinHours: Int, gasMaxHours: Int, bristolBands: Array&lt;TimeBand&gt;, onGasMinChange: (Int) -&gt; Unit, onGasMaxChange: (Int) -&gt; Unit, onBristolMinChange: (Int, Int) -&gt; Unit, onBristolMaxChange: (Int, Int) -&gt; Unit, onResetClick: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>LongParameterList:AppControls.kt$( selected: Boolean, onClick: () -&gt; Unit, label: @Composable () -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, leadingIcon: (@Composable () -&gt; Unit)? = null, trailingIcon: (@Composable () -&gt; Unit)? = null, accent: Color = MaterialTheme.colorScheme.primary )</ID>
+    <ID>LongParameterList:ChallengeCard.kt$( challenge: ChallengeSessionEntity, state: DoseState, canReset: Boolean, isBlocked: Boolean, isLastAnswered: Boolean, isDeepLinked: Boolean, onTolerated: () -&gt; Unit, onNotTolerated: () -&gt; Unit, onReset: () -&gt; Unit )</ID>
+    <ID>LongParameterList:ChartComponents.kt$( values: List&lt;Float&gt;, modifier: Modifier = Modifier, xLabels: List&lt;String&gt; = emptyList(), yAxisLabel: String? = null, axisConfig: ChartAxisConfig? = null, barThickness: Dp? = null, scrollable: Boolean = false, emptyLabel: String? = null )</ID>
+    <ID>LongParameterList:FodmapHubScreen.kt$( isTopLevel: Boolean = false, onOnboarding: () -&gt; Unit, onEducation: () -&gt; Unit, onStep1: () -&gt; Unit, onStep2: () -&gt; Unit, onStep3: () -&gt; Unit, onFoodChart: () -&gt; Unit, onBack: () -&gt; Unit = {}, viewModel: FodmapViewModel = hiltViewModel() )</ID>
+    <ID>LongParameterList:ListRowCard.kt$( title: String, modifier: Modifier = Modifier, onClick: (() -&gt; Unit)? = null, leading: (@Composable () -&gt; Unit)? = null, leadingGap: Dp = Spacing.m, trailing: (@Composable () -&gt; Unit)? = null, titleExtra: (@Composable () -&gt; Unit)? = null, content: @Composable ColumnScope.() -&gt; Unit = {} )</ID>
+    <ID>LoopWithTooManyJumpStatements:IngredientRepository.kt$IngredientRepository$for</ID>
+    <ID>MatchingDeclarationName:AppLocaleHost.kt$AppLocaleState</ID>
+    <ID>MatchingDeclarationName:ChartComponents.kt$ChartAxisConfig</ID>
+    <ID>MatchingDeclarationName:FodmapHubParts.kt$HubCta</ID>
+    <ID>MatchingDeclarationName:FodmapStepper.kt$StepperItem</ID>
+    <ID>MatchingDeclarationName:LogViewModels.kt$LogMealViewModel : ViewModel</ID>
+    <ID>MatchingDeclarationName:ServingNote.kt$ServingPortion</ID>
+    <ID>MatchingDeclarationName:Step2Timeline.kt$Step2TimelineItem</ID>
+    <ID>MaxLineLength:ExportScreen.kt$context.getString(R.string.export_error, message.ifBlank { context.getString(R.string.unknown_error) })</ID>
+    <ID>MaxLineLength:ExportScreen.kt$context.getString(R.string.import_error, message.ifBlank { context.getString(R.string.import_failed_generic) })</ID>
+    <ID>MaxLineLength:GasSeverity.kt$GasSeverity$hint = "Strong bloating, cramping, or visible swelling. Seek medical advice if persistent or with severe pain, weight loss, or blood in stool."</ID>
+    <ID>MaxLineLength:ImportRepository.kt$ImportRepository$warnings.add(context.getString(R.string.import_warn_meal_row, meal.id, e.message ?: context.getString(R.string.import_warn_failed)))</ID>
+    <ID>MaxLineLength:ImportRepository.kt$ImportRepository$warnings.add(context.getString(R.string.import_warn_outcome_row, outcome.id, e.message ?: context.getString(R.string.import_warn_failed)))</ID>
+    <ID>MaxLineLength:ImportRepository.kt$ImportRepository$warnings.add(context.getString(R.string.import_warn_progress, e.message ?: context.getString(R.string.import_warn_failed)))</ID>
+    <ID>NestedBlockDepth:UiCrossFeatureImportTest.kt$UiCrossFeatureImportTest$@Test fun ui_feature_files_doNotImportOtherUiFeatures()</ID>
+    <ID>ReturnCount:AddCustomIngredientViewModel.kt$AddCustomIngredientViewModel$fun save()</ID>
+    <ID>ReturnCount:AnalysisDetailViewModel.kt$AnalysisDetailViewModel$fun setTrendRange(range: TrendRange)</ID>
+    <ID>ReturnCount:AnalysisIntensityTrendCard.kt$internal fun visibleTrend(trend: List&lt;TrendPoint&gt;, window: TrendWindow): List&lt;TrendPoint&gt;</ID>
+    <ID>ReturnCount:ChallengeBoard.kt$ChallengeBoard$fun canReset(challengeId: Long): Boolean</ID>
+    <ID>ReturnCount:DiaryCsvFormat.kt$DiaryCsvFormat$fun isHeaderRow(line: String): Boolean</ID>
+    <ID>ReturnCount:FodmapNotificationScheduler.kt$FodmapNotificationScheduler$suspend fun syncChallengeReminders()</ID>
+    <ID>ReturnCount:FodmapReminderWorker.kt$FodmapReminderWorker$override suspend fun doWork(): Result</ID>
+    <ID>ReturnCount:FodmapRepository.kt$FodmapRepository$suspend fun startStep3(): Boolean</ID>
+    <ID>ReturnCount:FodmapToleranceDeriver.kt$FodmapToleranceDeriver$fun deriveTolerance(subgroup: String, challenges: List&lt;ChallengeSessionEntity&gt;): FodmapTolerance</ID>
+    <ID>ReturnCount:ImportRepository.kt$ImportRepository$private fun parseMealRow( fields: List&lt;String&gt;, headers: List&lt;String&gt;, warnings: MutableList&lt;String&gt; ): ParsedMeal?</ID>
+    <ID>ReturnCount:ImportRepository.kt$ImportRepository$private fun parseOutcomeRow( fields: List&lt;String&gt;, headers: List&lt;String&gt;, warnings: MutableList&lt;String&gt; ): ParsedOutcome?</ID>
+    <ID>ReturnCount:ImportRepository.kt$ImportRepository$private fun parseTimestamp(map: Map&lt;String, String&gt;): Long?</ID>
+    <ID>ReturnCount:ImportRepository.kt$ImportRepository$private suspend fun resolveIngredient( entry: DiaryCsvFormat.IngredientEntry, warnings: MutableList&lt;String&gt; ): Long</ID>
+    <ID>ReturnCount:IngredientRepository.kt$IngredientRepository$private fun resolveExternalId( externalId: String, newExternalToId: Map&lt;String, Long&gt;, externalAliases: Map&lt;String, String&gt; ): String?</ID>
+    <ID>ReturnCount:OnsetHistogramBinner.kt$OnsetHistogramBinner$fun peakBinIndex(histogram: List&lt;Int&gt;): Int?</ID>
+    <ID>ReturnCount:OrganizerViewModel.kt$IngredientBrowserViewModel$private fun matchesFilters(ingredient: IngredientEntity, state: IngredientBrowserState): Boolean</ID>
+    <ID>ReturnCount:ServingNote.kt$fun parseServingPortions(note: String): List&lt;ServingPortion&gt;?</ID>
+    <ID>ReturnCount:SettingsRepository.kt$SettingsRepository$fun cachedStartupPrefs(): Pair&lt;ThemeMode, AppLanguage&gt;?</ID>
+    <ID>TooManyFunctions:DiaryCsvFormat.kt$DiaryCsvFormat</ID>
+    <ID>TooManyFunctions:DiaryRepository.kt$DiaryRepository</ID>
+    <ID>TooManyFunctions:FodmapRepository.kt$FodmapRepository</ID>
+    <ID>TooManyFunctions:FodmapViewModel.kt$FodmapViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:IngredientDao.kt$IngredientDao</ID>
+    <ID>TooManyFunctions:IngredientRepository.kt$IngredientRepository</ID>
+    <ID>TooManyFunctions:LocalizedLabels.kt$LocalizedLabels</ID>
+    <ID>TooManyFunctions:LogOutcomeViewModel.kt$LogOutcomeViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:LogViewModels.kt$LogMealViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:MealDao.kt$MealDao</ID>
+    <ID>TooManyFunctions:SettingsRepository.kt$SettingsRepository</ID>
+    <ID>TopLevelPropertyNaming:AppTopBar.kt$private const val TopBarSizeScale = 1.5f</ID>
+    <ID>TopLevelPropertyNaming:ContactSheet.kt$private const val ContactEmail = "digestly.public504@passmail.net"</ID>
+    <ID>UnusedParameter:SymptomPickers.kt$pale: Color</ID>
+    <ID>UnusedPrivateMember:DesignSystemPreviews.kt$@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES) @Composable private fun PreviewDark()</ID>
+    <ID>UnusedPrivateMember:DesignSystemPreviews.kt$@Preview(name = "Font 200%", showBackground = true, fontScale = 2f) @Composable private fun PreviewLargeFont()</ID>
+    <ID>UnusedPrivateMember:DesignSystemPreviews.kt$@Preview(name = "French", showBackground = true, locale = "fr") @Composable private fun PreviewFrench()</ID>
+    <ID>UnusedPrivateMember:DesignSystemPreviews.kt$@Preview(name = "Light", showBackground = true) @Composable private fun PreviewLight()</ID>
+    <ID>UnusedPrivateProperty:DiaryRepository.kt$DiaryRepository$val meals = mealDao.observeAllMeals()</ID>
+  </CurrentIssues>
+</SmellBaseline>

@@ -32,9 +32,6 @@ naming:
   FunctionNaming:
     active: true
 
-custom-rules:
-  active: false
-
 potential-bugs:
   active: true
 

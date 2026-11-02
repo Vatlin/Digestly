@@ -145,7 +145,9 @@ detekt {
     buildUponDefaultConfig = true
     allRules = false
     config.setFrom(files("$rootDir/detekt.yml"))
-    ignoreFailures = true
+    // Findings that existed when detekt was switched on are recorded here; new ones fail the check.
+    baseline = file("detekt-baseline.xml")
+    ignoreFailures = false
 }
 
 // A release build without signing keys used to come out unsigned without a word. Fail up front instead.
