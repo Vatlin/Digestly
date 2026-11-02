@@ -20,9 +20,12 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -36,6 +39,7 @@ import com.intolerance.tracker.ui.common.DisclaimerBanner
 import com.intolerance.tracker.ui.common.FodmapLevelDot
 import com.intolerance.tracker.ui.common.IngredientCategories
 import com.intolerance.tracker.ui.common.LocalizedLabels
+import com.intolerance.tracker.ui.common.SaveResultEffect
 import com.intolerance.tracker.ui.common.fodmapColor
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -46,8 +50,17 @@ fun AddCustomIngredientScreen(
     viewModel: AddCustomIngredientViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+    SaveResultEffect(
+        saved = state.saved,
+        saveFailed = state.saveFailed,
+        snackbarHostState = snackbarHostState,
+        onSaved = onDone,
+        onFailureShown = viewModel::saveFailureShown
+    )
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             AppTopBar(
                 title = stringResource(R.string.add_custom_ingredient_title),
@@ -122,7 +135,7 @@ fun AddCustomIngredientScreen(
             }
 
             AppButton(
-                onClick = { viewModel.save(onDone) },
+                onClick = viewModel::save,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = state.canSave
             ) {

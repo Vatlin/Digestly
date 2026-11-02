@@ -1,9 +1,9 @@
 package com.intolerance.tracker.ui.diary
 
-import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
 import com.intolerance.tracker.data.local.entity.MealType
 import com.intolerance.tracker.data.local.entity.IngredientEntity
 import com.intolerance.tracker.data.repository.DiaryRepository
@@ -16,29 +16,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@Immutable
-data class LogMealFormState(
-    val mealType: MealType = MealType.LUNCH,
-    val occurredAt: Long = System.currentTimeMillis(),
-    val searchQuery: String = "",
-    val searchResults: List<IngredientEntity> = emptyList(),
-    val selectedIngredients: List<IngredientEntity> = emptyList(),
-    val notes: String = "",
-    val favoriteLowIngredients: List<IngredientEntity> = emptyList(),
-    val recentIngredients: List<IngredientEntity> = emptyList()
-)
-
-@Immutable
-data class LogMealState(
-    val mealId: Long? = null,
-    val form: UiState<LogMealFormState> = UiState.Content(LogMealFormState())
-) {
-    val isEditing: Boolean get() = mealId != null
-}
-
 @HiltViewModel
 class LogMealViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val diaryRepository: DiaryRepository,
     private val ingredientRepository: IngredientRepository
 ) : ViewModel() {
@@ -56,7 +36,33 @@ class LogMealViewModel @Inject constructor(
         search("")
         loadFavoriteLow()
         loadRecents()
-        editMealId?.let { loadExistingMeal(it) }
+        if (editMealId != null) loadExistingMeal(editMealId) else restoreDraft()
+    }
+
+    /** Survives process death for a new meal; an edit is reloaded from the database instead. */
+    private fun persistDraft(form: LogMealFormState) {
+        if (editMealId != null) return
+        savedStateHandle[KEY_TYPE] = form.mealType.name
+        savedStateHandle[KEY_AT] = form.occurredAt
+        savedStateHandle[KEY_NOTES] = form.notes
+        savedStateHandle[KEY_INGREDIENTS] = form.selectedIngredients.map { it.id }.toLongArray()
+    }
+
+    private fun restoreDraft() {
+        val occurredAt = savedStateHandle.get<Long>(KEY_AT) ?: return
+        val ids = savedStateHandle.get<LongArray>(KEY_INGREDIENTS)?.toList().orEmpty()
+        updateForm {
+            it.copy(
+                mealType = MealType.fromStored(savedStateHandle.get<String>(KEY_TYPE).orEmpty()),
+                occurredAt = occurredAt,
+                notes = savedStateHandle.get<String>(KEY_NOTES).orEmpty()
+            )
+        }
+        if (ids.isEmpty()) return
+        viewModelScope.launch {
+            val byId = ingredientRepository.getByIds(ids).associateBy { it.id }
+            updateForm { it.copy(selectedIngredients = ids.mapNotNull(byId::get)) }
+        }
     }
 
     fun retry() {
@@ -66,7 +72,11 @@ class LogMealViewModel @Inject constructor(
     private fun updateForm(block: (LogMealFormState) -> LogMealFormState) {
         _state.update { current ->
             when (val form = current.form) {
-                is UiState.Content -> current.copy(form = UiState.Content(block(form.value)))
+                is UiState.Content -> {
+                    val updated = block(form.value)
+                    persistDraft(updated)
+                    current.copy(form = UiState.Content(updated))
+                }
                 else -> current
             }
         }
@@ -157,37 +167,63 @@ class LogMealViewModel @Inject constructor(
         }
     }
 
-    fun save(onDone: () -> Unit) {
+    /** Ignored while a save is running or done, so a double tap cannot log the meal twice. */
+    fun save() {
+        val current = _state.value
+        if (current.isSaving || current.saved) return
+        val form = (current.form as? UiState.Content)?.value ?: return
+        _state.update { it.copy(isSaving = true, saveFailed = false) }
         viewModelScope.launch {
-            val current = _state.value
-            val form = (current.form as? UiState.Content)?.value ?: return@launch
-            val ingredientIds = form.selectedIngredients.map { it.id }
-            if (current.isEditing) {
-                val mealId = current.mealId ?: return@launch
-                diaryRepository.updateMeal(
-                    mealId = mealId,
-                    occurredAt = form.occurredAt,
-                    mealType = form.mealType,
-                    ingredientIds = ingredientIds,
-                    notes = form.notes
-                )
-            } else {
-                diaryRepository.logMeal(
-                    occurredAt = form.occurredAt,
-                    mealType = form.mealType,
-                    ingredientIds = ingredientIds,
-                    notes = form.notes
-                )
+            try {
+                val ingredientIds = form.selectedIngredients.map { it.id }
+                if (current.isEditing) {
+                    val mealId = current.mealId ?: error("Editing without a meal id")
+                    diaryRepository.updateMeal(
+                        mealId = mealId,
+                        occurredAt = form.occurredAt,
+                        mealType = form.mealType,
+                        ingredientIds = ingredientIds,
+                        notes = form.notes
+                    )
+                } else {
+                    diaryRepository.logMeal(
+                        occurredAt = form.occurredAt,
+                        mealType = form.mealType,
+                        ingredientIds = ingredientIds,
+                        notes = form.notes
+                    )
+                }
+                _state.update { it.copy(isSaving = false, saved = true) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                _state.update { it.copy(isSaving = false, saveFailed = true) }
             }
-            onDone()
         }
     }
 
-    fun discardDuplicate(onDone: () -> Unit) {
+    fun saveFailureShown() = _state.update { it.copy(saveFailed = false) }
+
+    fun discardDuplicate() {
+        val mealId = _state.value.mealId ?: return
+        if (_state.value.isSaving || _state.value.saved) return
+        _state.update { it.copy(isSaving = true, saveFailed = false) }
         viewModelScope.launch {
-            val mealId = _state.value.mealId ?: return@launch
-            diaryRepository.deleteMeal(mealId)
-            onDone()
+            try {
+                diaryRepository.deleteMeal(mealId)
+                _state.update { it.copy(isSaving = false, saved = true) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                _state.update { it.copy(isSaving = false, saveFailed = true) }
+            }
         }
+    }
+
+    private companion object {
+        const val KEY_TYPE = "draft_meal_type"
+        const val KEY_AT = "draft_meal_at"
+        const val KEY_NOTES = "draft_meal_notes"
+        const val KEY_INGREDIENTS = "draft_meal_ingredients"
     }
 }

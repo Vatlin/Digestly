@@ -17,9 +17,12 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -28,6 +31,7 @@ import com.intolerance.tracker.R
 import com.intolerance.tracker.data.local.entity.MealType
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.LocalizedLabels
+import com.intolerance.tracker.ui.common.SaveResultEffect
 import com.intolerance.tracker.ui.common.UiState
 import com.intolerance.tracker.ui.common.UiStateContent
 import com.intolerance.tracker.ui.theme.Spacing
@@ -41,8 +45,17 @@ fun LogMealScreen(
     viewModel: LogMealViewModel = hiltViewModel()
 ) {
     val screenState by viewModel.state.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+    SaveResultEffect(
+        saved = screenState.saved,
+        saveFailed = screenState.saveFailed,
+        snackbarHostState = snackbarHostState,
+        onSaved = onDone,
+        onFailureShown = viewModel::saveFailureShown
+    )
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             AppTopBar(
                 title = stringResource(
@@ -50,7 +63,7 @@ fun LogMealScreen(
                 ),
                 actions = {
                     if (isDuplicate && screenState.isEditing) {
-                        DiscardDuplicateButton(onConfirm = { viewModel.discardDuplicate(onDone) })
+                        DiscardDuplicateButton(onConfirm = viewModel::discardDuplicate)
                     }
                 }
             )
@@ -75,9 +88,9 @@ fun LogMealScreen(
                     }
                     AppSaveButton(
                         text = stringResource(R.string.save),
-                        onClick = { viewModel.save(onDone) },
+                        onClick = viewModel::save,
                         modifier = Modifier.fillMaxWidth(),
-                        enabled = formState.selectedIngredients.isNotEmpty()
+                        enabled = formState.selectedIngredients.isNotEmpty() && !screenState.isSaving
                     )
                 }
             }

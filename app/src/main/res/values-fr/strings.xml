@@ -117,6 +117,7 @@
     <string name="notes_optional">Notes (facultatif)</string>
     <string name="add_one_ingredient">Ajoutez au moins un</string>
     <string name="save">Sauvegarder</string>
+    <string name="save_failed">Enregistrement impossible. Veuillez réessayer.</string>
     <string name="cd_remove_ingredient">Retirer %1$s</string>
     <string name="cd_added">Ajouté</string>
 

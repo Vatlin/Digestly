@@ -117,6 +117,7 @@
     <string name="notes_optional">Notes (optional)</string>
     <string name="add_one_ingredient">Add at least one</string>
     <string name="save">Save</string>
+    <string name="save_failed">Could not save. Please try again.</string>
     <string name="cd_remove_ingredient">Remove %1$s</string>
     <string name="cd_added">Added</string>
 

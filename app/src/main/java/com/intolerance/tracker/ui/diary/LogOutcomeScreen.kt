@@ -19,9 +19,12 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -34,6 +37,7 @@ import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.BristolSliderPicker
 import com.intolerance.tracker.ui.common.GasSliderPicker
 import com.intolerance.tracker.ui.common.LocalizedLabels
+import com.intolerance.tracker.ui.common.SaveResultEffect
 import com.intolerance.tracker.ui.common.UiState
 import com.intolerance.tracker.ui.common.UiStateContent
 import com.intolerance.tracker.ui.theme.Spacing
@@ -46,8 +50,17 @@ fun LogOutcomeScreen(
 ) {
     val screenState by viewModel.state.collectAsStateWithLifecycle()
     val haptic = LocalHapticFeedback.current
+    val snackbarHostState = remember { SnackbarHostState() }
+    SaveResultEffect(
+        saved = screenState.saved,
+        saveFailed = screenState.saveFailed,
+        snackbarHostState = snackbarHostState,
+        onSaved = onDone,
+        onFailureShown = viewModel::saveFailureShown
+    )
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             AppTopBar(
                 title = stringResource(
@@ -70,9 +83,10 @@ fun LogOutcomeScreen(
                         text = stringResource(R.string.save),
                         onClick = {
                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            viewModel.save(onDone)
+                            viewModel.save()
                         },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !screenState.isSaving
                     )
                 }
             }
