@@ -37,7 +37,7 @@ powershell -ExecutionPolicy Bypass -File scripts/generate_ingredients.ps1
 ## Architecture
 
 - Kotlin + Jetpack Compose + Material 3
-- Room (SQLite) — all user data on device. Schema version 3; migrations 1→2 and 2→3 only. No destructive fallback: a missing migration fails loudly instead of wiping the diary.
+- Room (SQLite) — all user data on device. Schema version 4; migrations 1→2, 2→3 and 3→4. No destructive fallback: a missing migration fails loudly instead of wiping the diary.
 - Hilt dependency injection
 - Vico charts for analysis visualizations
 - No network permission — fully offline

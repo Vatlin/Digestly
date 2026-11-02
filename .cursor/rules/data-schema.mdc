@@ -12,9 +12,9 @@ globs:
 
 # Data schema
 
-DB: `intolerance_tracker.db`, Room **v3**, schema export under `app/schemas/` (cursorignored). Parsers: `data/model/AssetModels.kt`.
+DB: `intolerance_tracker.db`, Room **v4**, schema export under `app/schemas/` (cursorignored). Parsers: `data/model/AssetModels.kt`.
 
-Migrations: `AppDatabase.MIGRATION_2_3` adds `ingredients.ratingAgreement` + `ingredients.classificationsJson`. Wired in `DatabaseModule` with `fallbackToDestructiveMigration(dropAllTables = true)`.
+Migrations (all wired in `DatabaseModule`, no destructive fallback): `MIGRATION_1_2` adds `challenge_sessions.sequenceDay`; `MIGRATION_2_3` adds `ingredients.ratingAgreement` + `classificationsJson`; `MIGRATION_3_4` dedupes `ingredients.externalId` (keeps the lowest id, repoints `meal_ingredients`), then adds a unique index on `externalId` and an index on `meal_ingredients(ingredientId)`. A schema bump needs a migration, an exported schema in `app/schemas/` and a `MigrationTest` case.
 
 ## Room tables
 
@@ -39,6 +39,8 @@ Single row `id=1`: step, onboarding flags, per-subgroup tolerances, `lastRetestR
 
 ## DataStore (`SettingsRepository`)
 
+Theme and language are also mirrored into the `startup_cache` SharedPreferences (written by `setThemeMode` / `setAppLanguage`, re-synced by `refreshStartupCache()` at startup) so `Application.onCreate` can read them without blocking on DataStore. DataStore stays the source of truth; a corrupt DataStore file is replaced with defaults (`ReplaceFileCorruptionHandler`), so nothing at startup may delete user data based on a "default" preference value.
+
 | Key | Default | Notes |
 |-----|---------|-------|
 | `gas_window_min_hours` / `gas_window_max_hours` | 3 / 12 | max > min; migrates from legacy `analysis_window_hours` |
@@ -50,7 +52,6 @@ Single row `id=1`: step, onboarding flags, per-subgroup tolerances, `lastRetestR
 | `daily_reminders_enabled` | false | + hour/minute (default 20:00) |
 | `onboarding_shown`, `diary_logging_tip_shown` | false | UI flags |
 | `ingredient_seed_version` | 0 | seed migration (`INGREDIENT_SEED_VERSION` in `IngredientRepository`) |
-| `meals_clear_version` | 0 | required `2` |
 | `gas_scale_version` | 0 | required `1` |
 | `last_analysis_update` | — | timestamp |
 

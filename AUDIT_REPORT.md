@@ -2,6 +2,40 @@
 
 Date: 2026-11-02 (supersedes the 2026-10-30 report). Read-only review of the working tree, including uncommitted changes (v1.0.4, versionCode 5). Nothing was built or run. Three parallel reviewers covered: re-verification of the previous report, the uncommitted diff, and areas not covered before. Every High/Medium below was re-read in code. Line numbers are approximate; "unverified" items were not confirmed. Paths are relative to `app/src/main/java/com/intolerance/tracker/` unless they start with `app/`, `store/` or a root file.
 
+## Resolution status (after the fix batches, 2026-11-02)
+
+Seven batches were applied, one commit each (see `git log`). Nothing was built or run: the code was changed by reading only. First build in Android Studio will generate `app/schemas/.../4.json` (DB v4); commit it, `MigrationTest` needs it.
+
+| Finding | Status | Where |
+|---|---|---|
+| N0 untracked build files | fixed | commit "track build-critical sources"; `app/release/`, `scripts/__pycache__/` ignored |
+| N11 the personal notes file | fixed going forward | untracked + ignored. It is still in the already-pushed git history (history was not rewritten) |
+| `CONTACT_EMAIL` placeholders | fixed | `store/` now uses digestly.public504@passmail.net |
+| N3 corrupt DataStore crash / meals wipe | fixed | `ReplaceFileCorruptionHandler`; the "clear meals" startup step is removed |
+| N4 + M2 silent link loss | fixed | alias loading throws on a bad asset; drops are logged; 5 retired ids listed as `intentionalDrops`; `AliasAssetTest` checks all 183 released ids |
+| M3 externalId uniqueness | fixed | DB v4, `MIGRATION_3_4` dedupes, unique index + `ingredientId` index |
+| N1 Step 2 reminders stop | fixed | planner falls back to next 08:00; tests updated |
+| N2 empty board "complete" | fixed | `isComplete` needs subgroups; button disabled while loading; navigation only after `startStep3()` returns true |
+| N5 double save / crash | fixed | `isSaving` guard, failure snackbar, result via state |
+| N6 process-death state | fixed | drafts in `SavedStateHandle` (edits reload from the DB) |
+| N7 dates in French | fixed | `DatePatterns` (+ `DatePatternsTest`); 12/24h follows the system |
+| N8 plurals | fixed | `<plurals>` EN one/other, FR one/many/other; import/export summaries reworded count-neutral |
+| N9 contrast | fixed | success `#187050` (5.31:1), warning `#9A5800` (4.89:1), stool `#7D6232` (5.03:1) on `#F0F0F0` |
+| N10 chart a11y | fixed | text summary on all three chart types |
+| M7 unsigned release | fixed | `packageRelease`/`packageReleaseBundle` fail without `keystore.properties` |
+| M12 `toTimestamp` default | fixed | now required |
+| M13 `runBlocking` at start | mostly fixed | cached in SharedPreferences; the first launch after updating still reads DataStore once with `runBlocking` (core-constraints says none, this is the one exception) |
+| M14 night splash | fixed | |
+| M16 / file sizes | fixed | five UI files split; no UI file over 250, no other over 350 |
+| Low items | fixed | `valueOf` guards, resume-aware notification hint, private lock-screen notification, `CancellationException` rethrow, progress-only CSV import, transactions in `FodmapRepository`, PDF close + wrapping + recent exports kept, formula-guard round trip, FR food-chart BOM (+ `AssetEncodingTest`), emoji / Bristol / date-field a11y, FR `cd_bristol_type`, `TIME_SET` reschedule, launcher accent resource, Vico keep-all rule removed, `push-release.ps1` hardened |
+
+### Not done or not verified
+- **detekt** still has `ignoreFailures = true`: it could not be run here to see how many findings a stricter setting would produce.
+- **Tests not added:** ViewModels (repositories are concrete Room-backed classes: needs fakes or Robolectric), `IngredientRepository` reseed/remap on in-memory Room, `FodmapNotificationScheduler`, `ImportRepository` validation, Compose a11y tests. Added instead: `MigrationTest` (row preservation, 2→3, 3→4 dedupe), released-id alias test, `DatePatternsTest`, extended `StringParityTest`, `AssetEncodingTest`, planner / board / CSV-guard / startup-plan cases.
+- **Needs a release smoke test:** the R8 build after removing the Vico keep rule, and the new signing guard.
+- **Still open from the Low list:** `daysInStep` counts 24h blocks; Android 16 JobScheduler quotas for `DailyReminderWorker` unverified; verbatim book prose in assets unverified.
+- The sections below are the original findings, kept for reference.
+
 ## Verified OK
 - No INTERNET permission; only `MainActivity` exported; `allowBackup="false"`; `file_paths.xml` limited to `cache-path exports/`; no `Log.*`/`println` anywhere.
 - Destructive migration fallback removed; `MIGRATION_1_2` + `MIGRATION_2_3` match exported schemas 1→2→3; `MigrationTest` migrates 1→3.

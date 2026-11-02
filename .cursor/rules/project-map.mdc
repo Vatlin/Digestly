@@ -18,7 +18,7 @@ Startup: `StartupInitializer` (mutex, once per retained scope) → seed ingredie
 `data/` (csv, local, model, preferences, repository) · `domain/` (analysis, fodmap, model, startup) · `di/` · `notification/` · `worker/` · `ui/` (add, analysis, common, diary, export, fodmap, locale, more, navigation, organizer, startup, theme)
 
 ## Key files
-- DB: `data/local/AppDatabase.kt` (v3; `MIGRATION_2_3`)
+- DB: `data/local/AppDatabase.kt` (v4; `MIGRATION_1_2`, `_2_3`, `_3_4`)
 - Settings: `data/preferences/SettingsRepository.kt`
 - Repos: `DiaryRepository`, `AnalysisRepository`, `IngredientRepository`, `FodmapRepository`, `ExportRepository`, `ImportRepository`
 - Domain: `CorrelationEngine`, `AnalysisWindowDefaults`, `OnsetHistogramBinner`, `WilsonInterval`, `FodmapPhaseManager`, `GasSeverity`, `StartupPlan`
