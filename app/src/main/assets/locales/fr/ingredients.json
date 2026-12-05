@@ -74,8 +74,7 @@
         "fructose",
         "sorbitol",
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "1 moyen",
       "sources": [
@@ -111,8 +110,7 @@
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
         "sorbitol",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "2 fruits",
       "sources": [
@@ -128,15 +126,14 @@
       "name": "Arrow-root",
       "synonyms": [],
       "category": "grain",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "1 c. à soupe",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -167,8 +164,7 @@
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
         "excess_fructose",
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "",
       "sources": [
@@ -244,7 +240,6 @@
       "sources": [
         "REED comparison lists",
         "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan",
         "Healthy Gut drinks"
       ],
       "confidence": "low",
@@ -281,15 +276,15 @@
       "name": "Pousses de bambou",
       "synonyms": [],
       "category": "vegetable",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -334,8 +329,7 @@
       "category": "grain",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "1/2 tasse",
       "sources": [
@@ -511,8 +505,7 @@
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "",
       "sources": [
@@ -528,16 +521,16 @@
       "name": "Myrtilles",
       "synonyms": [],
       "category": "fruit",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "1/4 tasse",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Diet vs Disease list (2021)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -548,15 +541,15 @@
       "name": "Pak-choï",
       "synonyms": [],
       "category": "vegetable",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "1 tasse",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Monash University blog",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -569,8 +562,7 @@
       "category": "fruit",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
-        "excess_fructose",
-        "GOS"
+        "excess_fructose"
       ],
       "servingNote": "",
       "sources": [
@@ -632,8 +624,7 @@
       "servingNote": "½ tasse (MODÉRÉ fructanes)",
       "sources": [
         "REED comparison lists",
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "low",
       "ratingAgreement": "DISAGREE",
@@ -696,15 +687,15 @@
       "name": "Sarrasin",
       "synonyms": [],
       "category": "grain",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "1 tasse",
       "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
         "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan",
         "FODMAP Friendly kitchen"
       ],
       "confidence": "moderate",
@@ -733,14 +724,12 @@
       "name": "Beurre",
       "synonyms": [],
       "category": "dairy",
-      "fodmapLevel": "MODERATE",
-      "fodmapGroups": [
-        "GOS"
-      ],
-      "servingNote": "1 c. à soupe (lactose)",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "1 c. à soupe",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Monash University blog",
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -775,8 +764,8 @@
       ],
       "servingNote": "¼ tasse (MODÉRÉ fructanes); jusqu'à ½ tasse (MODÉRÉ); jusqu'à ½ tasse (MODÉRÉ GOS)",
       "sources": [
-        "2-Step Low-FODMAP Eating Plan",
-        "Complete Low-FODMAP Diet"
+        "Complete Low-FODMAP Diet",
+        "2-Step Low-FODMAP Eating Plan"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -817,16 +806,16 @@
       "name": "Cantaloup",
       "synonyms": [],
       "category": "fruit",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
-      "servingNote": "",
+      "servingNote": "1/2 tasse (FAIBLE)",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Diet vs Disease list (2021)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -901,8 +890,7 @@
       "fodmapGroups": [
         "mannitol",
         "fructans",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "1 tasse",
       "sources": [
@@ -958,15 +946,15 @@
       "name": "Graines de chia",
       "synonyms": [],
       "category": "nut_seed",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
-      "servingNote": "1 c. à soupe (FAIBLE boisson)",
+      "servingNote": "2 c. à soupe (FAIBLE)",
       "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
         "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan",
         "Healthy Gut drinks",
         "FODMAP Friendly kitchen"
       ],
@@ -1015,15 +1003,15 @@
       "name": "Ciboulette",
       "synonyms": [],
       "category": "condiment",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "1 c. à soupe",
       "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
         "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan",
         "FODMAP Friendly kitchen"
       ],
       "confidence": "moderate",
@@ -1061,13 +1049,12 @@
       "name": "Lait de coco",
       "synonyms": [],
       "category": "beverage",
-      "fodmapLevel": "MODERATE",
-      "fodmapGroups": [
-        "GOS"
-      ],
-      "servingNote": "1/4 tasse",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "1/4 tasse (FAIBLE)",
       "sources": [
-        "2-Step Low-FODMAP Eating Plan",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
         "Low-FODMAP Cookbook"
       ],
       "confidence": "moderate",
@@ -1096,12 +1083,13 @@
       "category": "beverage",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
-        "GOS"
+        "fructans",
+        "sorbitol"
       ],
-      "servingNote": "1/2 tasse (FAIBLE boisson)",
+      "servingNote": "100 ml (FAIBLE)",
       "sources": [
-        "2-Step Low-FODMAP Eating Plan",
-        "Healthy Gut drinks"
+        "Monash University blog",
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -1208,12 +1196,11 @@
       "category": "beverage",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
-        "lactose",
-        "GOS"
+        "lactose"
       ],
       "servingNote": "1 tasse",
       "sources": [
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -1224,15 +1211,15 @@
       "name": "Concombre",
       "synonyms": [],
       "category": "vegetable",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "1/2 tasse en tranches",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Monash University blog",
+        "E.A. Stewart RD (citing the Monash app)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -1260,8 +1247,7 @@
       "category": "fruit",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "",
       "sources": [
@@ -1353,8 +1339,7 @@
       "servingNote": "1 tasse en dés",
       "sources": [
         "REED comparison lists",
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "low",
       "ratingAgreement": "DISAGREE",
@@ -1410,8 +1395,7 @@
       "category": "dairy",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
-        "lactose",
-        "GOS"
+        "lactose"
       ],
       "servingNote": "½ tasse (lactose)",
       "sources": [
@@ -1590,15 +1574,15 @@
       "name": "Gingembre",
       "synonyms": [],
       "category": "condiment",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "1 c. à café râpé",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "E.A. Stewart RD (citing the Monash app)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -1644,8 +1628,7 @@
       "servingNote": "6 fruits",
       "sources": [
         "REED comparison lists",
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "low",
       "ratingAgreement": "DISAGREE",
@@ -1704,15 +1687,15 @@
       "name": "Haricots verts",
       "synonyms": [],
       "category": "vegetable",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "GOS",
         "fructans"
       ],
       "servingNote": "1/2 tasse",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Monash University blog",
+        "Diet vs Disease list (2021)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -1861,16 +1844,16 @@
       "name": "Melon miel",
       "synonyms": [],
       "category": "fruit",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
-      "servingNote": "1 tasse",
+      "servingNote": "1/2 tasse (FAIBLE)",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -1896,13 +1879,12 @@
       "name": "Chou kale",
       "synonyms": [],
       "category": "vegetable",
-      "fodmapLevel": "MODERATE",
-      "fodmapGroups": [
-        "GOS"
-      ],
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
       "servingNote": "1 tasse",
       "sources": [
-        "2-Step Low-FODMAP Eating Plan"
+        "Monash University blog",
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -1930,16 +1912,16 @@
       "name": "Kiwi",
       "synonyms": [],
       "category": "fruit",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "2 petits",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -2084,8 +2066,7 @@
       "fodmapGroups": [
         "fructose",
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "1/2 tasse",
       "sources": [
@@ -2154,7 +2135,8 @@
       "fodmapGroups": [],
       "servingNote": "1 c. à soupe",
       "sources": [
-        "Educational estimate"
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -2233,8 +2215,7 @@
       "fodmapGroups": [
         "fructans",
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "",
       "sources": [
@@ -2494,8 +2475,7 @@
       "servingNote": "2 fruits",
       "sources": [
         "REED comparison lists",
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "high",
       "ratingAgreement": "AGREE",
@@ -2526,8 +2506,7 @@
       "fodmapGroups": [
         "sorbitol",
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "1 moyen",
       "sources": [
@@ -2563,8 +2542,7 @@
         "fructose",
         "sorbitol",
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "1 moyen",
       "sources": [
@@ -2630,8 +2608,7 @@
       "category": "fruit",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "1 fruit",
       "sources": [
@@ -2664,16 +2641,16 @@
       "name": "Ananas",
       "synonyms": [],
       "category": "fruit",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "1 tasse",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -2722,8 +2699,7 @@
       "fodmapGroups": [
         "sorbitol",
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "2 petits",
       "sources": [
@@ -2788,8 +2764,7 @@
       "category": "dairy",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
-        "lactose",
-        "GOS"
+        "lactose"
       ],
       "servingNote": "",
       "sources": [
@@ -2839,13 +2814,12 @@
       "name": "Graines de courge",
       "synonyms": [],
       "category": "nut_seed",
-      "fodmapLevel": "MODERATE",
-      "fodmapGroups": [
-        "GOS"
-      ],
-      "servingNote": "2 c. à soupe",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "2 c. à soupe (FAIBLE)",
       "sources": [
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -2862,7 +2836,6 @@
       "sources": [
         "REED comparison lists",
         "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan",
         "FODMAP Friendly kitchen"
       ],
       "confidence": "low",
@@ -2917,16 +2890,15 @@
       "name": "Framboises",
       "synonyms": [],
       "category": "fruit",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
-      "servingNote": "",
+      "servingNote": "1/3 tasse (FAIBLE)",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -3076,13 +3048,12 @@
       "name": "Algue nori",
       "synonyms": [],
       "category": "vegetable",
-      "fodmapLevel": "MODERATE",
-      "fodmapGroups": [
-        "GOS"
-      ],
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
       "servingNote": "1 feuille",
       "sources": [
-        "2-Step Low-FODMAP Eating Plan"
+        "E.A. Stewart RD (citing the Monash app)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -3110,13 +3081,11 @@
       "name": "Graines de sésame",
       "synonyms": [],
       "category": "nut_seed",
-      "fodmapLevel": "MODERATE",
-      "fodmapGroups": [
-        "GOS"
-      ],
-      "servingNote": "2 c. à soupe",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "1 c. à soupe (FAIBLE)",
       "sources": [
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -3129,8 +3098,7 @@
       "category": "vegetable",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "",
       "sources": [
@@ -3209,15 +3177,14 @@
       "name": "Sorgho",
       "synonyms": [],
       "category": "grain",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "1 tasse",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -3327,15 +3294,15 @@
       "name": "Épinards",
       "synonyms": [],
       "category": "vegetable",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "1 tasse",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Monash University blog",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -3343,16 +3310,16 @@
     },
     {
       "id": "spring_onions",
-      "name": "Oignons verts (partie verte uniquement)",
+      "name": "Oignons verts (partie blanche uniquement)",
       "synonyms": [],
       "category": "vegetable",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
       "servingNote": "",
       "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
         "2-Step Low-FODMAP Eating Plan"
       ],
       "confidence": "moderate",
@@ -3364,16 +3331,16 @@
       "name": "Carambole",
       "synonyms": [],
       "category": "fruit",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Monash University blog",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -3389,8 +3356,7 @@
       "servingNote": "5 moyens",
       "sources": [
         "REED comparison lists",
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "high",
       "ratingAgreement": "AGREE",
@@ -3457,13 +3423,12 @@
       "name": "Graines de tournesol",
       "synonyms": [],
       "category": "nut_seed",
-      "fodmapLevel": "MODERATE",
-      "fodmapGroups": [
-        "GOS"
-      ],
-      "servingNote": "2 c. à soupe",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "2 c. à café (FAIBLE)",
       "sources": [
-        "2-Step Low-FODMAP Eating Plan",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
         "FODMAP Friendly kitchen"
       ],
       "confidence": "moderate",
@@ -3513,13 +3478,11 @@
       "category": "vegetable",
       "fodmapLevel": "MODERATE",
       "fodmapGroups": [
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "½ tasse (MODÉRÉ polyols)",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -3532,8 +3495,7 @@
       "category": "dairy",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
-        "lactose",
-        "GOS"
+        "lactose"
       ],
       "servingNote": "",
       "sources": [
@@ -3550,13 +3512,12 @@
         "Sauce soja sans gluten"
       ],
       "category": "condiment",
-      "fodmapLevel": "MODERATE",
-      "fodmapGroups": [
-        "GOS"
-      ],
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
       "servingNote": "1 c. à soupe",
       "sources": [
-        "2-Step Low-FODMAP Eating Plan",
+        "Monash University blog",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
         "FODMAP Friendly kitchen"
       ],
       "confidence": "moderate",
@@ -3571,8 +3532,7 @@
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
         "fructans",
-        "excess_fructose",
-        "GOS"
+        "excess_fructose"
       ],
       "servingNote": "",
       "sources": [
@@ -3591,15 +3551,13 @@
       "fodmapLevel": "MODERATE",
       "fodmapGroups": [
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Complete Low-FODMAP Diet"
       ],
-      "confidence": "moderate",
+      "confidence": "low",
       "ratingAgreement": "",
       "listClassifications": []
     },
@@ -3661,6 +3619,8 @@
       ],
       "servingNote": "100 g",
       "sources": [
+        "Monash University blog",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
         "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
@@ -3890,8 +3850,7 @@
         "fructose",
         "fructans",
         "excess_fructose",
-        "polyols",
-        "GOS"
+        "polyols"
       ],
       "servingNote": "1 tasse",
       "sources": [
@@ -3958,15 +3917,15 @@
       "name": "Courgette",
       "synonyms": [],
       "category": "vegetable",
-      "fodmapLevel": "MODERATE",
+      "fodmapLevel": "LOW",
       "fodmapGroups": [
-        "fructans",
-        "GOS"
+        "fructans"
       ],
-      "servingNote": "1 tasse en tranches",
+      "servingNote": "1/3 tasse (FAIBLE)",
       "sources": [
-        "Complete Low-FODMAP Diet",
-        "2-Step Low-FODMAP Eating Plan"
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Complete Low-FODMAP Diet"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",

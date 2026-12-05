@@ -51,14 +51,16 @@ Les constats viennent d'une lecture du code ; rien n'a été testé sur appareil
 
 ## Lot 3 : données ingrédients
 
-Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de données demande : nom français dans `scripts/data/ingredient_names_fr.json`, hausse de `INGREDIENT_SEED_VERSION` (22 aujourd'hui) et de `MAX_INGREDIENTS` (206).
+Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de données demande : nom français dans `scripts/data/ingredient_names_fr.json`, hausse de `INGREDIENT_SEED_VERSION` (23 aujourd'hui), et ajout à `KEPT_RESEARCH_IDS` ou `FORCE_KEEP_IDS`.
 
 - [x] **Décider la règle « brut / transformé »** (S, à faire en premier)
   - **Règle (2026-12-06)** : un produit brut ; un produit transformé n'a sa propre entrée que si son niveau FODMAP diffère, ou si la portion est nettement différente (facteur 2 ou plus). Sinon c'est un synonyme. Les identifiants existants sont conservés.
   - Appliquée dans le script (`VARIANTS`) ; audit dans `scripts/data/raw_processed_audit.md`.
   - Soja traité : « Soja » et « Lait de soja (graines entières) » ajoutés ; build et vérification sur appareil à faire.
   - Tout identifiant supprimé doit être ajouté aux alias (script et `migrations/ingredient_external_id_aliases_v11.json`) pour ne pas casser les repas enregistrés.
-- [ ] **Traiter les constats de l'audit** (M) : niveaux masqués à vérifier, bases manquantes (blé, épeautre, conserves), tri inversé au-delà de `MAX_INGREDIENTS`.
+- [x] **Traiter les constats de l'audit** (M)
+  - Erreur d'analyse d'un livre corrigée : 27 aliments passés de M à L après vérification en ligne ; `tangelos` non confirmé. Build et vérification sur appareil à faire.
+  - Tri au-delà de la limite remplacé par une liste explicite.
 - [ ] **Ajouter les ingrédients demandés** (M)
 
 | Ingrédient | État actuel |
@@ -74,6 +76,11 @@ Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de do
 | Fécule de pomme de terre | absent |
 | Piment | absent |
 | Citrouille / potimarron | « Courge » existe : ajouter synonymes ou entrées distinctes selon le niveau |
+| Blé et farine de blé | absents |
+| Épeautre brut | absent (seul le pain au levain) |
+| Lentilles et pois chiches en conserve | absents |
+| Lait de coco en conserve / UHT | une seule entrée « Lait de coco » |
+| Fromages à pâte molle / dure | absents comme entrées génériques |
 | Orange | déjà présente, rien à faire |
 | Oignon blanc → Oignon | à renommer (garder l'identifiant `onion_white`, « oignon blanc » en synonyme) |
 

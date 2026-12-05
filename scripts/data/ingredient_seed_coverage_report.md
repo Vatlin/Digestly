@@ -2,8 +2,8 @@
 
 - Production count: **206**
 - Legacy seed count: 183
-- Research rows kept (pre-merge): 303; dropped junk: 204
-- Enriched legacy ids from research: 77
+- Research rows kept (pre-merge): 257; dropped junk: 143
+- Enriched legacy ids from research: 71
 - New ids added from research: 28
 - Chart ids required: 126
 - Chart ids missing: **0**

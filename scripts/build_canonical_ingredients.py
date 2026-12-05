@@ -395,7 +395,7 @@ VARIANTS = {
     "rice_noodles": ("rice_white", "legacy"),
     "rice_paper": ("rice_white", "legacy"),
     "almond_milk_unsweetened": ("almonds", "level"),
-    "soba_noodles": ("buckwheat", "level"),
+    "soba_noodles": ("buckwheat", "legacy"),
     "banana_unripe": ("banana_ripe", "level"),
 }
 
@@ -414,12 +414,74 @@ VERIFIED_OVERRIDES = {
     "soy_milk_whole_bean": {"sources": [_MONASH_BLOG, "2-Step Low-FODMAP Eating Plan"]},
     "soy_milk_soy_protein": {"sources": [_MONASH_BLOG, _ALBY]},
     "tofu_firm": {"sources": [_MONASH_BLOG, _ALBY]},
+    "cow_s_milk": {"sources": ["Lauren Renlund RD chart (2023, citing the Monash app)"]},
+    "spring_onions": {"sources": ["Lauren Renlund RD chart (2023, citing the Monash app)", "2-Step Low-FODMAP Eating Plan"]},
+    "coconut_water": {
+        "fodmapGroups": ["fructans", "sorbitol"],
+        "servingNote": "100 ml (LOW)",
+        "sources": [_MONASH_BLOG, "Lauren Renlund RD chart (2023, citing the Monash app)"],
+    },
     "garlic_infused_oil": {
         "fodmapLevel": "LOW",
         "fodmapGroups": [],
         "sources": ["Monash blog, guest post by an oil producer"],
     },
 }
+
+# Ratings lowered when the mis-parsed "moderate GOS" rows were removed, each checked
+# online first. id -> (level, serving note or None to keep, supporting sources)
+_RD = "Lauren Renlund RD chart (2023, citing the Monash app)"
+_DVD = "Diet vs Disease list (2021)"
+_EAS = "E.A. Stewart RD (citing the Monash app)"
+REVIEWED_LEVELS = {
+    "arrowroot": ("LOW", None, (_RD,)),
+    "bamboo_shoots": ("LOW", None, (_RD, _DVD)),
+    "blueberries": ("LOW", None, (_DVD, _RD)),
+    "bok_choy": ("LOW", None, (_MONASH_BLOG, _RD)),
+    "buckwheat": ("LOW", None, (_RD, _DVD)),
+    "butter": ("LOW", None, (_MONASH_BLOG, _RD)),
+    "cantaloupe": ("LOW", "1/2 cup (LOW)", (_DVD, _RD)),
+    "chia_seeds": ("LOW", "2 tbsp (LOW)", (_RD, _DVD)),
+    "chives": ("LOW", None, (_RD, _DVD)),
+    "coconut_milk": ("LOW", "1/4 cup (LOW)", (_RD, _DVD)),
+    "cucumber": ("LOW", None, (_MONASH_BLOG, _EAS)),
+    "ginger": ("LOW", None, (_RD, _EAS)),
+    "green_beans": ("LOW", None, (_MONASH_BLOG, _DVD)),
+    "honeydew_melon": ("LOW", "1/2 cup (LOW)", (_RD, _DVD)),
+    "kale": ("LOW", None, (_MONASH_BLOG, _RD)),
+    "kiwi": ("LOW", None, (_RD, _DVD)),
+    "pineapple": ("LOW", None, (_RD, _DVD)),
+    "pumpkin_seeds": ("LOW", "2 tbsp (LOW)", (_RD, _DVD)),
+    "raspberries": ("LOW", "1/3 cup (LOW)", (_RD,)),
+    "seaweed_nori": ("LOW", None, (_EAS, _RD)),
+    "sesame_seeds": ("LOW", "1 tbsp (LOW)", (_RD,)),
+    "sorghum": ("LOW", None, (_RD,)),
+    "spinach": ("LOW", None, (_MONASH_BLOG, _RD)),
+    "star_fruit": ("LOW", None, (_MONASH_BLOG, _RD)),
+    "sunflower_seeds": ("LOW", "2 tsp (LOW)", (_RD, _DVD)),
+    "tamari": ("LOW", None, (_MONASH_BLOG, _RD)),
+    "zucchini": ("LOW", "1/3 cup (LOW)", (_RD, _DVD)),
+    "tempeh": ("LOW", None, (_MONASH_BLOG, _RD)),
+    "miso_paste": ("LOW", None, (_RD, _DVD)),
+}
+# No published rating found: the earlier, more cautious level stays.
+UNCONFIRMED_LEVELS = {"tangelos": "MODERATE"}
+
+
+def apply_reviewed_levels(item: dict) -> None:
+    iid = item["id"]
+    if iid in REVIEWED_LEVELS:
+        level, serving, checked = REVIEWED_LEVELS[iid]
+        item["fodmapLevel"] = level
+        if serving:
+            item["servingNote"] = serving
+        kept = [s for s in item["sources"] if s not in checked and s != "Educational estimate"]
+        item["sources"] = list(checked) + kept
+        item["confidence"] = "moderate"
+    elif iid in UNCONFIRMED_LEVELS:
+        item["fodmapLevel"] = UNCONFIRMED_LEVELS[iid]
+        item["confidence"] = "low"
+
 
 # Always keep these research foods if present (useful dairy alternatives, etc.)
 FORCE_KEEP_IDS = {
@@ -1057,12 +1119,27 @@ def check_variants(items: list[dict]) -> None:
         raise SystemExit("Raw vs processed rule broken:\n  " + "\n  ".join(errors))
 
 
+# The 2-Step book's "moderate GOS" list holds six foods. A parser overrun once filed
+# the following example pages under it (about 200 rows rated MODERATE GOS).
+_SHORT_SECTION = "FOODS CONTAINING MODERATE AMOUNTS OF GALACTO-OLIGOSACCHARIDES"
+
+
+def check_extract(rows: list[dict]) -> None:
+    n = sum(
+        any(isinstance(s, dict) and s.get("section") == _SHORT_SECTION for s in r.get("sources") or [])
+        for r in rows
+    )
+    if n > 10:
+        raise SystemExit(f"Extract is mis-parsed: {n} foods under {_SHORT_SECTION}")
+
+
 def main() -> None:
     check_merge_lists()
     if not EXTRACT.exists():
         raise SystemExit(f"Missing extract: {EXTRACT}")
     extract = read_json(EXTRACT)
     research_list = extract["ingredients"] if isinstance(extract, dict) else extract
+    check_extract(research_list)
     alias_doc = read_json(ALIASES) if ALIASES.exists() else {"aliases": {}}
     alias_map = alias_doc.get("aliases") or {}
 
@@ -1174,6 +1251,7 @@ def main() -> None:
         raise SystemExit("Shipped research ids missing from the output: " + ", ".join(lost))
 
     for item in out_list:
+        apply_reviewed_levels(item)
         item.update(VERIFIED_OVERRIDES.get(item["id"], {}))
 
     check_variants(out_list)
