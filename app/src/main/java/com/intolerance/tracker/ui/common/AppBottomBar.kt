@@ -1,5 +1,8 @@
 package com.intolerance.tracker.ui.common
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,7 +45,19 @@ fun AppBottomBar(
                         modifier = Modifier.size(24.dp)
                     )
                 },
-                label = { Text(label) },
+                label = {
+                    // Five tabs leave little width on narrow screens: shrink the text rather than wrap it.
+                    Text(
+                        text = label,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
+                        autoSize = TextAutoSize.StepBased(
+                            minFontSize = 8.sp,
+                            maxFontSize = MaterialTheme.typography.labelMedium.fontSize
+                        )
+                    )
+                },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = colorScheme.primary,
                     selectedTextColor = colorScheme.primary,

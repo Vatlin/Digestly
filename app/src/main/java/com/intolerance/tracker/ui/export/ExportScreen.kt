@@ -1,5 +1,7 @@
 package com.intolerance.tracker.ui.export
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.intolerance.tracker.ui.common.AppButton
 
 import android.content.Intent
@@ -135,7 +137,11 @@ fun ExportScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { padding ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             DisclaimerBanner(stringResource(R.string.export_disclaimer))

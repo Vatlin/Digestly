@@ -1,5 +1,7 @@
 package com.intolerance.tracker.ui.fodmap
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.intolerance.tracker.ui.common.AppButton
 
 import androidx.compose.foundation.layout.Arrangement
@@ -36,7 +38,11 @@ fun FodmapOnboardingScreen(
 ) {
     Scaffold(topBar = { AppTopBar(title = stringResource(R.string.eligibility_title)) }) { padding ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(stringResource(R.string.onboarding_intro))
