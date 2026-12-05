@@ -7,6 +7,8 @@ import com.intolerance.tracker.ui.common.AppButton
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
@@ -42,10 +44,10 @@ import com.intolerance.tracker.ui.common.LocalizedLabels
 import com.intolerance.tracker.ui.common.SaveResultEffect
 import com.intolerance.tracker.ui.common.fodmapColor
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun AddCustomIngredientScreen(
-    onDone: () -> Unit,
+    onDone: (externalId: String?) -> Unit,
     onBack: () -> Unit,
     viewModel: AddCustomIngredientViewModel = hiltViewModel()
 ) {
@@ -55,7 +57,7 @@ fun AddCustomIngredientScreen(
         saved = state.saved,
         saveFailed = state.saveFailed,
         snackbarHostState = snackbarHostState,
-        onSaved = onDone,
+        onSaved = { onDone(state.savedExternalId) },
         onFailureShown = viewModel::saveFailureShown
     )
 
@@ -63,7 +65,13 @@ fun AddCustomIngredientScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             AppTopBar(
-                title = stringResource(R.string.add_custom_ingredient_title),
+                title = stringResource(
+                    if (state.isEditing) {
+                        R.string.edit_custom_ingredient_title
+                    } else {
+                        R.string.add_custom_ingredient_title
+                    }
+                ),
                 navigationIcon = { AppTopBarBackButton(onClick = onBack) }
             )
         }
@@ -106,8 +114,8 @@ fun AddCustomIngredientScreen(
             }
 
             Text(stringResource(R.string.fodmap_level_label), style = MaterialTheme.typography.labelLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("LOW", "MODERATE", "HIGH").forEach { level ->
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("LOW", "MODERATE", "HIGH", "UNKNOWN").forEach { level ->
                     AppFilterChip(
                         selected = state.fodmapLevel == level,
                         onClick = { viewModel.setFodmapLevel(level) },
@@ -139,7 +147,11 @@ fun AddCustomIngredientScreen(
                 modifier = Modifier.fillMaxWidth(),
                 enabled = state.canSave
             ) {
-                Text(stringResource(R.string.add_ingredient_button))
+                Text(
+                    stringResource(
+                        if (state.isEditing) R.string.save_ingredient_button else R.string.add_ingredient_button
+                    )
+                )
             }
         }
     }

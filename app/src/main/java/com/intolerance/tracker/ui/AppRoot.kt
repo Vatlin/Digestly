@@ -24,9 +24,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.common.AppBottomBar
+import com.intolerance.tracker.ui.locale.LocaleViewModel
 import com.intolerance.tracker.ui.navigation.AppNavHost
 import com.intolerance.tracker.ui.navigation.DeepLink
 import com.intolerance.tracker.ui.navigation.Routes
+import com.intolerance.tracker.ui.startup.LanguagePromptDialog
 import com.intolerance.tracker.ui.startup.StartupViewModel
 
 private val MaxContentWidth = 840.dp
@@ -36,7 +38,8 @@ fun FodmapGuideAppRoot(
     deepLink: DeepLink? = null,
     onDeepLinkConsumed: () -> Unit = {},
     startupViewModel: StartupViewModel = hiltViewModel(),
-    navigationViewModel: AppNavigationViewModel = hiltViewModel()
+    navigationViewModel: AppNavigationViewModel = hiltViewModel(),
+    localeViewModel: LocaleViewModel = hiltViewModel()
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -44,8 +47,21 @@ fun FodmapGuideAppRoot(
     val showLoggingTip by navigationViewModel.showLoggingTip.collectAsStateWithLifecycle()
     var step2DeepLinkChallengeId by remember { mutableStateOf<Long?>(null) }
 
+    val startup by startupViewModel.state.collectAsStateWithLifecycle()
+    val languagePromptPending by startupViewModel.languagePromptPending
+        .collectAsStateWithLifecycle(initialValue = false)
+
     LaunchedEffect(Unit) {
         startupViewModel.initialize()
+    }
+
+    if (startup.isReady && languagePromptPending) {
+        LanguagePromptDialog(
+            onSelect = { language ->
+                startupViewModel.dismissLanguagePrompt()
+                localeViewModel.setLanguage(language)
+            }
+        )
     }
 
     LaunchedEffect(currentRoute) {

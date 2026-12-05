@@ -3,6 +3,7 @@ package com.intolerance.tracker.ui.startup
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.intolerance.tracker.data.preferences.SettingsRepository
 import kotlinx.coroutines.flow.update
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,10 +18,17 @@ data class StartupState(
 
 @HiltViewModel
 class StartupViewModel @Inject constructor(
-    private val startupInitializer: StartupInitializer
+    private val startupInitializer: StartupInitializer,
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
+    val languagePromptPending = settingsRepository.languagePromptPending
+
     private val _state = MutableStateFlow(StartupState())
     val state = _state.asStateFlow()
+
+    fun dismissLanguagePrompt() {
+        viewModelScope.launch { settingsRepository.setLanguagePromptPending(false) }
+    }
 
     fun initialize() {
         viewModelScope.launch {

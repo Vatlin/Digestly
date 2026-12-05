@@ -44,7 +44,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val EXPORT = "export"
     const val INGREDIENT_DETAIL = "ingredients/detail/{externalId}"
-    const val ADD_CUSTOM_INGREDIENT = "ingredients/add_custom"
+    const val ADD_CUSTOM_INGREDIENT = "ingredients/add_custom?externalId={externalId}"
 
     fun analysisDetail(ingredientId: Long, outcomeType: OutcomeAnalysisType) =
         "analysis/$ingredientId/${outcomeType.name}"
@@ -55,4 +55,8 @@ object Routes {
     fun editOutcome(outcomeId: Long) = "edit_outcome/$outcomeId"
 
     fun ingredientDetail(externalId: String) = "ingredients/detail/$externalId"
+
+    fun addCustomIngredient() = "ingredients/add_custom"
+
+    fun editCustomIngredient(externalId: String) = "ingredients/add_custom?externalId=$externalId"
 }

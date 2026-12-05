@@ -80,6 +80,7 @@ class SettingsRepository @Inject constructor(
         val ingredientSeedVersion = intPreferencesKey("ingredient_seed_version")
         val themeMode = stringPreferencesKey("theme_mode")
         val appLanguage = stringPreferencesKey("app_language")
+        val languagePromptPending = booleanPreferencesKey("language_prompt_pending")
         val dailyRemindersEnabled = booleanPreferencesKey("daily_reminders_enabled")
         val fodmapRemindersEnabled = booleanPreferencesKey("fodmap_reminders_enabled")
         val dailyReminderHour = intPreferencesKey("daily_reminder_hour")
@@ -134,6 +135,18 @@ class SettingsRepository @Inject constructor(
     val appLanguage: Flow<AppLanguage> = context.dataStore.data.map {
         AppLanguage.parseOrNull(it[Keys.appLanguage]) ?: AppLanguage.ENGLISH
     }
+
+    /** True from a fresh install until the user has picked a language. */
+    val languagePromptPending: Flow<Boolean> = context.dataStore.data.map {
+        it[Keys.languagePromptPending] ?: false
+    }
+
+    suspend fun setLanguagePromptPending(pending: Boolean) {
+        context.dataStore.edit { it[Keys.languagePromptPending] = pending }
+    }
+
+    suspend fun hasStoredLanguage(): Boolean =
+        context.dataStore.data.map { Keys.appLanguage in it }.first()
 
     val dailyRemindersEnabled: Flow<Boolean> = context.dataStore.data.map {
         it[Keys.dailyRemindersEnabled] ?: false

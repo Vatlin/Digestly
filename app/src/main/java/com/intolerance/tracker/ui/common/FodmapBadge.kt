@@ -9,7 +9,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.automirrored.filled.Help
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -35,13 +34,13 @@ private data class FodmapBadgeStyle(
 )
 
 @Composable
-private fun fodmapBadgeStyle(level: String): FodmapBadgeStyle {
+private fun fodmapBadgeStyle(level: String): FodmapBadgeStyle? {
     val semantic = appSemanticColors()
     return when (level) {
         "LOW" -> FodmapBadgeStyle(Icons.Default.CheckCircle, semantic.success)
         "MODERATE" -> FodmapBadgeStyle(Icons.Default.Warning, semantic.warning)
         "HIGH" -> FodmapBadgeStyle(Icons.Default.Cancel, semantic.danger)
-        else -> FodmapBadgeStyle(Icons.AutoMirrored.Filled.Help, MaterialTheme.colorScheme.onSurfaceVariant)
+        else -> null
     }
 }
 
@@ -49,6 +48,7 @@ private fun fodmapBadgeStyle(level: String): FodmapBadgeStyle {
  * FODMAP rating shown as icon + container, never color alone. [compact] shows the icon only
  * (the level is still announced); the full form adds the text label, or [label] when given.
  * Set [decorative] when the level is already spoken by neighbouring text.
+ * Nothing is drawn for an unrated level such as "UNKNOWN".
  */
 @Composable
 fun FodmapBadge(
@@ -59,7 +59,7 @@ fun FodmapBadge(
     label: String? = null,
     outlined: Boolean = true
 ) {
-    val style = fodmapBadgeStyle(level)
+    val style = fodmapBadgeStyle(level) ?: return
     val text = label ?: LocalizedLabels.fodmapLevel(level)
     val semanticsModifier = if (decorative) {
         modifier.clearAndSetSemantics {}
@@ -91,4 +91,17 @@ fun FodmapBadge(
             )
         }
     }
+}
+
+@Composable
+fun fodmapColor(level: String) = when (level) {
+    "LOW" -> appSemanticColors().success
+    "MODERATE" -> appSemanticColors().warning
+    "HIGH" -> appSemanticColors().danger
+    else -> appSemanticColors().neutral
+}
+
+@Composable
+fun FodmapLevelDot(level: String, modifier: Modifier = Modifier, decorative: Boolean = false) {
+    FodmapBadge(level = level, modifier = modifier, compact = true, decorative = decorative)
 }

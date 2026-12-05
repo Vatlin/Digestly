@@ -6,15 +6,11 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.border
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
@@ -27,7 +23,6 @@ import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,13 +35,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import com.intolerance.tracker.R
-import com.intolerance.tracker.domain.model.BristolScale
-import com.intolerance.tracker.ui.common.FodmapBadge
+import com.intolerance.tracker.ui.common.AppAddFab
 import com.intolerance.tracker.ui.common.LocalizedLabels
-import com.intolerance.tracker.ui.common.SeverityPill
 import com.intolerance.tracker.ui.theme.Spacing
 
 @Composable
@@ -69,15 +61,6 @@ internal fun AddEntryMenu(
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 ExtendedFloatingActionButton(
-                    onClick = onLogOutcome,
-                    icon = { Icon(Icons.Default.Healing, contentDescription = null) },
-                    text = { Text(stringResource(R.string.log_gas_bristol)) },
-                    modifier = Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary, FloatingActionButtonDefaults.extendedFabShape),
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    contentColor = MaterialTheme.colorScheme.primary,
-                    elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
-                )
-                ExtendedFloatingActionButton(
                     onClick = onLogMeal,
                     icon = { Icon(Icons.Default.Restaurant, contentDescription = null) },
                     text = { Text(stringResource(R.string.log_meal_with_ingredients)) },
@@ -86,24 +69,21 @@ internal fun AddEntryMenu(
                     contentColor = MaterialTheme.colorScheme.primary,
                     elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
                 )
+                ExtendedFloatingActionButton(
+                    onClick = onLogOutcome,
+                    icon = { Icon(Icons.Default.Healing, contentDescription = null) },
+                    text = { Text(stringResource(R.string.log_gas_bristol)) },
+                    modifier = Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary, FloatingActionButtonDefaults.extendedFabShape),
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    contentColor = MaterialTheme.colorScheme.primary,
+                    elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
+                )
             }
         }
-        FloatingActionButton(
+        AppAddFab(
+            label = stringResource(R.string.cd_add_entry),
             onClick = onToggle,
-            shape = CircleShape,
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-            elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
-        ) {
-            Icon(
-                if (expanded) Icons.Default.Close else Icons.Default.Add,
-                contentDescription = null
-            )
-        }
-        Text(
-            text = stringResource(R.string.cd_add_entry),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            icon = if (expanded) Icons.Default.Close else Icons.Default.Add
         )
     }
 }

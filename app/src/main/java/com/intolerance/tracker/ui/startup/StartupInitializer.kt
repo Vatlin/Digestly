@@ -32,6 +32,10 @@ class StartupInitializer @Inject constructor(
 
             // Keeps the synchronous theme/language cache in step with DataStore.
             settingsRepository.refreshStartupCache()
+            // Must run before seeding: an unseeded database with no stored language means a fresh install.
+            if (settingsRepository.getIngredientSeedVersion() == 0 && !settingsRepository.hasStoredLanguage()) {
+                settingsRepository.setLanguagePromptPending(true)
+            }
             ingredientRepository.ensureSeeded()
             ingredientRepository.refreshBundledLocale(settingsRepository.getAppLanguage())
             fodmapRepository.ensureInitialized()

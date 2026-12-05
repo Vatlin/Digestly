@@ -13,6 +13,7 @@
     <string name="language_title">Language</string>
     <string name="language_english">English</string>
     <string name="language_french">Français</string>
+    <string name="language_prompt_title">Choose your language\nChoisissez votre langue</string>
 
     <!-- Theme -->
     <string name="appearance_title">Appearance</string>
@@ -264,10 +265,16 @@
     <string name="ingredient_default_title">Ingredient</string>
     <string name="disclaimer_fodmap_ratings">FODMAP ratings are educational estimates, not lab-tested values. Published lists sometimes disagree; when they do, we show the stricter estimate.</string>
     <string name="add_custom_ingredient">Add custom ingredient</string>
+    <string name="add_ingredient">Add ingredient</string>
+    <string name="filter_favorites">Favorites</string>
     <string name="add_custom_ingredient_title">Add custom ingredient</string>
     <string name="ingredient_name_label">Ingredient name</string>
     <string name="category_label">Category</string>
+    <string name="new_ingredient_button">New ingredient</string>
     <string name="add_ingredient_button">Add ingredient</string>
+    <string name="edit_custom_ingredient_title">Edit ingredient</string>
+    <string name="save_ingredient_button">Save</string>
+    <string name="cd_edit_ingredient">Edit</string>
     <string name="loading">Loading…</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
     <string name="retry">Try again</string>

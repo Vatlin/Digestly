@@ -8,8 +8,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -53,7 +51,6 @@ import com.intolerance.tracker.ui.common.FodmapBadge
 import com.intolerance.tracker.ui.common.IngredientCategories
 import com.intolerance.tracker.ui.theme.Spacing
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun SelectedIngredientsTray(
     selected: List<IngredientEntity>,
@@ -69,12 +66,12 @@ internal fun SelectedIngredientsTray(
         )
         return
     }
-    FlowRow(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
-        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
+    // One scrolling line, newest first so the ingredient just added is in view.
+    Row(
+        modifier = modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs)
     ) {
-        selected.forEach { ingredient ->
+        selected.asReversed().forEach { ingredient ->
             InputChip(
                 selected = true,
                 onClick = { onRemove(ingredient.id) },

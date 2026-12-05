@@ -89,6 +89,23 @@ class LogViewModelsTest {
     }
 
     @Test
+    fun ingredientCreatedFromTheMealForm_isSelectedAndTheRestIsKept() {
+        val vm = mealViewModel()
+        val apple = runBlocking { env.ingredients.getByExternalId("apple") }!!
+        vm.addIngredient(apple)
+        vm.setNotes("lunch out")
+        val externalId = runBlocking { env.ingredients.addCustomIngredient("Homemade jam", "condiment", "LOW") }
+
+        vm.addByExternalId(externalId)
+        waitFor {
+            vm.state.first { (it.form as? UiState.Content)?.value?.selectedIngredients?.size == 2 }
+        }
+
+        assertEquals("lunch out", vm.form().notes)
+        assertEquals(listOf("apple", externalId), vm.form().selectedIngredients.map { it.externalId })
+    }
+
+    @Test
     fun outcomeSave_calledTwice_logsOneOutcome() {
         val vm = LogOutcomeViewModel(SavedStateHandle(), env.diary)
         vm.setGas(2)
@@ -119,5 +136,24 @@ class LogViewModelsTest {
         waitFor { second.state.first { it.saved } }
 
         assertEquals(before + 1, runBlocking { env.db.ingredientDao().count() })
+    }
+
+    @Test
+    fun customIngredient_editPrefillsTheFormAndUpdatesTheSameRow() {
+        val externalId = runBlocking { env.ingredients.addCustomIngredient("Homemade jam", "condiment", "LOW") }
+        val before = runBlocking { env.db.ingredientDao().count() }
+        val vm = AddCustomIngredientViewModel(SavedStateHandle(mapOf("externalId" to externalId)), env.ingredients)
+        waitFor { vm.state.first { it.isLoaded } }
+        assertEquals("Homemade jam", vm.state.value.name)
+
+        vm.setName("Fig jam")
+        vm.setFodmapLevel("UNKNOWN")
+        vm.save()
+        waitFor { vm.state.first { it.saved } }
+
+        val edited = runBlocking { env.ingredients.getByExternalId(externalId) }!!
+        assertEquals("Fig jam", edited.name)
+        assertEquals("UNKNOWN", edited.fodmapLevel)
+        assertEquals(before, runBlocking { env.db.ingredientDao().count() })
     }
 }

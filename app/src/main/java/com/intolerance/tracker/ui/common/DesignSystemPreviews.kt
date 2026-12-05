@@ -25,7 +25,6 @@ private fun DesignSystemSample() {
                 FodmapBadge("LOW")
                 FodmapBadge("MODERATE")
                 FodmapBadge("HIGH")
-                FodmapBadge("UNKNOWN")
             }
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 FodmapBadge("LOW", compact = true)

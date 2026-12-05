@@ -1,7 +1,10 @@
 package com.intolerance.tracker.ui.diary
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -24,23 +27,28 @@ import androidx.compose.ui.res.stringResource
 import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.theme.Spacing
 
-/** Notes stay out of the way until asked for (or already filled in). */
+/** Notes stay out of the way until asked for (or already filled in). [trailing] shares the button's line. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun CollapsibleNotes(
     notes: String,
     onNotesChange: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    trailing: @Composable () -> Unit = {}
 ) {
     var expanded by rememberSaveable { mutableStateOf(notes.isNotBlank()) }
     Column(modifier = modifier) {
-        if (!expanded) {
-            TextButton(onClick = { expanded = true }) {
-                Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(Spacing.l))
-                Text(
-                    text = stringResource(R.string.add_a_note),
-                    modifier = Modifier.padding(start = Spacing.xs)
-                )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            if (!expanded) {
+                TextButton(onClick = { expanded = true }) {
+                    Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(Spacing.l))
+                    Text(
+                        text = stringResource(R.string.add_a_note),
+                        modifier = Modifier.padding(start = Spacing.xs)
+                    )
+                }
             }
+            trailing()
         }
         AnimatedVisibility(visible = expanded) {
             OutlinedTextField(

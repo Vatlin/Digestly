@@ -19,9 +19,10 @@ import javax.inject.Inject
 data class IngredientBrowserState(
     val query: String = "",
     val results: List<IngredientEntity> = emptyList(),
-    val filterLevel: String? = null,
+    /** Empty means every level. */
+    val filterLevels: Set<String> = emptySet(),
     val filterCategory: String? = null,
-    val lowFodmapOnly: Boolean = false,
+    val favoritesOnly: Boolean = false,
     /** True until the first search finishes, so "loading" is not mistaken for "no results". */
     val isLoading: Boolean = true,
     val hasError: Boolean = false
@@ -50,17 +51,8 @@ class IngredientBrowserViewModel @Inject constructor(
             if (debounce) delay(SEARCH_DEBOUNCE_MS)
             val current = _state.value
             runCatching {
-                if (current.filterLevel != null) {
-                    ingredientRepository.getByFodmapLevel(current.filterLevel)
-                        .filter { matchesFilters(it, current) }
-                        .filter { it.name.contains(current.query, ignoreCase = true) }
-                } else {
-                    ingredientRepository.searchFilteredAll(
-                        query = current.query,
-                        category = current.filterCategory,
-                        lowOnly = current.lowFodmapOnly
-                    )
-                }
+                ingredientRepository.searchFilteredAll(query = current.query, category = current.filterCategory)
+                    .filter { matchesChips(it, current) }
             }.onSuccess { results ->
                 _state.update { it.copy(results = results, isLoading = false, hasError = false) }
             }.onFailure { error ->
@@ -70,24 +62,26 @@ class IngredientBrowserViewModel @Inject constructor(
         }
     }
 
-    private fun matchesFilters(ingredient: IngredientEntity, state: IngredientBrowserState): Boolean {
-        if (state.filterCategory != null && ingredient.category != state.filterCategory) return false
-        if (state.lowFodmapOnly && ingredient.fodmapLevel != "LOW") return false
-        return true
+    private fun matchesChips(ingredient: IngredientEntity, state: IngredientBrowserState): Boolean {
+        if (state.filterLevels.isNotEmpty() && ingredient.fodmapLevel !in state.filterLevels) return false
+        return !state.favoritesOnly || ingredient.isFavorite
     }
 
-    fun setFilter(level: String?) {
-        _state.update { it.copy(filterLevel = level) }
+    fun toggleLevel(level: String) {
+        _state.update {
+            val levels = if (level in it.filterLevels) it.filterLevels - level else it.filterLevels + level
+            it.copy(filterLevels = levels)
+        }
+        runSearch(debounce = false)
+    }
+
+    fun toggleFavoritesOnly() {
+        _state.update { it.copy(favoritesOnly = !it.favoritesOnly) }
         runSearch(debounce = false)
     }
 
     fun setCategory(category: String?) {
         _state.update { it.copy(filterCategory = category) }
-        runSearch(debounce = false)
-    }
-
-    fun setLowFodmapOnly(enabled: Boolean) {
-        _state.update { it.copy(lowFodmapOnly = enabled) }
         runSearch(debounce = false)
     }
 

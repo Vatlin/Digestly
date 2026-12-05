@@ -61,7 +61,11 @@ class LogMealViewModel @Inject constructor(
         if (ids.isEmpty()) return
         viewModelScope.launch {
             val byId = ingredientRepository.getByIds(ids).associateBy { it.id }
-            updateForm { it.copy(selectedIngredients = ids.mapNotNull(byId::get)) }
+            // Merged, so an ingredient added while the draft was loading is not overwritten.
+            updateForm { form ->
+                val restored = ids.mapNotNull(byId::get)
+                form.copy(selectedIngredients = (restored + form.selectedIngredients).distinctBy { it.id })
+            }
         }
     }
 
@@ -157,6 +161,13 @@ class LogMealViewModel @Inject constructor(
         if (!added) return
         updateForm { it.copy(selectedIngredients = it.selectedIngredients + ingredient) }
         search("")
+    }
+
+    /** Selects an ingredient created from this form, identified by its external id. */
+    fun addByExternalId(externalId: String) {
+        viewModelScope.launch {
+            ingredientRepository.getByExternalId(externalId)?.let(::addIngredient)
+        }
     }
 
     fun removeIngredient(ingredientId: Long) {

@@ -9,7 +9,6 @@ import com.intolerance.tracker.ui.common.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -25,10 +24,12 @@ class IngredientDetailViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            val ingredient = ingredientRepository.getByExternalId(externalId)
-            _state.value = when (ingredient) {
-                null -> UiState.Error(NOT_FOUND_MESSAGE_KEY)
-                else -> UiState.Content(ingredient)
+            // Observed so that edits and favorite changes show up without reloading.
+            ingredientRepository.observeByExternalId(externalId).collect { ingredient ->
+                _state.value = when (ingredient) {
+                    null -> UiState.Error(NOT_FOUND_MESSAGE_KEY)
+                    else -> UiState.Content(ingredient)
+                }
             }
         }
     }
@@ -37,14 +38,6 @@ class IngredientDetailViewModel @Inject constructor(
         val ingredient = (_state.value as? UiState.Content)?.value ?: return
         viewModelScope.launch {
             ingredientRepository.toggleFavorite(ingredient.id, !ingredient.isFavorite)
-            _state.update { current ->
-                when (current) {
-                    is UiState.Content -> UiState.Content(
-                        ingredient.copy(isFavorite = !ingredient.isFavorite)
-                    )
-                    else -> current
-                }
-            }
         }
     }
 

@@ -7,7 +7,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -35,19 +39,28 @@ import com.intolerance.tracker.ui.common.UiStateContent
 @Composable
 fun IngredientDetailScreen(
     onBack: () -> Unit,
+    onEdit: (externalId: String) -> Unit,
     viewModel: IngredientDetailViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val title = when (val current = state) {
-        is UiState.Content -> current.value.name
-        else -> stringResource(R.string.ingredient_default_title)
-    }
+    val shown = (state as? UiState.Content)?.value
+    val title = shown?.name ?: stringResource(R.string.ingredient_default_title)
 
     Scaffold(
         topBar = {
             AppTopBar(
                 title = title,
-                navigationIcon = { AppTopBarBackButton(onClick = onBack) }
+                navigationIcon = { AppTopBarBackButton(onClick = onBack) },
+                actions = {
+                    if (shown?.isCustom == true) {
+                        IconButton(onClick = { onEdit(shown.externalId) }) {
+                            Icon(
+                                Icons.Default.Edit,
+                                contentDescription = stringResource(R.string.cd_edit_ingredient)
+                            )
+                        }
+                    }
+                }
             )
         }
     ) { padding ->

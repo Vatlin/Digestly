@@ -13,9 +13,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -41,6 +45,16 @@ import com.intolerance.tracker.ui.more.SettingsScreen
 import com.intolerance.tracker.ui.organizer.AddCustomIngredientScreen
 import com.intolerance.tracker.ui.organizer.IngredientBrowserScreen
 import com.intolerance.tracker.ui.organizer.IngredientDetailScreen
+
+private const val KEY_ADDED_INGREDIENT = "added_ingredient_external_id"
+
+@Composable
+private fun NavBackStackEntry.addedIngredientId(): State<String?> =
+    savedStateHandle.getStateFlow<String?>(KEY_ADDED_INGREDIENT, null).collectAsStateWithLifecycle()
+
+private fun NavBackStackEntry.clearAddedIngredientId() {
+    savedStateHandle[KEY_ADDED_INGREDIENT] = null
+}
 
 @Composable
 fun AppNavHost(
@@ -120,10 +134,13 @@ fun AppNavHost(
                 onBack = { navController.popBackStack() }
             )
         }
-        composable(Routes.LOG_MEAL) {
+        composable(Routes.LOG_MEAL) { backStack ->
+            val addedIngredientId by backStack.addedIngredientId()
             LogMealScreen(
                 onDone = { navController.popBackStack(Routes.DIARY, false) },
-                onAddCustom = { navController.navigate(Routes.ADD_CUSTOM_INGREDIENT) }
+                onAddCustom = { navController.navigate(Routes.addCustomIngredient()) },
+                addedIngredientId = addedIngredientId,
+                onAddedIngredientHandled = backStack::clearAddedIngredientId
             )
         }
         composable(
@@ -137,10 +154,13 @@ fun AppNavHost(
             )
         ) { backStack ->
             val isDuplicate = backStack.arguments?.getBoolean("duplicate") == true
+            val addedIngredientId by backStack.addedIngredientId()
             LogMealScreen(
                 onDone = { navController.popBackStack() },
                 isDuplicate = isDuplicate,
-                onAddCustom = { navController.navigate(Routes.ADD_CUSTOM_INGREDIENT) }
+                onAddCustom = { navController.navigate(Routes.addCustomIngredient()) },
+                addedIngredientId = addedIngredientId,
+                onAddedIngredientHandled = backStack::clearAddedIngredientId
             )
         }
         composable(Routes.LOG_OUTCOME) {
@@ -158,21 +178,40 @@ fun AppNavHost(
                 onIngredientClick = { externalId ->
                     navController.navigate(Routes.ingredientDetail(externalId))
                 },
-                onAddCustomClick = { navController.navigate(Routes.ADD_CUSTOM_INGREDIENT) }
+                onAddCustomClick = { navController.navigate(Routes.addCustomIngredient()) }
             )
         }
-        composable(Routes.ADD_CUSTOM_INGREDIENT) {
+        composable(
+            route = Routes.ADD_CUSTOM_INGREDIENT,
+            arguments = listOf(
+                navArgument("externalId") {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                }
+            )
+        ) { backStack ->
+            val isEditing = backStack.arguments?.getString("externalId") != null
             AddCustomIngredientScreen(
-                onDone = { navController.popBackStack() },
+                onDone = { externalId ->
+                    // Hands the new ingredient back to the screen underneath, which may be a meal form.
+                    if (!isEditing) {
+                        navController.previousBackStackEntry?.savedStateHandle?.set(KEY_ADDED_INGREDIENT, externalId)
+                    }
+                    navController.popBackStack()
+                },
                 onBack = { navController.popBackStack() }
             )
         }
         composable(
             route = Routes.INGREDIENT_DETAIL,
             arguments = listOf(navArgument("externalId") { type = NavType.StringType })
-        ) { backStack ->
+        ) {
             IngredientDetailScreen(
-                onBack = { navController.popBackStack() }
+                onBack = { navController.popBackStack() },
+                onEdit = { externalId ->
+                    navController.navigate(Routes.editCustomIngredient(externalId))
+                }
             )
         }
         composable(Routes.FODMAP) {

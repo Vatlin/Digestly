@@ -13,6 +13,7 @@
     <string name="language_title">Langue</string>
     <string name="language_english">English</string>
     <string name="language_french">Français</string>
+    <string name="language_prompt_title">Choose your language\nChoisissez votre langue</string>
 
     <!-- Theme -->
     <string name="appearance_title">Apparence</string>
@@ -264,10 +265,16 @@
     <string name="ingredient_default_title">Ingrédient</string>
     <string name="disclaimer_fodmap_ratings">Les classifications FODMAP sont des estimations éducatives, pas des valeurs de laboratoire. Les listes publiées divergent parfois ; dans ce cas, nous affichons l\'estimation la plus stricte.</string>
     <string name="add_custom_ingredient">Ajouter un ingrédient personnalisé</string>
+    <string name="add_ingredient">Ajouter un ingrédient</string>
+    <string name="filter_favorites">Favoris</string>
     <string name="add_custom_ingredient_title">Ajouter un ingrédient personnalisé</string>
     <string name="ingredient_name_label">Nom de l\'ingrédient</string>
     <string name="category_label">Catégorie</string>
+    <string name="new_ingredient_button">Nouvel ingrédient</string>
     <string name="add_ingredient_button">Ajouter l\'ingrédient</string>
+    <string name="edit_custom_ingredient_title">Modifier l\'ingrédient</string>
+    <string name="save_ingredient_button">Enregistrer</string>
+    <string name="cd_edit_ingredient">Modifier</string>
     <string name="loading">Chargement…</string>
     <string name="error_generic">Une erreur s\'est produite. Veuillez réessayer.</string>
     <string name="retry">Réessayer</string>
