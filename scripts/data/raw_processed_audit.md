@@ -70,7 +70,7 @@ R = [tableau L. Renlund, diététicienne, 2023](https://laurenrenlund.com/wp-con
 - Chou de Milan : portion faible plus petite (½ tasse, R) que le chou vert ; pas d'entrée distincte.
 - Pois mange-tout (M) : R donne 5 gousses en portion faible ; pois « snap » 4 gousses. Pas d'entrée distincte.
 - Épeautre brut : élevé (R), voir ci-dessous.
-- Tableau des aliments : céleri, patate douce, noix de coco, quinoa et amandes sont en « à volonté » avec un niveau M (antérieur à cette correction).
+- Tableau des aliments : céleri, patate douce, noix de coco, quinoa et amandes sont rangés dans « à volonté » dans `food_chart.json`, mais notés M. Rien à changer : l'écran les affiche déjà à part, dans la section « portion à surveiller » (`FodmapFoodChartScreen`).
 
 ## Bases ou transformés manquants
 
