@@ -634,7 +634,8 @@ def find_monash_classification(classifications: list[dict]) -> dict | None:
     """Prefer an explicit Monash App / Monash list entry when present."""
     for c in classifications:
         label = (c.get("list") or "").strip().lower()
-        if "monash" in label:
+        # listClassifications already carry the display name (see LIST_DISPLAY_NAMES)
+        if "monash" in label or label in {v.lower() for v in LIST_DISPLAY_NAMES.values()}:
             return c
     return None
 
