@@ -60,6 +60,22 @@ class AliasAssetTest {
         return (0 until array.length()).map { array.getString(it) }.toSet()
     }
 
+    /** Guards ids added after v1.0.3: removing one needs an alias or an intentional drop. */
+    @Test
+    fun everySeedVersion20IdStillResolves() {
+        val current = ingredientIds("src/main/assets/ingredients.json")
+        val root = JSONObject(
+            File("src/main/assets/migrations/ingredient_external_id_aliases_v11.json").readText()
+        )
+        val aliases = root.getJSONObject("aliases")
+        val drops = root.getJSONArray("intentionalDrops")
+        val allowed = (0 until drops.length()).map { drops.getString(it) }.toSet()
+        val snapshot = JSONArray(File("src/test/resources/current_ingredient_ids.json").readText())
+        val orphaned = (0 until snapshot.length()).map { snapshot.getString(it) }
+            .filter { it !in current && !aliases.has(it) && it !in allowed }
+        assertTrue("Ids with no alias and not allow-listed: $orphaned", orphaned.isEmpty())
+    }
+
     @Test
     fun englishAndFrenchHaveSameIngredientIds() {
         val en = ingredientIds("src/main/assets/ingredients.json")

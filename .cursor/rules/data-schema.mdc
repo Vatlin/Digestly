@@ -72,6 +72,13 @@ Sections: `[MEALS]`, `[OUTCOMES]`, `[FODMAP_PROGRESS]`. V2 adds `timestamp_epoch
 
 **food_chart.json** categories: `{ id, label, emoji, eatFreely[], avoid[] }` — items are `string` id **or** `{ id, label }` (`FoodChartItem.fromJson`).
 
+## Raw vs processed ingredients
+
+- One entry for the raw food. A processed product gets its own entry only if its FODMAP level differs, or the level matches but the safe portion is clearly different (factor 2 or more). Otherwise it is a synonym of the raw entry.
+- Already shipped ids are kept. Removing one needs an alias in the script (`MERGE_IDS`) and in `ingredient_external_id_aliases_v11.json`.
+- Register processed entries in `VARIANTS` (build script, which enforces the rule). Findings: `scripts/data/raw_processed_audit.md`.
+- No FODMAP level without a source.
+
 ## Ingredient seed playbook (`IngredientRepository.ensureSeeded`)
 
 - Regenerate via `scripts/generate_ingredients.ps1` / `scripts/build_canonical_ingredients.py` — do **not** hand-edit full ignored `ingredients*.json` dumps in context.

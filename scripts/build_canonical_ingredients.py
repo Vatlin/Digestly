@@ -75,6 +75,11 @@ SOURCE_LABELS = {
     "The Low-FODMAP Cookbook": "Low-FODMAP Cookbook",
 }
 
+# Raw vs processed rule: one entry for the raw food; a processed product gets its
+# own entry only if its FODMAP level differs, or the level matches but the safe
+# portion is clearly different (factor 2 or more). Otherwise it is a synonym.
+# Existing ids are kept. See VARIANTS and scripts/data/raw_processed_audit.md.
+
 # Form splits: research raw id / alias → preferred production id when keep separate
 FORM_SPLITS = {
     "banana_unripe": "banana_unripe",
@@ -131,7 +136,8 @@ MERGE_IDS = {
     "sugar_snap_peas": "snow_peas",
     "bocconcini": "mozzarella_cheese",
     "lactose_free_yogurt": "greek_yoghurt_lactose_free",
-    "soy_milk": "soy_milk_soy_protein",
+    "soy": "soybeans",
+    "soy_milk": "soy_milk_whole_bean",
     "spelt": "spelt_sourdough_bread",
     "pasta": "wheat_pasta",
 }
@@ -286,7 +292,6 @@ DROP_IDS = {
     "sugar_snap_peas",
     "bocconcini",
     "lactose_free_yogurt",
-    "soy_milk",
     "spelt",
     "pasta",
     "isomalt",
@@ -339,9 +344,65 @@ DROP_IDS = {
     "couscous_gluten_free",  # removed by request; no alias (regular couscous is HIGH FODMAP)
 }
 
+# Ids in both DROP_IDS and MERGE_IDS: the research row is discarded and the merge
+# entry only records where the id went. Anything dropped this way never reaches the
+# survivor's rating, so each one must be reviewed before it is listed here.
+REVIEWED_DROPPED_MERGES = {
+    "agave_nectar", "artichokes_globe", "asian_pears", "bell_peppers", "bocconcini",
+    "dragonfruit", "flaxseed", "green_peas_more_than_cup", "lactose_free_yogurt",
+    "leeks", "millet_puffed_millet", "mozzarella", "mushrooms", "oats_rolled_oats",
+    "pasta", "pomegranates", "pomegranates_more_than_cup_seeds", "rambutans",
+    "rambutans_more_than_4_fresh", "savoy_cabbage", "snow_peas_diet",
+    "some_spelt_sourdough_breads", "spelt", "sugar_snap_peas",
+    "sweet_corn_more_than_cob", "tomatoes", "white_peaches",
+}
+
+# Processed / derived entries: variant id -> (raw base id, why it is a separate entry)
+#   "level"   its FODMAP level differs from the base (checked)
+#   "portion" same level, clearly different safe portion (needs a serving note)
+#   "legacy"  same level and portion, kept because the id already shipped
+VARIANTS = {
+    "evaporated_milk": ("cow_s_milk", "portion"),
+    "powdered_milk": ("cow_s_milk", "legacy"),
+    "sweetened_condensed_milk": ("cow_s_milk", "legacy"),
+    "natural_yoghurt_regular": ("cow_s_milk", "legacy"),
+    "lactose_free_milk": ("cow_s_milk", "level"),
+    "greek_yoghurt_lactose_free": ("cow_s_milk", "level"),
+    "butter": ("cow_s_milk", "level"),
+    "ghee": ("cow_s_milk", "level"),
+    "brie_cheese": ("cow_s_milk", "level"),
+    "feta_cheese": ("cow_s_milk", "level"),
+    "mozzarella_cheese": ("cow_s_milk", "level"),
+    "hard_cheese_cheddar": ("cow_s_milk", "level"),
+    "parmesan_cheese": ("cow_s_milk", "level"),
+    "soy_milk_whole_bean": ("soybeans", "level"),
+    "soy_milk_soy_protein": ("soybeans", "level"),
+    "tofu_firm": ("soybeans", "level"),
+    "tempeh": ("soybeans", "level"),
+    "miso_paste": ("soybeans", "level"),
+    "tamari": ("soybeans", "legacy"),
+    "corn_polenta": ("sweet_corn", "level"),
+    "corn_tortilla": ("sweet_corn", "level"),
+    "garlic_infused_oil": ("garlic", "level"),
+    "apple_juice": ("apple", "legacy"),
+    "orange_juice": ("orange", "level"),
+    "prunes": ("plum", "legacy"),
+    "coconut_milk": ("coconut", "legacy"),
+    "coconut_water": ("coconut", "level"),
+    "coconut_oil": ("coconut", "level"),
+    "rice_brown": ("rice_white", "legacy"),
+    "rice_noodles": ("rice_white", "legacy"),
+    "rice_paper": ("rice_white", "legacy"),
+    "almond_milk_unsweetened": ("almonds", "level"),
+    "soba_noodles": ("buckwheat", "level"),
+    "banana_unripe": ("banana_ripe", "level"),
+}
+
 # Always keep these research foods if present (useful dairy alternatives, etc.)
 FORCE_KEEP_IDS = {
     "sheep_s_milk",
+    "soybeans",
+    "soy_milk_whole_bean",
 }
 
 # Salvageable renames (id → display name)
@@ -359,6 +420,9 @@ NAME_OVERRIDES = {
     "wheat": "Wheat",
     "oat_milk_most_varieties": "Oat milk",
     "rice_milk_most_varieties": "Rice milk",
+    "soybeans": "Soybeans",
+    "soy_milk_whole_bean": "Soy milk (from whole soybeans)",
+    "soy_milk_soy_protein": "Soy milk (from soy protein)",
 }
 
 # Category fixes that should survive research overlays.
@@ -369,6 +433,8 @@ CATEGORY_OVERRIDES = {
     "coconut_cream": "nut_seed",
     "millet_puffed_millet": "grain",
     "agave_syrup": "condiment",
+    "soybeans": "legume",
+    "soy_milk_whole_bean": "beverage",
     "spelt": "grain",
     "relishes_many_varieties": "condiment",
 }
@@ -859,7 +925,7 @@ def enrich(legacy_prod: dict, research_prod: dict) -> dict:
 
 
 # 280 minus the 76 duplicate/junk rows in DROP_IDS: do not backfill with low-score extras
-MAX_INGREDIENTS = 204
+MAX_INGREDIENTS = 206
 
 NAMES_FR = ROOT / "scripts" / "data" / "ingredient_names_fr.json"
 
@@ -931,7 +997,37 @@ def localize_fr(item):
     return fr
 
 
+def check_merge_lists() -> None:
+    unreviewed = sorted((DROP_IDS & set(MERGE_IDS)) - REVIEWED_DROPPED_MERGES)
+    if unreviewed:
+        raise SystemExit(
+            "Ids in both DROP_IDS and MERGE_IDS lose their rating before the merge: "
+            + ", ".join(unreviewed)
+        )
+
+
+def check_variants(items: list[dict]) -> None:
+    """Enforce the raw vs processed rule on the final list."""
+    by_id = {i["id"]: i for i in items}
+    errors = []
+    for vid, (base_id, reason) in VARIANTS.items():
+        variant, base = by_id.get(vid), by_id.get(base_id)
+        if variant is None or base is None:
+            errors.append(f"{vid} -> {base_id}: id missing from the output")
+        elif reason == "level":
+            if variant["fodmapLevel"] == base["fodmapLevel"]:
+                errors.append(f"{vid} -> {base_id}: both {base['fodmapLevel']}, should be a synonym")
+        elif reason == "portion":
+            if not variant.get("servingNote"):
+                errors.append(f"{vid} -> {base_id}: portion variant without a serving note")
+        elif reason != "legacy":
+            errors.append(f"{vid} -> {base_id}: unknown reason {reason!r}")
+    if errors:
+        raise SystemExit("Raw vs processed rule broken:\n  " + "\n  ".join(errors))
+
+
 def main() -> None:
+    check_merge_lists()
     if not EXTRACT.exists():
         raise SystemExit(f"Missing extract: {EXTRACT}")
     extract = read_json(EXTRACT)
@@ -1090,6 +1186,8 @@ def main() -> None:
         drop_ids = {i["id"] for i in extras_sorted[:drop_n]}
         out_list = [i for i in out_list if i["id"] not in drop_ids]
         dropped.extend(sorted(drop_ids))
+
+    check_variants(out_list)
 
     payload = {"ingredients": out_list}
     OUT_EN.parent.mkdir(parents=True, exist_ok=True)

@@ -1,13 +1,13 @@
 # Ingredient seed coverage report
 
-- Production count: **204**
+- Production count: **206**
 - Legacy seed count: 183
-- Research rows kept (pre-merge): 302; dropped junk: 338
+- Research rows kept (pre-merge): 303; dropped junk: 336
 - Enriched legacy ids from research: 77
-- New ids added from research: 159
+- New ids added from research: 160
 - Chart ids required: 126
 - Chart ids missing: **0**
-- ratingAgreement DISAGREE/AGREE/SINGLE: 11/7/1
+- ratingAgreement DISAGREE/AGREE/SINGLE: 12/7/1
 
 ## Categories
 
@@ -15,11 +15,11 @@
 - fruit: 41
 - grain: 28
 - condiment: 27
-- beverage: 13
+- beverage: 14
 - nut_seed: 13
 - dairy: 11
 - animal: 10
-- legume: 9
+- legume: 10
 
 ## Missing chart ids
 
@@ -37,4 +37,5 @@ None. All food_chart.json ids resolve.
 - `papaya` Papaya: level=LOW lists=5
 - `pecans` Pecans: level=LOW lists=3
 - `quinoa` Quinoa: level=MODERATE lists=2
+- `soybeans` Soybeans: level=MODERATE lists=5
 - `walnuts` Walnuts: level=LOW lists=3

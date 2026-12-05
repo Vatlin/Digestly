@@ -674,8 +674,19 @@
   "synonyms": []
  },
  "soy_milk_soy_protein": {
-  "name": "Lait de soja (protéine de soja)",
+  "name": "Lait de soja (protéines de soja)",
   "synonyms": []
+ },
+ "soy_milk_whole_bean": {
+  "name": "Lait de soja (graines entières)",
+  "synonyms": []
+ },
+ "soybeans": {
+  "name": "Soja",
+  "synonyms": [
+   "Graines de soja",
+   "Fèves de soja"
+  ]
  },
  "spelt_sourdough_bread": {
   "name": "Pain au levain d'épeautre",

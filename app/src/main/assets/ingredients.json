@@ -3227,8 +3227,67 @@
       "listClassifications": []
     },
     {
+      "id": "soybeans",
+      "name": "Soybeans",
+      "synonyms": [],
+      "category": "legume",
+      "fodmapLevel": "MODERATE",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "REED comparison lists",
+        "Complete Low-FODMAP Diet"
+      ],
+      "confidence": "low",
+      "ratingAgreement": "DISAGREE",
+      "listClassifications": [
+        {
+          "list": "Community reference",
+          "level": "MODERATE",
+          "fodmapTags": []
+        },
+        {
+          "list": "Pensabene",
+          "level": "LOW",
+          "fodmapTags": []
+        },
+        {
+          "list": "Casellas",
+          "level": "HIGH",
+          "fodmapTags": []
+        },
+        {
+          "list": "Perez y Lopez",
+          "level": "LOW",
+          "fodmapTags": []
+        },
+        {
+          "list": "Ispiryan 1",
+          "level": "LOW",
+          "fodmapTags": []
+        }
+      ]
+    },
+    {
+      "id": "soy_milk_whole_bean",
+      "name": "Soy milk (from whole soybeans)",
+      "synonyms": [],
+      "category": "beverage",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "GOS"
+      ],
+      "servingNote": "",
+      "sources": [
+        "2-Step Low-FODMAP Eating Plan"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
       "id": "soy_milk_soy_protein",
-      "name": "Soy milk (soy protein)",
+      "name": "Soy milk (from soy protein)",
       "synonyms": [],
       "category": "beverage",
       "fodmapLevel": "LOW",

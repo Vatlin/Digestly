@@ -51,12 +51,14 @@ Les constats viennent d'une lecture du code ; rien n'a été testé sur appareil
 
 ## Lot 3 : données ingrédients
 
-Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de données demande : nom français dans `scripts/data/ingredient_names_fr.json`, hausse de `INGREDIENT_SEED_VERSION` (20 aujourd'hui) et de `MAX_INGREDIENTS` (204).
+Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de données demande : nom français dans `scripts/data/ingredient_names_fr.json`, hausse de `INGREDIENT_SEED_VERSION` (21 aujourd'hui) et de `MAX_INGREDIENTS` (206).
 
-- [ ] **Décider la règle « brut / transformé »** (S, à faire en premier)
-  - Proposition : un produit brut, plus les produits transformés seulement si leur niveau FODMAP diffère. Exemple : « Soja », puis les dérivés qui diffèrent.
+- [x] **Décider la règle « brut / transformé »** (S, à faire en premier)
+  - **Règle (2026-12-06)** : un produit brut ; un produit transformé n'a sa propre entrée que si son niveau FODMAP diffère, ou si la portion est nettement différente (facteur 2 ou plus). Sinon c'est un synonyme. Les identifiants existants sont conservés.
+  - Appliquée dans le script (`VARIANTS`) ; audit dans `scripts/data/raw_processed_audit.md`.
+  - Soja traité : « Soja » et « Lait de soja (graines entières) » ajoutés ; build et vérification sur appareil à faire.
   - Tout identifiant supprimé doit être ajouté aux alias (script et `migrations/ingredient_external_id_aliases_v11.json`) pour ne pas casser les repas enregistrés.
-  - Attention : le soja brut, le lait de soja et la protéine de soja n'ont pas forcément le même niveau. Vérifier avant de fusionner `soy_milk_soy_protein`.
+- [ ] **Traiter les constats de l'audit** (M) : niveaux masqués à vérifier, bases manquantes (blé, épeautre, conserves), sources du lait de soja (protéines) et de l'huile à l'ail, tri inversé au-delà de `MAX_INGREDIENTS`.
 - [ ] **Ajouter les ingrédients demandés** (M)
 
 | Ingrédient | État actuel |
@@ -66,7 +68,7 @@ Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de do
 | Skyr | absent |
 | Tofu soyeux | absent (seul « Tofu ferme ») |
 | Crème de soja | absent |
-| Protéines de soja | fusionné avec « Lait de soja » : à séparer si le niveau diffère |
+| Protéines de soja | absent (les deux laits de soja sont maintenant séparés) |
 | Levure de bière | absent |
 | Fécule de maïs | absent |
 | Fécule de pomme de terre | absent |
@@ -77,7 +79,7 @@ Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de do
 
 - [ ] **Liste des 200 ingrédients les plus courants** (L)
   1. Établir la liste (usage français en priorité).
-  2. La comparer aux 204 ingrédients actuels.
+  2. La comparer aux 206 ingrédients actuels.
   3. Rechercher chaque manquant individuellement. Priorité aux sources de référence (université Monash, FODMAP Friendly, publications), et pas au premier résultat Google : les listes se contredisent souvent.
   4. Noter pour chacun : niveau, groupes FODMAP, portion, sources, accord ou désaccord.
   5. Relecture par toi avant intégration. Sans source fiable, ne pas attribuer de niveau.
