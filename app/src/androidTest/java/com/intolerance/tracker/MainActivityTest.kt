@@ -1,7 +1,8 @@
 package com.intolerance.tracker
 
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -15,6 +16,7 @@ class MainActivityTest {
 
     @Test
     fun diaryTabIsDisplayed() {
-        composeRule.onNodeWithText("Diary").assertExists()
+        // The screen title says "Diary" too; only the tab is selectable.
+        composeRule.onNode(hasText("Diary") and isSelectable()).assertExists()
     }
 }

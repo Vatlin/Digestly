@@ -139,6 +139,8 @@ dependencies {
     androidTestImplementation(libs.composeUiTestJunit4)
     debugImplementation(libs.composeUiTooling)
     debugImplementation(libs.composeUiTestManifest)
+    // room-testing needs this version to read the exported schemas; the app APK decides what tests get.
+    debugImplementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1")
 }
 
 detekt {

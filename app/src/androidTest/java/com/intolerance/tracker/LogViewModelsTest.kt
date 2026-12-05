@@ -1,6 +1,7 @@
 package com.intolerance.tracker
 
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.intolerance.tracker.data.local.entity.MealType
 import com.intolerance.tracker.ui.common.UiState
@@ -9,6 +10,8 @@ import com.intolerance.tracker.ui.diary.LogMealViewModel
 import com.intolerance.tracker.ui.diary.LogOutcomeViewModel
 import com.intolerance.tracker.ui.organizer.AddCustomIngredientViewModel
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -59,6 +62,8 @@ class LogViewModelsTest {
         val vm = mealViewModel()
         val apple = runBlocking { env.ingredients.getByExternalId("apple") }!!
         vm.addIngredient(apple)
+        // The form's own queries must be over, or closing the database crashes them instead of the save.
+        waitFor { vm.viewModelScope.coroutineContext.job.children.toList().joinAll() }
         env.db.close()
 
         vm.save()
