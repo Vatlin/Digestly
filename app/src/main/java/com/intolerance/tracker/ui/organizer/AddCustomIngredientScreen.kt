@@ -37,7 +37,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.common.AppTopBar
 import com.intolerance.tracker.ui.common.AppTopBarBackButton
-import com.intolerance.tracker.ui.common.DisclaimerBanner
 import com.intolerance.tracker.ui.common.FodmapLevelDot
 import com.intolerance.tracker.ui.common.IngredientCategories
 import com.intolerance.tracker.ui.common.LocalizedLabels
@@ -85,8 +84,6 @@ fun AddCustomIngredientScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            DisclaimerBanner(stringResource(R.string.disclaimer_fodmap_ratings))
-
             OutlinedTextField(
                 value = state.name,
                 onValueChange = viewModel::setName,
