@@ -25,7 +25,7 @@ Seven batches were applied, one commit each (see `git log`). Nothing was built o
 | M7 unsigned release | fixed | `packageRelease`/`packageReleaseBundle` fail without `keystore.properties` |
 | M12 `toTimestamp` default | fixed | now required |
 | M13 `runBlocking` at start | fixed | theme/language come from a SharedPreferences cache; the first launch after updating starts with defaults and switches once DataStore is read (no blocking, no `runBlocking` left in `main`) |
-| M14 night splash | fixed | |
+| M14 night splash | fixed | `values-night` splash is dark ONLY when the effective night mode is night. The effective mode comes from the in-app theme via `applyThemeMode` (`AppCompatDelegate` + `UiModeManager`). Do not "fix" the splash by editing the night/light colors; see `.cursor/rules/ui-design.mdc` "Splash and theme". |
 | M16 / file sizes | fixed | five UI files split; no UI file over 250, no other over 350 |
 | Low items | fixed | `valueOf` guards, resume-aware notification hint, private lock-screen notification, `CancellationException` rethrow, progress-only CSV import, transactions in `FodmapRepository`, PDF close + wrapping + recent exports kept, formula-guard round trip, FR food-chart BOM (+ `AssetEncodingTest`), emoji / Bristol / date-field a11y, FR `cd_bristol_type`, `TIME_SET` reschedule, launcher accent resource, Vico keep-all rule removed, `push-release.ps1` hardened |
 
