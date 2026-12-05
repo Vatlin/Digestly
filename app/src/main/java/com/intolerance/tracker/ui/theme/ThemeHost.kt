@@ -1,7 +1,10 @@
 package com.intolerance.tracker.ui.theme
 
+import android.app.UiModeManager
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -43,6 +46,25 @@ fun resolveDarkTheme(themeMode: ThemeMode, context: Context): Boolean {
 fun applyThemeMode(themeMode: ThemeMode, context: Context) {
     AppliedThemeState.mode = themeMode
     AppliedThemeState.resolvedDark = resolveDarkTheme(themeMode, context)
+    // Drives the values-night resources (splash, window background) from the in-app choice, not just the system's.
+    AppCompatDelegate.setDefaultNightMode(
+        when (themeMode) {
+            ThemeMode.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
+            ThemeMode.DARK -> AppCompatDelegate.MODE_NIGHT_YES
+            ThemeMode.SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        }
+    )
+    // Android 12+ draws the splash before any app code runs, from the night mode the system remembers for the
+    // app (it persists across launches), so the in-app choice must be handed to the system as well.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        context.getSystemService(UiModeManager::class.java)?.setApplicationNightMode(
+            when (themeMode) {
+                ThemeMode.LIGHT -> UiModeManager.MODE_NIGHT_NO
+                ThemeMode.DARK -> UiModeManager.MODE_NIGHT_YES
+                ThemeMode.SYSTEM -> UiModeManager.MODE_NIGHT_AUTO
+            }
+        )
+    }
 }
 
 @HiltViewModel

@@ -26,6 +26,12 @@ Background: `Docs/UI_AUDIT.md`.
 - Scrollable forms with text fields: `imePadding()` before `verticalScroll`.
 - Do not size layouts from `screenHeightDp`; use scroll or weights.
 
+## Splash and theme (keeps regressing: read before touching)
+- The in-app theme (Light / Dark / System) must win over the phone's dark mode, including on the splash screen.
+- `values/themes.xml` is the light splash and `values-night/themes.xml` the dark one. Android picks between them from the effective night mode, so never change colors in either file to "fix" a wrong splash and never treat `window_background_light` in `values/` as a bug.
+- The only place that sets the effective night mode is `applyThemeMode` in `ui/theme/ThemeHost.kt` (`AppCompatDelegate.setDefaultNightMode` plus `UiModeManager.setApplicationNightMode` on API 31+). Keep both calls, and keep it called from `FodmapGuideApp.onCreate` (cached prefs) and `ThemeViewModel.setThemeMode`.
+- Do not follow audit items about the "night splash" (`AUDIT_REPORT.md` M14) by swapping colors; a splash that is black while the app is set to light means the night mode is not being applied.
+
 ## Behaviour
 - Destructive diary actions use soft-delete + Undo snackbar (`DiaryViewModel.deleteItem/undoDelete`).
 - Navigation transitions live in `navigation/AppNavHost.kt` (tabs fade, drill-downs slide).
