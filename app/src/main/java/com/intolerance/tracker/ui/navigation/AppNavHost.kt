@@ -138,7 +138,7 @@ fun AppNavHost(
             val addedIngredientId by backStack.addedIngredientId()
             LogMealScreen(
                 onDone = { navController.popBackStack(Routes.DIARY, false) },
-                onAddCustom = { navController.navigate(Routes.addCustomIngredient()) },
+                onAddCustom = { navController.navigate(Routes.NEW_CUSTOM_INGREDIENT) },
                 addedIngredientId = addedIngredientId,
                 onAddedIngredientHandled = backStack::clearAddedIngredientId
             )
@@ -158,7 +158,7 @@ fun AppNavHost(
             LogMealScreen(
                 onDone = { navController.popBackStack() },
                 isDuplicate = isDuplicate,
-                onAddCustom = { navController.navigate(Routes.addCustomIngredient()) },
+                onAddCustom = { navController.navigate(Routes.NEW_CUSTOM_INGREDIENT) },
                 addedIngredientId = addedIngredientId,
                 onAddedIngredientHandled = backStack::clearAddedIngredientId
             )
@@ -178,7 +178,7 @@ fun AppNavHost(
                 onIngredientClick = { externalId ->
                     navController.navigate(Routes.ingredientDetail(externalId))
                 },
-                onAddCustomClick = { navController.navigate(Routes.addCustomIngredient()) }
+                onAddCustomClick = { navController.navigate(Routes.NEW_CUSTOM_INGREDIENT) }
             )
         }
         composable(

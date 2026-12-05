@@ -56,7 +56,7 @@ object Routes {
 
     fun ingredientDetail(externalId: String) = "ingredients/detail/$externalId"
 
-    fun addCustomIngredient() = "ingredients/add_custom"
+    const val NEW_CUSTOM_INGREDIENT = "ingredients/add_custom"
 
     fun editCustomIngredient(externalId: String) = "ingredients/add_custom?externalId=$externalId"
 }
