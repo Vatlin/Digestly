@@ -947,8 +947,16 @@ def enrich(legacy_prod: dict, research_prod: dict) -> dict:
     return apply_monash_first(out)
 
 
-# 280 minus the 76 duplicate/junk rows in DROP_IDS: do not backfill with low-score extras
-MAX_INGREDIENTS = 206
+# Research foods shipped on top of the legacy seed. The list is explicit so that a
+# change in the extract can neither pull in new rows nor push shipped ids out.
+KEPT_RESEARCH_IDS = {
+    "artichokes_jerusalem", "bamboo_shoots", "blackberries", "boysenberries",
+    "brussels_sprouts", "butternut_squash", "cantaloupe", "coconut_water", "couscous",
+    "custard_apples", "evaporated_milk", "green_peas", "hazelnuts", "nectarines",
+    "pomegranate", "powdered_milk", "rambutan", "raspberries", "refried_beans",
+    "shallots", "soy_milk_whole_bean", "soybeans", "spring_onions", "star_fruit",
+    "sweet_corn", "sweetened_condensed_milk", "tamarillo", "tangelos",
+}
 
 NAMES_FR = ROOT / "scripts" / "data" / "ingredient_names_fr.json"
 
@@ -1114,41 +1122,10 @@ def main() -> None:
             production[pid] = enrich(production[pid], rp)
             enriched += 1
 
-    # Add new research foods not in legacy (quality filter)
+    # Add the listed research foods that the legacy seed does not have
     added = 0
-    for pid, rp in sorted(research_prod_by_id.items()):
-        if pid in production or pid in NO_RESEARCH_OVERLAY:
-            continue
-        if pid in DROP_IDS:
-            continue
-        # skip if clearly incomplete
-        if not rp.get("fodmapLevel"):
-            continue
-        if rp["category"] not in VALID_CATEGORIES:
-            continue
-        # skip single-letter / garbage display names
-        if len(clean_display_name(rp.get("name") or "")) < 3:
-            continue
-        if is_junk(rp):
-            continue
-        # prefer items with groups, classifications, or clear HIGH/MODERATE signal
-        score = 0
-        if rp.get("listClassifications"):
-            score += 2
-        if rp.get("fodmapGroups"):
-            score += 1
-        if rp.get("fodmapLevel") in ("HIGH", "MODERATE"):
-            score += 1
-        if rp.get("servingNote"):
-            score += 1
-        if score < 2 and pid not in FORCE_KEEP_IDS:
-            continue
-        production[pid] = rp
-        added += 1
-
-    # Force-keep useful research rows that may have been filtered earlier
-    for pid in FORCE_KEEP_IDS:
-        if pid in production:
+    for pid in sorted(KEPT_RESEARCH_IDS | FORCE_KEEP_IDS | must_chart):
+        if pid in production or pid in DROP_IDS:
             continue
         rp = research_prod_by_id.get(pid)
         if rp and not is_junk(rp):
@@ -1192,23 +1169,9 @@ def main() -> None:
             continue
         out_list.append(item)
 
-    # Target band soft check — if over MAX_INGREDIENTS, drop lowest-score new (non-legacy, non-chart) LOW empties
-    legacy_or_chart = legacy_ids | must_chart | FORCE_KEEP_IDS
-    if len(out_list) > MAX_INGREDIENTS:
-        extras = [i for i in out_list if i["id"] not in legacy_or_chart]
-        extras_sorted = sorted(
-            extras,
-            key=lambda i: (
-                0 if i.get("listClassifications") else 1,
-                0 if i.get("fodmapGroups") else 1,
-                SEVERITY.get(i.get("fodmapLevel"), 0),
-                len(i.get("name") or ""),
-            ),
-        )
-        drop_n = len(out_list) - MAX_INGREDIENTS
-        drop_ids = {i["id"] for i in extras_sorted[:drop_n]}
-        out_list = [i for i in out_list if i["id"] not in drop_ids]
-        dropped.extend(sorted(drop_ids))
+    lost = sorted(KEPT_RESEARCH_IDS - {i["id"] for i in out_list})
+    if lost:
+        raise SystemExit("Shipped research ids missing from the output: " + ", ".join(lost))
 
     for item in out_list:
         item.update(VERIFIED_OVERRIDES.get(item["id"], {}))
