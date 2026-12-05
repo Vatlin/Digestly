@@ -153,9 +153,11 @@ detekt {
 // A release build without signing keys used to come out unsigned without a word. Fail up front instead.
 // Only the packaging tasks are guarded, so debug builds, unit tests and lint work without keys.
 val hasReleaseSigning = keystoreProperties.containsKey("storeFile")
-val requireReleaseSigning by tasks.registering {
+val requireReleaseSigning = tasks.register("requireReleaseSigning") {
+    // Copied into a local so the action does not hold the script object (configuration cache).
+    val signingConfigured = hasReleaseSigning
     doFirst {
-        if (!hasReleaseSigning) {
+        if (!signingConfigured) {
             throw GradleException(
                 "Release builds need keystore.properties (storeFile, storePassword, keyAlias, keyPassword) in the project root."
             )
