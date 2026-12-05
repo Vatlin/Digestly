@@ -89,10 +89,10 @@ internal fun MealIngredientsText(ingredients: List<MealIngredientDisplay>) {
         return
     }
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalArrangement = Arrangement.spacedBy(Spacing.xs)
     ) {
-        ingredients.forEach { ingredient ->
+        ingredients.forEachIndexed { index, ingredient ->
             Row(
                 modifier = Modifier.semantics(mergeDescendants = true) {},
                 verticalAlignment = Alignment.CenterVertically,
@@ -102,7 +102,7 @@ internal fun MealIngredientsText(ingredients: List<MealIngredientDisplay>) {
                     FodmapBadge(ingredient.fodmapLevel, compact = true, outlined = false)
                 }
                 Text(
-                    text = ingredient.name,
+                    text = if (index < ingredients.lastIndex) "${ingredient.name}," else ingredient.name,
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
