@@ -361,6 +361,7 @@ REVIEWED_DROPPED_MERGES = {
 #   "level"   its FODMAP level differs from the base (checked)
 #   "portion" same level, clearly different safe portion (needs a serving note)
 #   "legacy"  same level and portion, kept because the id already shipped
+#   "exception" same level, kept on purpose: a drink people log under its own name
 VARIANTS = {
     "evaporated_milk": ("cow_s_milk", "portion"),
     "powdered_milk": ("cow_s_milk", "legacy"),
@@ -375,12 +376,12 @@ VARIANTS = {
     "mozzarella_cheese": ("cow_s_milk", "level"),
     "hard_cheese_cheddar": ("cow_s_milk", "level"),
     "parmesan_cheese": ("cow_s_milk", "level"),
-    "soy_milk_whole_bean": ("soybeans", "level"),
+    "soy_milk_whole_bean": ("soybeans", "exception"),
     "soy_milk_soy_protein": ("soybeans", "level"),
     "tofu_firm": ("soybeans", "level"),
     "tempeh": ("soybeans", "level"),
     "miso_paste": ("soybeans", "level"),
-    "tamari": ("soybeans", "legacy"),
+    "tamari": ("soybeans", "level"),
     "corn_polenta": ("sweet_corn", "level"),
     "corn_tortilla": ("sweet_corn", "level"),
     "garlic_infused_oil": ("garlic", "level"),
@@ -396,6 +397,28 @@ VARIANTS = {
     "almond_milk_unsweetened": ("almonds", "level"),
     "soba_noodles": ("buckwheat", "level"),
     "banana_unripe": ("banana_ripe", "level"),
+}
+
+# Ratings checked online against published pages; applied last, so they win over the
+# extract. Add an entry only with its source (URLs in raw_processed_audit.md).
+_MONASH_BLOG = "Monash University blog"
+_ALBY = "A Little Bit Yummy (citing the Monash app)"
+VERIFIED_OVERRIDES = {
+    "soybeans": {
+        "fodmapLevel": "HIGH",
+        "fodmapGroups": ["GOS", "fructans"],
+        "servingNote": "1/4 cup (HIGH GOS)",
+        "sources": [_MONASH_BLOG, _ALBY],
+        "confidence": "moderate",
+    },
+    "soy_milk_whole_bean": {"sources": [_MONASH_BLOG, "2-Step Low-FODMAP Eating Plan"]},
+    "soy_milk_soy_protein": {"sources": [_MONASH_BLOG, _ALBY]},
+    "tofu_firm": {"sources": [_MONASH_BLOG, _ALBY]},
+    "garlic_infused_oil": {
+        "fodmapLevel": "LOW",
+        "fodmapGroups": [],
+        "sources": ["Monash blog, guest post by an oil producer"],
+    },
 }
 
 # Always keep these research foods if present (useful dairy alternatives, etc.)
@@ -1020,7 +1043,7 @@ def check_variants(items: list[dict]) -> None:
         elif reason == "portion":
             if not variant.get("servingNote"):
                 errors.append(f"{vid} -> {base_id}: portion variant without a serving note")
-        elif reason != "legacy":
+        elif reason not in ("legacy", "exception"):
             errors.append(f"{vid} -> {base_id}: unknown reason {reason!r}")
     if errors:
         raise SystemExit("Raw vs processed rule broken:\n  " + "\n  ".join(errors))
@@ -1186,6 +1209,9 @@ def main() -> None:
         drop_ids = {i["id"] for i in extras_sorted[:drop_n]}
         out_list = [i for i in out_list if i["id"] not in drop_ids]
         dropped.extend(sorted(drop_ids))
+
+    for item in out_list:
+        item.update(VERIFIED_OVERRIDES.get(item["id"], {}))
 
     check_variants(out_list)
 

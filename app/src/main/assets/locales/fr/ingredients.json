@@ -1560,14 +1560,11 @@
       "name": "Huile infusée à l'ail",
       "synonyms": [],
       "category": "condiment",
-      "fodmapLevel": "MODERATE",
-      "fodmapGroups": [
-        "GOS"
-      ],
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
       "servingNote": "1 c. à soupe",
       "sources": [
-        "2-Step Low-FODMAP Eating Plan",
-        "FODMAP Friendly kitchen"
+        "Monash blog, guest post by an oil producer"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -3234,14 +3231,17 @@
         "Fèves de soja"
       ],
       "category": "legume",
-      "fodmapLevel": "MODERATE",
-      "fodmapGroups": [],
-      "servingNote": "",
-      "sources": [
-        "REED comparison lists",
-        "Complete Low-FODMAP Diet"
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "GOS",
+        "fructans"
       ],
-      "confidence": "low",
+      "servingNote": "1/4 tasse (ÉLEVÉ GOS)",
+      "sources": [
+        "Monash University blog",
+        "A Little Bit Yummy (citing the Monash app)"
+      ],
+      "confidence": "moderate",
       "ratingAgreement": "DISAGREE",
       "listClassifications": [
         {
@@ -3282,6 +3282,7 @@
       ],
       "servingNote": "",
       "sources": [
+        "Monash University blog",
         "2-Step Low-FODMAP Eating Plan"
       ],
       "confidence": "moderate",
@@ -3297,7 +3298,8 @@
       "fodmapGroups": [],
       "servingNote": "1 tasse",
       "sources": [
-        "Educational estimate"
+        "Monash University blog",
+        "A Little Bit Yummy (citing the Monash app)"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",
@@ -3689,7 +3691,8 @@
       "fodmapGroups": [],
       "servingNote": "170 g",
       "sources": [
-        "Educational estimate"
+        "Monash University blog",
+        "A Little Bit Yummy (citing the Monash app)"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",

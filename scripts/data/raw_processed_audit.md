@@ -7,9 +7,9 @@ Fait le 2026-12-06 sur les 206 ingrédients. Règle : un produit brut ; un produ
 | Base (niveau) | Transformés au niveau différent | Portion | Hérités (même niveau) | Remarque |
 |---|---|---|---|---|
 | Lait de vache (H) | sans lactose L, yaourt grec sans lactose L, beurre M, ghee L, brie / feta / mozzarella / cheddar / parmesan L | lait évaporé (½ tasse contre 1) | lait en poudre, lait concentré sucré, yaourt nature | lait en poudre et concentré sans portion |
-| Soja (M) | lait (graines entières) H, lait (protéines) L, tofu ferme L, tempeh L, miso L | | tamari | voir « Soja » |
+| Soja (H) | lait (protéines) L, tofu ferme L, tempeh L, miso L, tamari M | | | lait aux graines entières H : exception, voir « Soja » |
 | Maïs doux (M) | polenta L, tortilla L | | | fécule de maïs absente |
-| Ail (H) | huile à l'ail M | | | voir « À sourcer » |
+| Ail (H) | huile à l'ail L | | | voir « Vérification en ligne » |
 | Pomme (H) | | | jus de pomme | |
 | Orange (L) | jus d'orange H | | | |
 | Prune (H) | | | pruneaux | |
@@ -22,8 +22,8 @@ Fait le 2026-12-06 sur les 206 ingrédients. Règle : un produit brut ; un produ
 ## Soja
 
 - `soy_milk` (graines entières, H, GOS) était supprimé avant la fusion avec `soy_milk_soy_protein` : le niveau élevé n'arrivait jamais dans l'appli. Il a maintenant son entrée, `soy_milk_whole_bean`.
-- `soybeans` est ajouté : M selon la référence prioritaire, H pour Casellas, L pour trois autres listes. Confiance faible. Aucun groupe FODMAP : la référence prioritaire n'en donne pas, et le « lactose » de l'extrait est une erreur d'analyse.
-- `soy_milk_soy_protein` reste L sans source (« Educational estimate ») : **à sourcer**.
+- `soybeans` est ajouté, **H** (GOS, fructanes) après vérification en ligne. L'extrait donnait M pour la référence prioritaire, H pour une liste et L pour trois autres.
+- `soy_milk_whole_bean` a le même niveau que la base. Entrée conservée en exception : c'est une boisson saisie sous son propre nom.
 - Non ajoutés : sauce soja (M, GOS, un seul livre), yaourt de soja et crème de soja (lignes tronquées `soy_yog`, `soy_c` : à vérifier), tofu soyeux, protéines de soja.
 
 ## Niveaux masqués par une suppression
@@ -53,10 +53,17 @@ Ces lignes de l'extrait sont écartées avant la fusion, et leur niveau est plus
 - Fécules de maïs et de pomme de terre (déjà dans les ingrédients demandés).
 - `pumpkin` (L) et `butternut_squash` (M) : deux aliments distincts, rien à fusionner.
 
-## À sourcer
+## Vérification en ligne (2026-12-06)
 
-- `garlic_infused_oil` : M (GOS) d'après deux livres, sans liste de référence. Les huiles infusées sont généralement données comme faibles.
-- `soy_milk_soy_protein` (ci-dessus).
+| Entrée | Niveau retenu | Appui | Limites |
+|---|---|---|---|
+| `soybeans` | H | [A Little Bit Yummy](https://alittlebityummy.com/confused-about-soy-the-low-fodmap-diet/) citant l'appli Monash : graines mûres bouillies riches en GOS dès ¼ tasse, GOS et fructanes à ½ tasse ; [blog Monash](https://monashfodmap.com/blog/food-processing-and-fodmaps-what-you/) : le soja est riche en GOS | portion connue seulement par un tiers ; edamame (jeunes graines) différent, non ajouté |
+| `soy_milk_whole_bean` | H | [blog Monash, laits végétaux (2016)](https://monashfodmap.com/blog/milk-alternatives) | petite portion peut-être tolérée (30 à 60 ml, tiers) ; lait de graines décortiquées : sources contradictoires |
+| `soy_milk_soy_protein` | L | même page Monash ; 250 ml selon A Little Bit Yummy | |
+| `tofu_firm` | L | [blog Monash, tofu (2015)](https://monashfodmap.com/blog/talking-tofu/) ; 170 g selon A Little Bit Yummy | le tofu soyeux est H : à ajouter |
+| `garlic_infused_oil` | L (était M) | [article sur le blog Monash](https://monashfodmap.com/blog/all-about-onion-garlic-and-infused-oils-on-the-low-fodmap-diet) : les fructanes ne passent pas dans l'huile | écrit par un producteur d'huile ; aucune portion chiffrée |
+
+Les valeurs à jour sont dans l'appli Monash, non consultée directement. Tempeh, miso et tamari n'ont pas été vérifiés.
 
 ## Défaut repéré dans le script, non corrigé
 

@@ -37,5 +37,5 @@ None. All food_chart.json ids resolve.
 - `papaya` Papaya: level=LOW lists=5
 - `pecans` Pecans: level=LOW lists=3
 - `quinoa` Quinoa: level=MODERATE lists=2
-- `soybeans` Soybeans: level=MODERATE lists=5
+- `soybeans` Soybeans: level=HIGH lists=5
 - `walnuts` Walnuts: level=LOW lists=3
