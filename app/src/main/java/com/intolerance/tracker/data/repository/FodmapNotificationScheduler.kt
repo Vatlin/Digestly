@@ -78,8 +78,15 @@ class FodmapNotificationScheduler @Inject constructor(
 
     /** Clears the reminder, including alarms left behind by the per-dose alarms of older builds. */
     suspend fun cancelChallengeReminders() {
-        fodmapDao.getAllChallengesOrdered().forEach { alarmManager.cancel(reminderIntent(it.id.toInt())) }
-        alarmManager.cancel(reminderIntent(REMINDER_REQUEST_CODE))
+        fodmapDao.getAllChallengesOrdered().forEach { cancelAlarm(it.id.toInt()) }
+        cancelAlarm(REMINDER_REQUEST_CODE)
+    }
+
+    /** Releases the PendingIntent too, so no trace of a cancelled alarm is left behind. */
+    private fun cancelAlarm(requestCode: Int) {
+        val intent = reminderIntent(requestCode)
+        alarmManager.cancel(intent)
+        intent.cancel()
     }
 
     /** Runs when the reminder alarm fires: shows the due dose if it is still due, then arms the next reminder. */
