@@ -36,6 +36,8 @@
 
             android:exported="true"
 
+            android:configChanges="locale|layoutDirection"
+
             android:theme="@style/Theme.FodmapGuide.Starting">
 
             <intent-filter>

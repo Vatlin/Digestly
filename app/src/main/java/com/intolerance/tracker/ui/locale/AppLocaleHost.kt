@@ -1,7 +1,9 @@
 package com.intolerance.tracker.ui.locale
 
+import android.app.Activity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
@@ -24,6 +26,7 @@ fun AppLocaleProvider(
     val localizedContext = remember(language, baseContext) {
         LocaleContextWrapper(baseContext, language)
     }
+    SideEffect { (baseContext as? Activity)?.applyResourcesLocale(language) }
     CompositionLocalProvider(
         LocalContext provides localizedContext,
         LocalConfiguration provides localizedContext.resources.configuration

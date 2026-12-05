@@ -1,7 +1,7 @@
 # Locale Feature
 
 ## Entry points
-- `LocaleViewModel.kt`: `setLanguage(language: AppLanguage)` refreshes seeded assets, clears locale caches, and recreates the activity.
+- `LocaleViewModel.kt`: `setLanguage(language: AppLanguage)` refreshes seeded assets, and clears locale caches. The activity is not recreated.
 
 ## Data flow
 UI
@@ -11,9 +11,9 @@ UI
 `IngredientRepository.refreshBundledLocale(...)` +
 `FodmapRepository.clearLocaleCache()`
   ↓
-Activity recreation to apply new locale early.
+Compose recomposes with the new strings; `MainActivity` handles the locale configuration change itself.
 
 ## Key invariants
 - Locale changes must refresh both ingredient and FODMAP bundled content.
-- Keep this feature Android-facing: it is allowed to call recreation/app-locale helpers.
+- Keep this feature Android-facing: it is allowed to call app-locale helpers.
 

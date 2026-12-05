@@ -1,5 +1,6 @@
 package com.intolerance.tracker.ui.locale
 
+import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.Configuration
@@ -28,6 +29,18 @@ internal class LocaleContextWrapper(
         val app = super.getApplicationContext()
         return if (app === baseContext) this else app
     }
+}
+
+/**
+ * Moves the Activity's own resources, which dialogs and sheets read, to [language] without recreating it.
+ * The framework cannot do this itself because `attachBaseContext` pins the locale of those resources.
+ */
+internal fun Activity.applyResourcesLocale(language: AppLanguage) {
+    val locale = Locale.forLanguageTag(language.toLanguageTag())
+    if (resources.configuration.locales[0] == locale) return
+    val config = Configuration(resources.configuration).apply { setLocale(locale) }
+    @Suppress("DEPRECATION")
+    resources.updateConfiguration(config, resources.displayMetrics)
 }
 
 internal fun Context.findActivityContext(): Context {

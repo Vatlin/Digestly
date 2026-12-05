@@ -14,6 +14,7 @@ import com.intolerance.tracker.R
 import com.intolerance.tracker.ui.locale.ActivityRecreator
 import com.intolerance.tracker.ui.locale.AppLocaleState
 import com.intolerance.tracker.ui.locale.LocaleHelper
+import com.intolerance.tracker.ui.locale.applyResourcesLocale
 import com.intolerance.tracker.ui.theme.AppliedThemeState
 import com.intolerance.tracker.ui.theme.FodmapGuideThemeHost
 import com.intolerance.tracker.ui.navigation.DeepLink
@@ -89,6 +90,13 @@ class MainActivity : AppCompatActivity() {
                 }
             )
         }
+    }
+
+    // The manifest keeps locale changes from recreating the Activity, which showed as a black blink.
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        LocaleHelper.applyProcessLocale(applicationContext, AppLocaleState.language)
+        applyResourcesLocale(AppLocaleState.language)
     }
 
     override fun onDestroy() {
