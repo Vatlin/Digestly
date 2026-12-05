@@ -33,10 +33,11 @@ class LogMealViewModel @Inject constructor(
     val state = _state.asStateFlow()
 
     init {
+        // The draft is read first: every later form update writes the saved one over.
+        if (editMealId != null) loadExistingMeal(editMealId) else restoreDraft()
         search("")
         loadFavoriteLow()
         loadRecents()
-        if (editMealId != null) loadExistingMeal(editMealId) else restoreDraft()
     }
 
     /** Survives process death for a new meal; an edit is reloaded from the database instead. */
