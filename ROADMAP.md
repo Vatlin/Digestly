@@ -1,0 +1,93 @@
+# Roadmap FodmapGuide
+
+Créée le 2026-12-05. Taille : **S** (petit), **M** (moyen), **L** (gros chantier).
+Les constats viennent d'une lecture du code ; rien n'a été testé sur appareil.
+
+## Lot 1 : bugs et corrections rapides
+
+- [ ] **Écran de lancement sombre en mode clair** (S, problème récurrent)
+  - **Correctif et test de garde** (`SplashThemeGuardTest`) commités le 2026-12-05 ; vérification sur appareil à faire.
+  - Le correctif est dans `ui/theme/ThemeHost.kt` : `applyThemeMode` transmet le thème à `AppCompatDelegate` et à `UiModeManager`.
+  - À faire : tester (téléphone en sombre, appli en clair, deux lancements à froid).
+  - Ne pas changer les couleurs de `values/` ou `values-night/` pour ce bug.
+  - Limite à vérifier : avant Android 12, le système dessine l'écran de lancement selon le thème du téléphone.
+- [ ] **Recherche sans accents ni ligature** (S/M) : « oeuf » doit trouver « Œuf », « cafe » « Café », « pates » « Pâtes »
+  - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
+  - Cause : la recherche utilise `LIKE` en SQL (`IngredientDao`), sensible aux accents et à « œ ».
+  - Piste : normaliser la requête, le nom et les synonymes (accents retirés, œ → oe, æ → ae). Vaut aussi pour les ingrédients personnalisés. Ajouter des tests.
+- [ ] **Écrans coupés sur petits téléphones** (S) : recommandation extérieure, aucun problème sur Pixel 7
+  - Vu dans le code : ces écrans ne défilent pas, le bas peut donc être inaccessible sur un petit écran ou avec une grande police.
+    - « Plus » (`ui/more/MoreScreen.kt`) : c'est le cas signalé de « Effacer tout le journal ».
+    - Questionnaire d'éligibilité FODMAP (`ui/fodmap/FodmapOnboardingScreen.kt`) : les boutons sont tout en bas.
+    - Export (`ui/export/ExportScreen.kt`).
+  - **Codé le 2026-12-05** (`verticalScroll` sur ces trois colonnes) et commité ; build confirmé, vérification sur petit écran à faire.
+  - À surveiller : « Enregistrer un repas », où la liste de résultats n'a que la place restante (voir lot 2, vue compacte).
+- [ ] **Libellé « Ingrédients » : le « s » passe à la ligne** (S) : recommandation extérieure
+  - Cause probable : cinq onglets dans la barre du bas (`ui/common/AppBottomBar.kt`). Sur un écran de 360 dp ou moins, ou avec une grande police, « Ingrédients » ne tient plus ; sur Pixel 7 (plus large) il tient.
+  - **Codé le 2026-12-05** et commité : libellés d'onglet sur une ligne, texte réduit si besoin. Vérification sur petit écran à faire.
+- [ ] **Vérifier sur petit écran** après correctifs : émulateur de 320 à 360 dp de large, police à 130 % et 200 %, en français.
+- [ ] **Menu + : inverser les boutons** (S) : « Enregistrer un repas » en 1, « Gaz / Bristol » en 2
+  - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
+  - `ui/diary/DiaryParts.kt` : aujourd'hui Gaz/Bristol est au-dessus. `AddChooserScreen` a déjà le bon ordre.
+
+## Lot 2 : ergonomie
+
+- [ ] **Bouton « Ajouter un ingrédient » fixe sous les catégories** (S)
+  - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
+  - Aujourd'hui c'est la dernière puce d'une ligne à défilement horizontal (`ui/organizer/IngredientFilters.kt`), souvent hors écran, et la ligne défile aussi avec la liste.
+- [ ] **« + Ajouter un ingrédient » à droite de « + Ajouter une note »** (M) dans la saisie d'un repas
+  - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
+  - Au retour : mêmes sélections qu'avant, brouillon enregistré automatiquement.
+  - Déjà en partie là : l'ajout d'ingrédient s'ouvre par-dessus la saisie (via « aucun résultat ») et un brouillon est conservé (`LogMealViewModel`).
+  - Reste : le bouton permanent, la sélection automatique du nouvel ingrédient, le rafraîchissement de la recherche, et le test du retour (nouveau repas, modification, copie).
+- [ ] **Compacter « Enregistrer un repas »** (M) pour voir plus de résultats pendant la recherche
+  - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
+  - Pistes : masquer ou réduire date et type de repas quand le clavier est ouvert, sélection sur une seule ligne défilante, note et bouton ajout sur la même ligne.
+  - À faire avec le point précédent (même écran).
+- [ ] **Choix de la langue à la première ouverture** (S/M)
+  - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
+  - Le réglage existe dans « Plus » ; il manque la fenêtre au premier lancement.
+  - Prévoir de ne pas l'afficher aux utilisateurs existants après mise à jour.
+
+## Lot 3 : données ingrédients
+
+Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de données demande : nom français dans `scripts/data/ingredient_names_fr.json`, hausse de `INGREDIENT_SEED_VERSION` (20 aujourd'hui) et de `MAX_INGREDIENTS` (204).
+
+- [ ] **Décider la règle « brut / transformé »** (S, à faire en premier)
+  - Proposition : un produit brut, plus les produits transformés seulement si leur niveau FODMAP diffère. Exemple : « Soja », puis les dérivés qui diffèrent.
+  - Tout identifiant supprimé doit être ajouté aux alias (script et `migrations/ingredient_external_id_aliases_v11.json`) pour ne pas casser les repas enregistrés.
+  - Attention : le soja brut, le lait de soja et la protéine de soja n'ont pas forcément le même niveau. Vérifier avant de fusionner `soy_milk_soy_protein`.
+- [ ] **Ajouter les ingrédients demandés** (M)
+
+| Ingrédient | État actuel |
+|---|---|
+| Fromage blanc | absent |
+| Crème fraîche | absent |
+| Skyr | absent |
+| Tofu soyeux | absent (seul « Tofu ferme ») |
+| Crème de soja | absent |
+| Protéines de soja | fusionné avec « Lait de soja » : à séparer si le niveau diffère |
+| Levure de bière | absent |
+| Fécule de maïs | absent |
+| Fécule de pomme de terre | absent |
+| Piment | absent |
+| Citrouille / potimarron | « Courge » existe : ajouter synonymes ou entrées distinctes selon le niveau |
+| Orange | déjà présente, rien à faire |
+| Oignon blanc → Oignon | à renommer (garder l'identifiant `onion_white`, « oignon blanc » en synonyme) |
+
+- [ ] **Liste des 200 ingrédients les plus courants** (L)
+  1. Établir la liste (usage français en priorité).
+  2. La comparer aux 204 ingrédients actuels.
+  3. Rechercher chaque manquant individuellement. Priorité aux sources de référence (université Monash, FODMAP Friendly, publications), et pas au premier résultat Google : les listes se contredisent souvent.
+  4. Noter pour chacun : niveau, groupes FODMAP, portion, sources, accord ou désaccord.
+  5. Relecture par toi avant intégration. Sans source fiable, ne pas attribuer de niveau.
+
+## Ordre conseillé
+
+1. Lot 1 (commencer par l'écran de lancement, déjà codé).
+2. Lot 2.
+3. Lot 3 : règle brut/transformé, puis ingrédients demandés, puis liste des 200.
+
+## Idées en réserve
+
+Voir `Docs/IDEAS_FROM_EPUBS.md`. Le point le plus lié à cette liste : plusieurs niveaux selon la portion pour un même aliment.
