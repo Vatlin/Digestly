@@ -11,7 +11,11 @@ import com.intolerance.tracker.data.model.FoodChartItem
 import com.intolerance.tracker.data.model.IngredientAsset
 import com.intolerance.tracker.data.preferences.AppLanguage
 import com.intolerance.tracker.data.preferences.SettingsRepository
+import com.intolerance.tracker.domain.search.foldForSearch
+import com.intolerance.tracker.domain.search.matchesSearch
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.text.Collator
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -167,28 +171,34 @@ class IngredientRepository @Inject constructor(
         return AliasAsset(out, dropped)
     }
 
-    suspend fun search(query: String, limit: Int = 50): List<IngredientEntity> {
-        if (query.isBlank()) return ingredientDao.search("%", limit)
-        return ingredientDao.search(query.trim(), limit)
-    }
+    suspend fun search(query: String, limit: Int = 50): List<IngredientEntity> =
+        searchFilteredAll(query).take(limit)
 
     suspend fun searchFiltered(
         query: String,
         category: String? = null,
         lowOnly: Boolean = false,
         limit: Int = 100
-    ): List<IngredientEntity> {
-        val q = if (query.isBlank()) "%" else query.trim()
-        return ingredientDao.searchFiltered(q, category.orEmpty(), if (lowOnly) 1 else 0, limit)
-    }
+    ): List<IngredientEntity> = searchFilteredAll(query, category, lowOnly).take(limit)
 
+    /**
+     * Matching happens here rather than in SQL, which cannot ignore accents or ligatures.
+     * An exact name comes first so that a result limit can never cut it off.
+     */
     suspend fun searchFilteredAll(
         query: String,
         category: String? = null,
         lowOnly: Boolean = false
     ): List<IngredientEntity> {
-        val q = if (query.isBlank()) "%" else query.trim()
-        return ingredientDao.searchFilteredAll(q, category.orEmpty(), if (lowOnly) 1 else 0)
+        val rows = ingredientDao.getFiltered(category.orEmpty(), if (lowOnly) 1 else 0)
+        val wanted = foldForSearch(query.trim())
+        val collator = Collator.getInstance(Locale.FRENCH)
+        return rows
+            .filter { matchesSearch(query, it.name, it.synonyms) }
+            .sortedWith(
+                compareBy<IngredientEntity> { foldForSearch(it.name) != wanted }
+                    .thenComparator { a, b -> collator.compare(a.name, b.name) }
+            )
     }
 
     suspend fun getLowFavorites(): List<IngredientEntity> =
@@ -205,6 +215,9 @@ class IngredientRepository @Inject constructor(
     suspend fun getByExternalId(externalId: String): IngredientEntity? =
         ingredientDao.getByExternalId(externalId)
 
+    fun observeByExternalId(externalId: String): Flow<IngredientEntity?> =
+        ingredientDao.observeByExternalId(externalId)
+
     suspend fun getByExternalIds(externalIds: List<String>): List<IngredientEntity> =
         if (externalIds.isEmpty()) emptyList() else
             ingredientDao.getByExternalIds(externalIds)
@@ -217,11 +230,7 @@ class IngredientRepository @Inject constructor(
         category: String,
         fodmapLevel: String
     ): String {
-        val trimmedName = name.trim()
-        require(trimmedName.isNotBlank()) { "Ingredient name must not be blank" }
-        require(category in VALID_CATEGORIES) { "Invalid category: $category" }
-        require(fodmapLevel in VALID_FODMAP_LEVELS) { "Invalid FODMAP level: $fodmapLevel" }
-
+        val trimmedName = validatedName(name, category, fodmapLevel)
         val externalId = "custom_${java.util.UUID.randomUUID()}"
         ingredientDao.insert(
             IngredientEntity(
@@ -233,6 +242,32 @@ class IngredientRepository @Inject constructor(
             )
         )
         return externalId
+    }
+
+    /** Only user-created ingredients can be edited: bundled rows are replaced on reseed. */
+    suspend fun updateCustomIngredient(
+        externalId: String,
+        name: String,
+        category: String,
+        fodmapLevel: String
+    ) {
+        val trimmedName = validatedName(name, category, fodmapLevel)
+        val existing = requireNotNull(ingredientDao.getByExternalId(externalId)) {
+            "Unknown ingredient: $externalId"
+        }
+        require(existing.isCustom) { "Bundled ingredients are read-only: $externalId" }
+        ingredientDao.update(
+            existing.copy(name = trimmedName, category = category, fodmapLevel = fodmapLevel)
+        )
+    }
+
+    /** Checks the user-editable fields and returns the name as it should be stored. */
+    private fun validatedName(name: String, category: String, fodmapLevel: String): String {
+        val trimmedName = name.trim()
+        require(trimmedName.isNotBlank()) { "Ingredient name must not be blank" }
+        require(category in VALID_CATEGORIES) { "Invalid category: $category" }
+        require(fodmapLevel in VALID_FODMAP_LEVELS) { "Invalid FODMAP level: $fodmapLevel" }
+        return trimmedName
     }
 
     suspend fun toggleFavorite(id: Long, favorite: Boolean) {
@@ -298,6 +333,6 @@ class IngredientRepository @Inject constructor(
             "condiment", "animal", "dairy", "beverage"
         )
 
-        val VALID_FODMAP_LEVELS = setOf("LOW", "MODERATE", "HIGH")
+        val VALID_FODMAP_LEVELS = setOf("LOW", "MODERATE", "HIGH", "UNKNOWN")
     }
 }

@@ -13,17 +13,6 @@ interface IngredientDao {
     @Query("SELECT * FROM ingredients ORDER BY name ASC")
     fun observeAll(): Flow<List<IngredientEntity>>
 
-    @Query(
-        """
-        SELECT * FROM ingredients
-        WHERE name LIKE '%' || :query || '%'
-           OR synonyms LIKE '%' || :query || '%'
-        ORDER BY name ASC
-        LIMIT :limit
-        """
-    )
-    suspend fun search(query: String, limit: Int = 50): List<IngredientEntity>
-
     @Query("SELECT * FROM ingredients WHERE id = :id")
     suspend fun getById(id: Long): IngredientEntity?
 
@@ -32,6 +21,9 @@ interface IngredientDao {
 
     @Query("SELECT * FROM ingredients WHERE externalId = :externalId ORDER BY id ASC LIMIT 1")
     suspend fun getByExternalId(externalId: String): IngredientEntity?
+
+    @Query("SELECT * FROM ingredients WHERE externalId = :externalId ORDER BY id ASC LIMIT 1")
+    fun observeByExternalId(externalId: String): Flow<IngredientEntity?>
 
     @Query("SELECT * FROM ingredients WHERE externalId IN (:externalIds)")
     suspend fun getByExternalIds(externalIds: List<String>): List<IngredientEntity>
@@ -63,23 +55,9 @@ interface IngredientDao {
         SELECT * FROM ingredients
         WHERE (:category = '' OR category = :category)
           AND (:lowOnly = 0 OR fodmapLevel = 'LOW')
-          AND (name LIKE '%' || :query || '%' OR synonyms LIKE '%' || :query || '%')
-        ORDER BY name ASC
-        LIMIT :limit
         """
     )
-    suspend fun searchFiltered(query: String, category: String, lowOnly: Int, limit: Int): List<IngredientEntity>
-
-    @Query(
-        """
-        SELECT * FROM ingredients
-        WHERE (:category = '' OR category = :category)
-          AND (:lowOnly = 0 OR fodmapLevel = 'LOW')
-          AND (name LIKE '%' || :query || '%' OR synonyms LIKE '%' || :query || '%')
-        ORDER BY name ASC
-        """
-    )
-    suspend fun searchFilteredAll(query: String, category: String, lowOnly: Int): List<IngredientEntity>
+    suspend fun getFiltered(category: String, lowOnly: Int): List<IngredientEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(ingredients: List<IngredientEntity>)
