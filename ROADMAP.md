@@ -88,7 +88,7 @@ Liste établie le 2026-12-06. Le contrôle de l'origine des notes alimentaires (
 - [x] **Tester une mise à jour, pas seulement une installation neuve** (S) : fait le 2026-12-06 sur l'émulateur, de 1.0.4 vers 1.1.0 sans désinstaller. Journal identique (6 repas, 4 symptômes, notes), ingrédient personnalisé, favori, langue et thème conservés, aucun plantage, pas de fenêtre de langue pour un utilisateur existant ; nouveaux ingrédients et recherche sans accents présents.
   - La 1.0.0 (`FODMAP-Guide-1.0.0.apk`) est signée avec une autre clé que la clé d'envoi actuelle (`digestly-upload.jks`) : ses utilisateurs ne peuvent pas passer à 1.1.0 sans désinstaller. Leur faire exporter un CSV avant, puis importer. Sans effet sur le Play Store (première version envoyée).
   - Le build 1.1.0 de l'émulateur a été re-signé avec la clé de debug pour correspondre au 1.0.4 lancé depuis Android Studio ; le code est identique au build de publication.
-- [ ] **Générer un AAB, pas un APK** (S) : Android Studio, Build → Generate Signed Bundle. Play n'accepte que les bundles.
+- [x] **Générer un AAB, pas un APK** (S) : fait le 2026-12-06, `app/release/app-release.aab` (1.1.0, versionCode 6, signé avec la clé d'envoi).
 - [ ] **Sauvegarder le keystore et ses mots de passe** hors de ce PC (S) : sans eux, plus de mise à jour possible.
 
 ### Dans la Play Console
