@@ -28,8 +28,10 @@ import com.intolerance.tracker.ui.locale.LocaleViewModel
 import com.intolerance.tracker.ui.navigation.AppNavHost
 import com.intolerance.tracker.ui.navigation.DeepLink
 import com.intolerance.tracker.ui.navigation.Routes
+import com.intolerance.tracker.ui.onboarding.AppIntroScreen
 import com.intolerance.tracker.ui.startup.LanguagePromptDialog
 import com.intolerance.tracker.ui.startup.StartupViewModel
+import com.intolerance.tracker.ui.startup.shouldShowAppIntro
 
 private val MaxContentWidth = 840.dp
 
@@ -49,6 +51,9 @@ fun FodmapGuideAppRoot(
 
     val startup by startupViewModel.state.collectAsStateWithLifecycle()
     val languagePromptPending by startupViewModel.languagePromptPending
+        .collectAsStateWithLifecycle(initialValue = false)
+
+    val appIntroPending by startupViewModel.appIntroPending
         .collectAsStateWithLifecycle(initialValue = false)
 
     LaunchedEffect(Unit) {
@@ -121,6 +126,12 @@ fun FodmapGuideAppRoot(
         Routes.DIARY, Routes.ANALYSIS, Routes.INGREDIENTS, Routes.FODMAP, Routes.MORE
     )
     val showBottomBar = currentRoute in topLevelRoutes
+
+    // Replaces the whole shell, so neither the tabs nor the bottom bar show behind the slides.
+    if (shouldShowAppIntro(startup.isReady, languagePromptPending, appIntroPending)) {
+        AppIntroScreen(onFinish = startupViewModel::finishAppIntro)
+        return
+    }
 
     Scaffold(
         bottomBar = {

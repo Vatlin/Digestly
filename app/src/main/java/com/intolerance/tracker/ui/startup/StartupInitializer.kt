@@ -34,6 +34,8 @@ class StartupInitializer @Inject constructor(
             settingsRepository.refreshStartupCache()
             // Must run before seeding: an unseeded database with no stored language means a fresh install.
             if (settingsRepository.getIngredientSeedVersion() == 0 && !settingsRepository.hasStoredLanguage()) {
+                // Intro first: if the process dies between the writes, the next launch redoes both.
+                settingsRepository.setAppIntroPending(true)
                 settingsRepository.setLanguagePromptPending(true)
             }
             ingredientRepository.ensureSeeded()

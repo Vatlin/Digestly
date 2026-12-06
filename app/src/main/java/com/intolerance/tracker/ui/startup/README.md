@@ -16,3 +16,4 @@ Initialization should orchestrate, in order:
 - Keep orchestration centralized here (or in a dedicated initializer extracted from it).
 - Avoid blocking operations; use coroutines via `viewModelScope`.
 - `LanguagePromptDialog.kt`: language choice shown on a fresh install.
+- `AppIntroRule.kt`: when the first-launch slides (`ui/onboarding`) are shown.

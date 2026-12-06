@@ -605,4 +605,16 @@
     </plurals>
     <string name="chart_summary">%1$d points de données. Minimum %2$s, maximum %3$s, dernier %4$s.</string>
     <string name="chart_summary_stacked">%1$d points de données. Repas suspects : dernier %2$s, maximum %3$s. Repas sans symptôme : dernier %4$s, maximum %5$s.</string>
+    <string name="intro_skip">Passer</string>
+    <string name="intro_next">Suivant</string>
+    <string name="intro_get_started">Commencer</string>
+    <string name="intro_page_indicator">Page %1$d sur %2$d</string>
+    <string name="intro_diary_title">Notez repas et symptômes</string>
+    <string name="intro_diary_body">Ajoutez ce que vous avez mangé, puis notez vos gaz et le type de selles.</string>
+    <string name="intro_analysis_title">Repérez vos déclencheurs</string>
+    <string name="intro_analysis_body">Voyez quels ingrédients reviennent souvent dans les heures avant vos symptômes.</string>
+    <string name="intro_ingredients_title">Connaissez vos aliments</string>
+    <string name="intro_ingredients_body">Parcourez les ingrédients par niveau de FODMAP et gardez vos favoris.</string>
+    <string name="intro_fodmap_title">Suivez le programme en 3 étapes</string>
+    <string name="intro_fodmap_body">Élimination, réintroduction et personnalisation, une étape à la fois.</string>
 </resources>

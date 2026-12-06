@@ -600,4 +600,16 @@
     </plurals>
     <string name="chart_summary">%1$d data points. Minimum %2$s, maximum %3$s, latest %4$s.</string>
     <string name="chart_summary_stacked">%1$d data points. Suspect meals: latest %2$s, peak %3$s. Clear meals: latest %4$s, peak %5$s.</string>
+    <string name="intro_skip">Skip</string>
+    <string name="intro_next">Next</string>
+    <string name="intro_get_started">Get started</string>
+    <string name="intro_page_indicator">Page %1$d of %2$d</string>
+    <string name="intro_diary_title">Log meals and symptoms</string>
+    <string name="intro_diary_body">Add what you ate, then record your gas level and stool type.</string>
+    <string name="intro_analysis_title">Find your triggers</string>
+    <string name="intro_analysis_body">See which ingredients often come up in the hours before your symptoms.</string>
+    <string name="intro_ingredients_title">Know your foods</string>
+    <string name="intro_ingredients_body">Browse ingredients by FODMAP level and save your favourites.</string>
+    <string name="intro_fodmap_title">Follow the 3-step program</string>
+    <string name="intro_fodmap_body">Elimination, reintroduction and personalisation, one step at a time.</string>
 </resources>

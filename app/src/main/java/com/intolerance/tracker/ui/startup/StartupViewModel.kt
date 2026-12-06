@@ -22,12 +22,17 @@ class StartupViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository
 ) : ViewModel() {
     val languagePromptPending = settingsRepository.languagePromptPending
+    val appIntroPending = settingsRepository.appIntroPending
 
     private val _state = MutableStateFlow(StartupState())
     val state = _state.asStateFlow()
 
     fun dismissLanguagePrompt() {
         viewModelScope.launch { settingsRepository.setLanguagePromptPending(false) }
+    }
+
+    fun finishAppIntro() {
+        viewModelScope.launch { settingsRepository.setAppIntroPending(false) }
     }
 
     fun initialize() {

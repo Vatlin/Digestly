@@ -74,13 +74,13 @@ class SettingsRepository @Inject constructor(
         val gasThreshold = intPreferencesKey("gas_threshold")
         val bristolThreshold = intPreferencesKey("bristol_threshold")
         val dateRangeFilter = stringPreferencesKey("date_range_filter")
-        val onboardingShown = booleanPreferencesKey("onboarding_shown")
         val diaryLoggingTipShown = booleanPreferencesKey("diary_logging_tip_shown")
         val lastAnalysisUpdate = longPreferencesKey("last_analysis_update")
         val ingredientSeedVersion = intPreferencesKey("ingredient_seed_version")
         val themeMode = stringPreferencesKey("theme_mode")
         val appLanguage = stringPreferencesKey("app_language")
         val languagePromptPending = booleanPreferencesKey("language_prompt_pending")
+        val appIntroPending = booleanPreferencesKey("app_intro_pending")
         val dailyRemindersEnabled = booleanPreferencesKey("daily_reminders_enabled")
         val fodmapRemindersEnabled = booleanPreferencesKey("fodmap_reminders_enabled")
         val dailyReminderHour = intPreferencesKey("daily_reminder_hour")
@@ -124,10 +124,6 @@ class SettingsRepository @Inject constructor(
         DateRangeFilter.parseOrNull(it[Keys.dateRangeFilter]) ?: DateRangeFilter.ALL
     }
 
-    val onboardingShown: Flow<Boolean> = context.dataStore.data.map {
-        it[Keys.onboardingShown] ?: false
-    }
-
     val themeMode: Flow<ThemeMode> = context.dataStore.data.map {
         ThemeMode.parseOrNull(it[Keys.themeMode]) ?: ThemeMode.SYSTEM
     }
@@ -143,6 +139,15 @@ class SettingsRepository @Inject constructor(
 
     suspend fun setLanguagePromptPending(pending: Boolean) {
         context.dataStore.edit { it[Keys.languagePromptPending] = pending }
+    }
+
+    /** True from a fresh install until the user has finished or skipped the intro slides. */
+    val appIntroPending: Flow<Boolean> = context.dataStore.data.map {
+        it[Keys.appIntroPending] ?: false
+    }
+
+    suspend fun setAppIntroPending(pending: Boolean) {
+        context.dataStore.edit { it[Keys.appIntroPending] = pending }
     }
 
     suspend fun hasStoredLanguage(): Boolean =
@@ -261,10 +266,6 @@ class SettingsRepository @Inject constructor(
 
     suspend fun setDateRangeFilter(filter: DateRangeFilter) {
         context.dataStore.edit { it[Keys.dateRangeFilter] = filter.name }
-    }
-
-    suspend fun setOnboardingShown(shown: Boolean) {
-        context.dataStore.edit { it[Keys.onboardingShown] = shown }
     }
 
     suspend fun setThemeMode(mode: ThemeMode) {
