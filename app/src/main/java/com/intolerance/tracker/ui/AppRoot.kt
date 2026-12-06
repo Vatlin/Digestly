@@ -29,7 +29,7 @@ import com.intolerance.tracker.ui.navigation.AppNavHost
 import com.intolerance.tracker.ui.navigation.DeepLink
 import com.intolerance.tracker.ui.navigation.Routes
 import com.intolerance.tracker.ui.onboarding.AppIntroScreen
-import com.intolerance.tracker.ui.startup.LanguagePromptDialog
+import com.intolerance.tracker.ui.onboarding.LanguageSelectScreen
 import com.intolerance.tracker.ui.startup.StartupViewModel
 import com.intolerance.tracker.ui.startup.shouldShowAppIntro
 
@@ -58,15 +58,6 @@ fun FodmapGuideAppRoot(
 
     LaunchedEffect(Unit) {
         startupViewModel.initialize()
-    }
-
-    if (startup.isReady && languagePromptPending) {
-        LanguagePromptDialog(
-            onSelect = { language ->
-                startupViewModel.dismissLanguagePrompt()
-                localeViewModel.setLanguage(language)
-            }
-        )
     }
 
     LaunchedEffect(currentRoute) {
@@ -127,7 +118,16 @@ fun FodmapGuideAppRoot(
     )
     val showBottomBar = currentRoute in topLevelRoutes
 
-    // Replaces the whole shell, so neither the tabs nor the bottom bar show behind the slides.
+    // Both first-launch steps replace the whole shell, so neither the tabs nor the bottom bar show behind them.
+    if (startup.isReady && languagePromptPending) {
+        LanguageSelectScreen(
+            onSelect = { language ->
+                startupViewModel.dismissLanguagePrompt()
+                localeViewModel.setLanguage(language)
+            }
+        )
+        return
+    }
     if (shouldShowAppIntro(startup.isReady, languagePromptPending, appIntroPending)) {
         AppIntroScreen(onFinish = startupViewModel::finishAppIntro)
         return

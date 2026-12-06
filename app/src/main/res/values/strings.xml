@@ -13,7 +13,12 @@
     <string name="language_title">Language</string>
     <string name="language_english">English</string>
     <string name="language_french">Français</string>
-    <string name="language_prompt_title">Choose your language\nChoisissez votre langue</string>
+    <!-- First-launch language step: native names above, names in the previewed language below -->
+    <string name="language_english_name">English</string>
+    <string name="language_french_name">French</string>
+    <string name="language_select_title">Choose your language</string>
+    <string name="language_select_hint">You can change it anytime in More › Language.</string>
+    <string name="language_select_continue">Continue</string>
 
     <!-- Theme -->
     <string name="appearance_title">Appearance</string>

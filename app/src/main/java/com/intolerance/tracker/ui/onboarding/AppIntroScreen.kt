@@ -127,15 +127,15 @@ private fun SlideContent(slide: AppIntroSlide) {
     }
 }
 
-/** Filled button whose corners tighten while pressed. */
+/** Filled button whose corners tighten while pressed. Shared with [LanguageSelectScreen]. */
 @Composable
-private fun NextButton(label: String, onClick: () -> Unit) {
+internal fun NextButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val corner by animateDpAsState(if (pressed) 12.dp else 28.dp, label = "buttonCorner")
     Button(
         onClick = onClick,
-        modifier = Modifier.heightIn(min = 56.dp),
+        modifier = modifier.heightIn(min = 56.dp),
         shape = RoundedCornerShape(corner),
         interactionSource = interactionSource
     ) {

@@ -1,10 +1,12 @@
 # Onboarding Feature
 
 ## Entry points
+- `LanguageSelectScreen.kt`: first-launch language step (`LanguageOption.kt` rows). Preselects the device
+  language and previews its own text in the tapped language. `AppRoot` shows it instead of the app shell.
 - `AppIntroScreen.kt`: first-launch slides, one per main tab. `AppRoot` shows it instead of the app shell.
 
 ## Data flow
-Fresh install -> `StartupInitializer` sets `app_intro_pending` -> language prompt -> `shouldShowAppIntro(...)` ->
+Fresh install -> `StartupInitializer` sets `app_intro_pending` -> `LanguageSelectScreen` -> Continue -> `shouldShowAppIntro(...)` ->
 Skip / Get started -> `StartupViewModel.finishAppIntro()`.
 
 ## Key invariants

@@ -15,5 +15,5 @@ Initialization should orchestrate, in order:
 - Initialization must be safe across recomposition and only run once per app start.
 - Keep orchestration centralized here (or in a dedicated initializer extracted from it).
 - Avoid blocking operations; use coroutines via `viewModelScope`.
-- `LanguagePromptDialog.kt`: language choice shown on a fresh install.
+- Fresh install sets `language_prompt_pending`; the language step itself lives in `ui/onboarding`.
 - `AppIntroRule.kt`: when the first-launch slides (`ui/onboarding`) are shown.
