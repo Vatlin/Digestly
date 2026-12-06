@@ -17,6 +17,8 @@ Fait le 2026-12-06 sur les 206 ingrédients. Règle : un produit brut ; un produ
 | Riz blanc (L) | | | riz complet, nouilles de riz, galettes de riz | |
 | Amandes (M) | lait d'amande L | | | |
 | Sarrasin (L) | | | nouilles soba | |
+| Blé (H) | | | pain, pâtes, couscous, semoule, boulgour | |
+| Lentilles, pois chiches (H) | en conserve L | | | |
 | Banane mûre (M) | banane pas mûre L | | | |
 
 ## Soja
@@ -69,17 +71,31 @@ R = [tableau L. Renlund, diététicienne, 2023](https://laurenrenlund.com/wp-con
 
 - Chou de Milan : portion faible plus petite (½ tasse, R) que le chou vert ; pas d'entrée distincte.
 - Pois mange-tout (M) : R donne 5 gousses en portion faible ; pois « snap » 4 gousses. Pas d'entrée distincte.
-- Épeautre brut : élevé (R), voir ci-dessous.
+- Épeautre brut : élevé (R), couvert par « Épeautre » (`farro`).
 - Tableau des aliments : céleri, patate douce, noix de coco, quinoa et amandes sont rangés dans « à volonté » dans `food_chart.json`, mais notés M. Rien à changer : l'écran les affiche déjà à part, dans la section « portion à surveiller » (`FodmapFoodChartScreen`).
 
 ## Bases ou transformés manquants
 
-- **Blé** et farine de blé : pain, pâtes, couscous, semoule, boulgour existent sans base.
-- **Épeautre** brut (H) : seul le pain au levain (M) existe.
-- **Lentilles et pois chiches en conserve** : prévus dans `FORM_SPLITS`, absents ; les versions sèches sont H.
-- **Lait de coco** en conserve / UHT et **fromages à pâte molle / dure** : prévus dans `FORM_SPLITS`, absents.
-- Fécules de maïs et de pomme de terre (déjà dans les ingrédients demandés).
+- Ajoutés depuis : blé, lentilles et pois chiches en conserve, lait de coco en brique, fécules, fromage blanc.
+- Toujours absents, faute de source fiable : skyr, crème de soja, levure de bière.
 - `pumpkin` (L) et `butternut_squash` (M) : deux aliments distincts, rien à fusionner.
+
+## Ingrédients demandés (2026-12-06)
+
+R, D, M : voir plus haut. FG = [FODMAP Guide](https://www.fodmapguide.fr/aliment-riche-et-faible-fodmap) ; FP = [Fodmapedia](https://blog.fodmapedia.com/guide-fromage-intolerant-lactose-fodmap/) ; A = [A Little Bit Yummy, soja](https://alittlebityummy.com/confused-about-soy-the-low-fodmap-diet/).
+
+| Entrée | Niveau | Appui | Réserve |
+|---|---|---|---|
+| fromage blanc | H, 2 c. à soupe en L | liste Monash (fromages frais riches en lactose), FP, R | FG dit M avec 40 g maximum |
+| crème fraîche | M, 2 c. à soupe en L | FG (M, 40 g), R (L à 2 c. à soupe) | désaccord, niveau prudent |
+| tofu soyeux | H | [blog Monash](https://monashfodmap.com/blog/talking-tofu/), A, R | |
+| protéines de soja texturées | H (GOS) | R | une seule source ; R donne aussi 41 g de « soy mince » en L ; groupe déduit du soja ; l'isolat de protéine est un autre produit |
+| fécules de maïs et de pomme de terre | L | R, D, FG | |
+| piment | L, 20 g | D (un piment de 11 cm), FG | FG le range en « riche » au-delà de 20 g |
+| blé | H (fructanes) | R, FG, 2-Step | |
+| lentilles, pois chiches en conserve | L, ¼ tasse | D, R | groupe GOS déduit de la version sèche ; R admet ½ tasse de lentilles |
+| lait de coco en brique | L, ½ tasse | R, Healthy Gut drinks | l'entrée existante devient « conserve » (¼ tasse) |
+| potimarron, citrouille (synonymes de courge) | L | [Les-Calories](https://www.les-calories.com/blog/potimarron-et-fodmaps-ce-quil-faut-savoir-pour-mieux-digerer) (environ 75 g), FG (citrouille 70 g maximum) | sources faibles et partagées |
 
 ## Vérification en ligne (2026-12-06)
 

@@ -602,7 +602,9 @@
     {
       "id": "brie_cheese",
       "name": "Fromage brie",
-      "synonyms": [],
+      "synonyms": [
+        "Camembert"
+      ],
       "category": "dairy",
       "fodmapLevel": "LOW",
       "fodmapGroups": [],
@@ -1046,7 +1048,7 @@
     },
     {
       "id": "coconut_milk",
-      "name": "Lait de coco",
+      "name": "Lait de coco (conserve)",
       "synonyms": [],
       "category": "beverage",
       "fodmapLevel": "LOW",
@@ -1409,7 +1411,9 @@
     {
       "id": "farro",
       "name": "Épeautre",
-      "synonyms": [],
+      "synonyms": [
+        "Grand épeautre"
+      ],
       "category": "grain",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
@@ -2273,8 +2277,10 @@
     },
     {
       "id": "onion_white",
-      "name": "Oignon blanc",
-      "synonyms": [],
+      "name": "Oignon",
+      "synonyms": [
+        "Oignon blanc"
+      ],
       "category": "vegetable",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
@@ -2795,7 +2801,10 @@
     {
       "id": "pumpkin",
       "name": "Courge",
-      "synonyms": [],
+      "synonyms": [
+        "Citrouille",
+        "Potimarron"
+      ],
       "category": "vegetable",
       "fodmapLevel": "LOW",
       "fodmapGroups": [
@@ -3926,6 +3935,222 @@
         "Lauren Renlund RD chart (2023, citing the Monash app)",
         "Diet vs Disease list (2021)",
         "Complete Low-FODMAP Diet"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "fromage_blanc",
+      "name": "Fromage blanc",
+      "synonyms": [
+        "Faisselle",
+        "Fromage frais",
+        "Quark",
+        "Ricotta",
+        "Cottage cheese"
+      ],
+      "category": "dairy",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "lactose"
+      ],
+      "servingNote": "2 c. à soupe (FAIBLE)",
+      "sources": [
+        "Monash University food list",
+        "Fodmapedia",
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "DISAGREE",
+      "listClassifications": []
+    },
+    {
+      "id": "creme_fraiche",
+      "name": "Crème fraîche",
+      "synonyms": [
+        "Crème aigre"
+      ],
+      "category": "dairy",
+      "fodmapLevel": "MODERATE",
+      "fodmapGroups": [
+        "lactose"
+      ],
+      "servingNote": "2 c. à soupe (FAIBLE)",
+      "sources": [
+        "FODMAP Guide (fodmapguide.fr)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "DISAGREE",
+      "listClassifications": []
+    },
+    {
+      "id": "tofu_silken",
+      "name": "Tofu soyeux",
+      "synonyms": [],
+      "category": "legume",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "GOS",
+        "fructans"
+      ],
+      "servingNote": "2 c. à soupe (FAIBLE)",
+      "sources": [
+        "Monash University blog",
+        "A Little Bit Yummy (citing the Monash app)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "soy_protein_textured",
+      "name": "Protéines de soja texturées",
+      "synonyms": [
+        "Protéines de soja",
+        "PST"
+      ],
+      "category": "legume",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "GOS"
+      ],
+      "servingNote": "",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
+      ],
+      "confidence": "low",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "corn_starch",
+      "name": "Fécule de maïs",
+      "synonyms": [
+        "Maïzena",
+        "Amidon de maïs"
+      ],
+      "category": "grain",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "FODMAP Guide (fodmapguide.fr)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "potato_starch",
+      "name": "Fécule de pomme de terre",
+      "synonyms": [],
+      "category": "grain",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "FODMAP Guide (fodmapguide.fr)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "chilli",
+      "name": "Piment",
+      "synonyms": [
+        "Piment rouge",
+        "Piment vert"
+      ],
+      "category": "vegetable",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "20 g (FAIBLE)",
+      "sources": [
+        "Diet vs Disease list (2021)",
+        "FODMAP Guide (fodmapguide.fr)"
+      ],
+      "confidence": "low",
+      "ratingAgreement": "DISAGREE",
+      "listClassifications": []
+    },
+    {
+      "id": "wheat",
+      "name": "Blé",
+      "synonyms": [
+        "Farine de blé"
+      ],
+      "category": "grain",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "fructans"
+      ],
+      "servingNote": "",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "FODMAP Guide (fodmapguide.fr)",
+        "2-Step Low-FODMAP Eating Plan"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "lentils_canned",
+      "name": "Lentilles en conserve (rincées)",
+      "synonyms": [],
+      "category": "legume",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [
+        "GOS"
+      ],
+      "servingNote": "1/4 tasse (FAIBLE)",
+      "sources": [
+        "Diet vs Disease list (2021)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "chickpeas_canned",
+      "name": "Pois chiches en conserve (rincés)",
+      "synonyms": [],
+      "category": "legume",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [
+        "GOS"
+      ],
+      "servingNote": "1/4 tasse (FAIBLE)",
+      "sources": [
+        "Diet vs Disease list (2021)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "coconut_milk_uht",
+      "name": "Lait de coco (brique)",
+      "synonyms": [
+        "Boisson à la noix de coco"
+      ],
+      "category": "beverage",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "1/2 tasse (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Healthy Gut drinks"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",

@@ -77,7 +77,7 @@ Sections: `[MEALS]`, `[OUTCOMES]`, `[FODMAP_PROGRESS]`. V2 adds `timestamp_epoch
 - One entry for the raw food. A processed product gets its own entry only if its FODMAP level differs, or the level matches but the safe portion is clearly different (factor 2 or more). Otherwise it is a synonym of the raw entry.
 - Already shipped ids are kept. Removing one needs an alias in the script (`MERGE_IDS`) and in `ingredient_external_id_aliases_v11.json`.
 - Register processed entries in `VARIANTS` (build script, which enforces the rule). Findings: `scripts/data/raw_processed_audit.md`.
-- No FODMAP level without a source.
+- No FODMAP level without a source. Hand-added foods live in `scripts/data/added_ingredients.json` (plus French names in `ingredient_names_fr.json`).
 
 ## Ingredient seed playbook (`IngredientRepository.ensureSeeded`)
 

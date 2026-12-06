@@ -361,7 +361,7 @@ REVIEWED_DROPPED_MERGES = {
 #   "level"   its FODMAP level differs from the base (checked)
 #   "portion" same level, clearly different safe portion (needs a serving note)
 #   "legacy"  same level and portion, kept because the id already shipped
-#   "exception" same level, kept on purpose: a drink people log under its own name
+#   "exception" same level, kept on purpose: a distinct food people log under its own name
 VARIANTS = {
     "evaporated_milk": ("cow_s_milk", "portion"),
     "powdered_milk": ("cow_s_milk", "legacy"),
@@ -397,6 +397,21 @@ VARIANTS = {
     "almond_milk_unsweetened": ("almonds", "level"),
     "soba_noodles": ("buckwheat", "legacy"),
     "banana_unripe": ("banana_ripe", "level"),
+    "fromage_blanc": ("cow_s_milk", "portion"),
+    "creme_fraiche": ("cow_s_milk", "level"),
+    "tofu_silken": ("soybeans", "exception"),
+    "soy_protein_textured": ("soybeans", "exception"),
+    "corn_starch": ("sweet_corn", "level"),
+    "potato_starch": ("potato_white", "exception"),
+    "lentils_canned": ("lentils", "level"),
+    "chickpeas_canned": ("chickpeas", "level"),
+    "coconut_milk_uht": ("coconut", "level"),
+    "wheat_bread": ("wheat", "legacy"),
+    "wheat_pasta": ("wheat", "legacy"),
+    "couscous": ("wheat", "legacy"),
+    "semolina": ("wheat", "legacy"),
+    "bulgur_wheat": ("wheat", "legacy"),
+    "spelt_sourdough_bread": ("farro", "level"),
 }
 
 # Ratings checked online against published pages; applied last, so they win over the
@@ -508,6 +523,8 @@ NAME_OVERRIDES = {
     "soybeans": "Soybeans",
     "soy_milk_whole_bean": "Soy milk (from whole soybeans)",
     "soy_milk_soy_protein": "Soy milk (from soy protein)",
+    "onion_white": "Onion",
+    "coconut_milk": "Coconut milk (canned)",
 }
 
 # Category fixes that should survive research overlays.
@@ -1021,6 +1038,32 @@ KEPT_RESEARCH_IDS = {
 }
 
 NAMES_FR = ROOT / "scripts" / "data" / "ingredient_names_fr.json"
+# Foods written by hand with their sources (URLs in raw_processed_audit.md), not from the extract
+ADDED = ROOT / "scripts" / "data" / "added_ingredients.json"
+ALIAS_ASSET = ROOT / "app" / "src" / "main" / "assets" / "migrations" / "ingredient_external_id_aliases_v11.json"
+
+# English synonyms added to shipped entries (French ones live in ingredient_names_fr.json)
+EXTRA_SYNONYMS = {
+    "onion_white": ["White onion"],
+    "pumpkin": ["Red kuri squash", "Potimarron"],
+    "farro": ["Spelt"],
+    "brie_cheese": ["Camembert"],
+}
+
+
+def append_added(items: list[dict]) -> None:
+    taken = {i["id"] for i in items}
+    retired = set(read_json(ALIAS_ASSET)["intentionalDrops"])
+    for item in read_json(ADDED)["ingredients"]:
+        if item["id"] in taken or item["id"] in retired:
+            raise SystemExit(f"Added ingredient id is already used or retired: {item['id']}")
+        taken.add(item["id"])
+        items.append(item)
+    for item in items:
+        for synonym in EXTRA_SYNONYMS.get(item["id"], []):
+            if synonym not in item["synonyms"]:
+                item["synonyms"].append(synonym)
+
 
 _SERVING_FR = [
     (r"\bup to\b", "jusqu'à"),
@@ -1254,6 +1297,7 @@ def main() -> None:
         apply_reviewed_levels(item)
         item.update(VERIFIED_OVERRIDES.get(item["id"], {}))
 
+    append_added(out_list)
     check_variants(out_list)
 
     payload = {"ingredients": out_list}

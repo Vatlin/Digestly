@@ -51,7 +51,7 @@ Les constats viennent d'une lecture du code ; rien n'a été testé sur appareil
 
 ## Lot 3 : données ingrédients
 
-Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de données demande : nom français dans `scripts/data/ingredient_names_fr.json`, hausse de `INGREDIENT_SEED_VERSION` (23 aujourd'hui), et ajout à `KEPT_RESEARCH_IDS` ou `FORCE_KEEP_IDS`.
+Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de données demande : nom français dans `scripts/data/ingredient_names_fr.json`, hausse de `INGREDIENT_SEED_VERSION` (24 aujourd'hui), et ajout à `added_ingredients.json` (ou `KEPT_RESEARCH_IDS`).
 
 - [x] **Décider la règle « brut / transformé »** (S, à faire en premier)
   - **Règle (2026-12-06)** : un produit brut ; un produit transformé n'a sa propre entrée que si son niveau FODMAP diffère, ou si la portion est nettement différente (facteur 2 ou plus). Sinon c'est un synonyme. Les identifiants existants sont conservés.
@@ -62,31 +62,13 @@ Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de do
   - Erreur d'analyse d'un livre corrigée : 27 aliments passés de M à L après vérification en ligne ; `tangelos` non confirmé. Build et vérification sur appareil à faire.
   - Tri au-delà de la limite remplacé par une liste explicite.
 - [ ] **Ajouter les ingrédients demandés** (M)
-
-| Ingrédient | État actuel |
-|---|---|
-| Fromage blanc | absent |
-| Crème fraîche | absent |
-| Skyr | absent |
-| Tofu soyeux | absent (seul « Tofu ferme ») |
-| Crème de soja | absent |
-| Protéines de soja | absent (les deux laits de soja sont maintenant séparés) |
-| Levure de bière | absent |
-| Fécule de maïs | absent |
-| Fécule de pomme de terre | absent |
-| Piment | absent |
-| Citrouille / potimarron | « Courge » existe : ajouter synonymes ou entrées distinctes selon le niveau |
-| Blé et farine de blé | absents |
-| Épeautre brut | absent (seul le pain au levain) |
-| Lentilles et pois chiches en conserve | absents |
-| Lait de coco en conserve / UHT | une seule entrée « Lait de coco » |
-| Fromages à pâte molle / dure | absents comme entrées génériques |
-| Orange | déjà présente, rien à faire |
-| Oignon blanc → Oignon | à renommer (garder l'identifiant `onion_white`, « oignon blanc » en synonyme) |
+  - **Ajoutés le 2026-12-06** (11 entrées dans `scripts/data/added_ingredients.json`, sources dans l'audit) ; build et vérification sur appareil à faire : fromage blanc, crème fraîche, tofu soyeux, protéines de soja texturées, fécule de maïs, fécule de pomme de terre, piment, blé (et farine), lentilles et pois chiches en conserve, lait de coco en brique.
+  - **Synonymes ou renommages** : « Oignon blanc » renommé « Oignon » ; potimarron et citrouille sur « Courge » ; grand épeautre sur « Épeautre » ; camembert sur « Brie » ; ricotta, quark et faisselle sur « Fromage blanc ».
+  - **Laissés de côté, faute de source fiable** : skyr, crème de soja, levure de bière. À ajouter si une source apparaît ; en attendant, ingrédient personnalisé.
 
 - [ ] **Liste des 200 ingrédients les plus courants** (L)
   1. Établir la liste (usage français en priorité).
-  2. La comparer aux 206 ingrédients actuels.
+  2. La comparer aux 217 ingrédients actuels.
   3. Rechercher chaque manquant individuellement. Priorité aux sources de référence (université Monash, FODMAP Friendly, publications), et pas au premier résultat Google : les listes se contredisent souvent.
   4. Noter pour chacun : niveau, groupes FODMAP, portion, sources, accord ou désaccord.
   5. Relecture par toi avant intégration. Sans source fiable, ne pas attribuer de niveau.

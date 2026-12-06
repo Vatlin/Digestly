@@ -119,7 +119,9 @@
  },
  "brie_cheese": {
   "name": "Fromage brie",
-  "synonyms": []
+  "synonyms": [
+   "Camembert"
+  ]
  },
  "broccoli": {
   "name": "Brocoli",
@@ -204,7 +206,7 @@
   "synonyms": []
  },
  "coconut_milk": {
-  "name": "Lait de coco",
+  "name": "Lait de coco (conserve)",
   "synonyms": []
  },
  "coconut_oil": {
@@ -291,7 +293,9 @@
  },
  "farro": {
   "name": "Épeautre",
-  "synonyms": []
+  "synonyms": [
+   "Grand épeautre"
+  ]
  },
  "feta_cheese": {
   "name": "Fromage feta",
@@ -474,8 +478,10 @@
   "synonyms": []
  },
  "onion_white": {
-  "name": "Oignon blanc",
-  "synonyms": []
+  "name": "Oignon",
+  "synonyms": [
+   "Oignon blanc"
+  ]
  },
  "orange": {
   "name": "Orange",
@@ -579,7 +585,10 @@
  },
  "pumpkin": {
   "name": "Courge",
-  "synonyms": []
+  "synonyms": [
+   "Citrouille",
+   "Potimarron"
+  ]
  },
  "pumpkin_seeds": {
   "name": "Graines de courge",
@@ -841,5 +850,70 @@
  "zucchini": {
   "name": "Courgette",
   "synonyms": []
+ },
+ "fromage_blanc": {
+  "name": "Fromage blanc",
+  "synonyms": [
+   "Faisselle",
+   "Fromage frais",
+   "Quark",
+   "Ricotta",
+   "Cottage cheese"
+  ]
+ },
+ "creme_fraiche": {
+  "name": "Crème fraîche",
+  "synonyms": [
+   "Crème aigre"
+  ]
+ },
+ "tofu_silken": {
+  "name": "Tofu soyeux",
+  "synonyms": []
+ },
+ "soy_protein_textured": {
+  "name": "Protéines de soja texturées",
+  "synonyms": [
+   "Protéines de soja",
+   "PST"
+  ]
+ },
+ "corn_starch": {
+  "name": "Fécule de maïs",
+  "synonyms": [
+   "Maïzena",
+   "Amidon de maïs"
+  ]
+ },
+ "potato_starch": {
+  "name": "Fécule de pomme de terre",
+  "synonyms": []
+ },
+ "chilli": {
+  "name": "Piment",
+  "synonyms": [
+   "Piment rouge",
+   "Piment vert"
+  ]
+ },
+ "wheat": {
+  "name": "Blé",
+  "synonyms": [
+   "Farine de blé"
+  ]
+ },
+ "lentils_canned": {
+  "name": "Lentilles en conserve (rincées)",
+  "synonyms": []
+ },
+ "chickpeas_canned": {
+  "name": "Pois chiches en conserve (rincés)",
+  "synonyms": []
+ },
+ "coconut_milk_uht": {
+  "name": "Lait de coco (brique)",
+  "synonyms": [
+   "Boisson à la noix de coco"
+  ]
  }
 }

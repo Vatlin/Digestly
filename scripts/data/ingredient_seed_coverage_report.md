@@ -1,25 +1,25 @@
 # Ingredient seed coverage report
 
-- Production count: **206**
+- Production count: **217**
 - Legacy seed count: 183
 - Research rows kept (pre-merge): 257; dropped junk: 143
 - Enriched legacy ids from research: 71
 - New ids added from research: 28
 - Chart ids required: 126
 - Chart ids missing: **0**
-- ratingAgreement DISAGREE/AGREE/SINGLE: 12/7/1
+- ratingAgreement DISAGREE/AGREE/SINGLE: 15/7/1
 
 ## Categories
 
-- vegetable: 52
+- vegetable: 53
 - fruit: 41
-- grain: 28
+- grain: 31
 - condiment: 27
-- beverage: 14
+- beverage: 15
+- legume: 14
 - nut_seed: 13
-- dairy: 11
+- dairy: 13
 - animal: 10
-- legume: 10
 
 ## Missing chart ids
 
@@ -39,3 +39,6 @@ None. All food_chart.json ids resolve.
 - `quinoa` Quinoa: level=MODERATE lists=2
 - `soybeans` Soybeans: level=HIGH lists=5
 - `walnuts` Walnuts: level=LOW lists=3
+- `fromage_blanc` Fromage blanc: level=HIGH lists=0
+- `creme_fraiche` Crème fraîche: level=MODERATE lists=0
+- `chilli` Chilli pepper: level=LOW lists=0
