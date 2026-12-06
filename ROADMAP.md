@@ -67,11 +67,11 @@ Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de do
   - **Laissés de côté, faute de source fiable** : skyr, crème de soja, levure de bière. À ajouter si une source apparaît ; en attendant, ingrédient personnalisé.
 
 - [ ] **Liste des 200 ingrédients les plus courants** (L)
-  1. Établir la liste (usage français en priorité). **Brouillon à valider** : `scripts/data/common_ingredients_fr.md` (2026-12-06).
-  2. La comparer aux 217 ingrédients actuels.
+  1. Établir la liste (usage français en priorité). Liste approuvée : `scripts/data/common_ingredients_fr.md` (2026-12-06).
+  2. La comparer aux 217 ingrédients actuels : fait (126 présents, 9 synonymes, 65 absents).
   3. Rechercher chaque manquant individuellement. Priorité aux sources de référence (université Monash, FODMAP Friendly, publications), et pas au premier résultat Google : les listes se contredisent souvent.
-  4. Noter pour chacun : niveau, groupes FODMAP, portion, sources, accord ou désaccord.
-  5. Relecture par toi avant intégration. Sans source fiable, ne pas attribuer de niveau.
+  4. Noter pour chacun : niveau, groupes FODMAP, portion, sources, accord ou désaccord. Fait : `scripts/data/common_ingredients_ratings.md` (56 nouvelles entrées, 12 synonymes, pâté et surimi écartés).
+  5. **À relire par toi** avant intégration. Sans source fiable, ne pas attribuer de niveau.
 
 ## Ordre conseillé
 
