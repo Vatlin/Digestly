@@ -1,6 +1,6 @@
 # Digestly – Play Store texts (draft)
 
-Host the privacy policy on a public URL (e.g. GitHub Pages) and paste that URL in Play Console.
+Privacy policy URL (paste in Play Console): https://vatlin.github.io/digestly-privacy/ (source: `store/privacy-policy/index.html`; keep the public repo Vatlin/digestly-privacy in sync when the policy changes).
 
 ## Listing
 

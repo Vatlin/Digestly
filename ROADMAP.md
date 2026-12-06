@@ -91,8 +91,8 @@ Liste établie le 2026-12-06. Le contrôle de l'origine des notes alimentaires (
 
 ### Dans la Play Console
 
-- [ ] **Héberger la politique de confidentialité** à une URL publique (S) : `store/privacy-policy/index.html`, par exemple avec GitHub Pages.
-- [ ] **Créer les visuels** (M) : icône 512×512, image de présentation 1024×500, au moins 2 captures de téléphone (de préférence en EN et en FR).
+- [x] **Héberger la politique de confidentialité** à une URL publique (S) : https://vatlin.github.io/digestly-privacy/ (dépôt public `digestly-privacy`, à garder synchronisé avec `store/privacy-policy/index.html`).
+- [x] **Créer les visuels** (M) : icône, image de présentation et captures EN/FR faites le 2026-12-06 dans `store/graphics/` et `store/screenshots/`.
 - [ ] **Remplir les formulaires** (S) : réponses en partie rédigées dans `store/play-store-listing.md`.
   - Sécurité des données : aucune donnée collectée.
   - Classification du contenu.
