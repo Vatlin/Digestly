@@ -148,6 +148,7 @@
     <string name="outcomes_label">OUTCOMES</string>
     <string name="log_meal_with_ingredients">Log meal with ingredients</string>
     <string name="log_gas_bristol">Log gas and/or Bristol stool</string>
+    <string name="diary_add_outcome">Log gas and/or stool</string>
 
     <!-- Analysis -->
     <string name="analysis_title">Analysis</string>

@@ -148,6 +148,7 @@
     <string name="outcomes_label">SYMPTÔMES</string>
     <string name="log_meal_with_ingredients">Enregistrer un repas avec ingrédients</string>
     <string name="log_gas_bristol">Enregistrer gaz et/ou selles de Bristol</string>
+    <string name="diary_add_outcome">Enregistrer gaz et/ou selles</string>
 
     <!-- Analysis -->
     <string name="analysis_title">Analyse</string>

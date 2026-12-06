@@ -72,7 +72,7 @@ internal fun AddEntryMenu(
                 ExtendedFloatingActionButton(
                     onClick = onLogOutcome,
                     icon = { Icon(Icons.Default.Healing, contentDescription = null) },
-                    text = { Text(stringResource(R.string.log_gas_bristol)) },
+                    text = { Text(stringResource(R.string.diary_add_outcome)) },
                     modifier = Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary, FloatingActionButtonDefaults.extendedFabShape),
                     containerColor = MaterialTheme.colorScheme.surface,
                     contentColor = MaterialTheme.colorScheme.primary,
