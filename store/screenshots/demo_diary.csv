@@ -1,0 +1,79 @@
+# fodmap_guide_export version=2
+
+[MEALS]
+id,timestamp_epoch,timestamp,meal_type,notes,ingredients
+1,1795396200000,2026-11-23 08:10,BREAKFAST,,gluten_free_bread|Gluten-free bread|2 slices;egg|Egg|2;kiwi|Kiwi|1
+2,1795412400000,2026-11-23 12:40,LUNCH,,chicken_breast|Chicken breast|120 g;rice_white|Rice (white)|1 cup;carrot|Carrot;olive_oil|Olive oil|1 tbsp
+3,1795437000000,2026-11-23 19:30,DINNER,,salmon|Salmon|120 g;rice_white|Rice (white)|1 cup;spinach|Spinach|1 cup
+6,1795482600000,2026-11-24 08:10,BREAKFAST,,oats_rolled|Oats (rolled)|1/2 cup;lactose_free_milk|Lactose-free milk|1 cup;strawberries|Strawberries|6
+7,1795498800000,2026-11-24 12:40,LUNCH,,wheat_pasta|Wheat pasta|1 cup;tomato|Tomato;garlic|Garlic|2 cloves;onion_white|Onion|1/2
+8,1795523400000,2026-11-24 19:30,DINNER,,lentils|Lentils|1/2 cup;onion_white|Onion|1/2;garlic|Garlic|2 cloves;wheat_bread|Wheat bread|1 slice
+11,1795569000000,2026-11-25 08:10,BREAKFAST,,greek_yoghurt_lactose_free|Greek yoghurt (lactose-free)|170 g;strawberries|Strawberries|8;oats_rolled|Oats (rolled)|1/4 cup
+12,1795585200000,2026-11-25 12:40,LUNCH,,chicken_breast|Chicken breast|120 g;rice_white|Rice (white)|1 cup;carrot|Carrot;olive_oil|Olive oil|1 tbsp
+13,1795609800000,2026-11-25 19:30,DINNER,,chicken_breast|Chicken breast|120 g;potato_white|Potato (white)|1 medium;zucchini|Zucchini|1 cup
+16,1795655400000,2026-11-26 08:10,BREAKFAST,,oats_rolled|Oats (rolled)|1/2 cup;lactose_free_milk|Lactose-free milk|1 cup;strawberries|Strawberries|6
+17,1795671600000,2026-11-26 12:40,LUNCH,,salmon|Salmon|120 g;potato_white|Potato (white)|1 medium;spinach|Spinach|1 cup
+18,1795696200000,2026-11-26 19:30,DINNER,,salmon|Salmon|120 g;rice_white|Rice (white)|1 cup;spinach|Spinach|1 cup
+21,1795741800000,2026-11-27 08:10,BREAKFAST,,wheat_bread|Wheat bread|2 slices;honey|Honey|1 tbsp;natural_yoghurt_regular|Natural yoghurt (regular)|150 g
+22,1795758000000,2026-11-27 12:40,LUNCH,,wheat_pasta|Wheat pasta|1 cup;tomato|Tomato;garlic|Garlic|2 cloves;onion_white|Onion|1/2
+23,1795782600000,2026-11-27 19:30,DINNER,,lentils|Lentils|1/2 cup;onion_white|Onion|1/2;garlic|Garlic|2 cloves;wheat_bread|Wheat bread|1 slice
+26,1795828200000,2026-11-28 08:10,BREAKFAST,,oats_rolled|Oats (rolled)|1/2 cup;lactose_free_milk|Lactose-free milk|1 cup;strawberries|Strawberries|6
+27,1795844400000,2026-11-28 12:40,LUNCH,,tofu_firm|Tofu (firm)|100 g;rice_noodles|Rice noodles|1 cup;zucchini|Zucchini|1/2 cup;garlic_infused_oil|Garlic-infused oil|1 tbsp
+28,1795869000000,2026-11-28 19:30,DINNER,,chicken_breast|Chicken breast|120 g;potato_white|Potato (white)|1 medium;zucchini|Zucchini|1 cup
+31,1795914600000,2026-11-29 08:10,BREAKFAST,,greek_yoghurt_lactose_free|Greek yoghurt (lactose-free)|170 g;strawberries|Strawberries|8;oats_rolled|Oats (rolled)|1/4 cup
+32,1795930800000,2026-11-29 12:40,LUNCH,,tofu_firm|Tofu (firm)|100 g;rice_noodles|Rice noodles|1 cup;zucchini|Zucchini|1/2 cup;garlic_infused_oil|Garlic-infused oil|1 tbsp
+33,1795955400000,2026-11-29 19:30,DINNER,,chicken_breast|Chicken breast|120 g;potato_white|Potato (white)|1 medium;zucchini|Zucchini|1 cup
+36,1796001000000,2026-11-30 08:10,BREAKFAST,,oats_rolled|Oats (rolled)|1/2 cup;lactose_free_milk|Lactose-free milk|1 cup;strawberries|Strawberries|6
+37,1796017200000,2026-11-30 12:40,LUNCH,,chicken_breast|Chicken breast|120 g;rice_white|Rice (white)|1 cup;carrot|Carrot;olive_oil|Olive oil|1 tbsp
+38,1796041800000,2026-11-30 19:30,DINNER,,chicken_breast|Chicken breast|120 g;potato_white|Potato (white)|1 medium;zucchini|Zucchini|1 cup
+41,1796087400000,2026-12-01 08:10,BREAKFAST,,wheat_bread|Wheat bread|2 slices;honey|Honey|1 tbsp;natural_yoghurt_regular|Natural yoghurt (regular)|150 g
+42,1796103600000,2026-12-01 12:40,LUNCH,,wheat_pasta|Wheat pasta|1 cup;tomato|Tomato;garlic|Garlic|2 cloves;onion_white|Onion|1/2
+43,1796128200000,2026-12-01 19:30,DINNER,,lentils|Lentils|1/2 cup;onion_white|Onion|1/2;garlic|Garlic|2 cloves;wheat_bread|Wheat bread|1 slice
+46,1796173800000,2026-12-02 08:10,BREAKFAST,,greek_yoghurt_lactose_free|Greek yoghurt (lactose-free)|170 g;strawberries|Strawberries|8;oats_rolled|Oats (rolled)|1/4 cup
+47,1796190000000,2026-12-02 12:40,LUNCH,,chicken_breast|Chicken breast|120 g;rice_white|Rice (white)|1 cup;carrot|Carrot;olive_oil|Olive oil|1 tbsp
+48,1796214600000,2026-12-02 19:30,DINNER,,salmon|Salmon|120 g;rice_white|Rice (white)|1 cup;spinach|Spinach|1 cup
+51,1796260200000,2026-12-03 08:10,BREAKFAST,,oats_rolled|Oats (rolled)|1/2 cup;lactose_free_milk|Lactose-free milk|1 cup;strawberries|Strawberries|6
+52,1796276400000,2026-12-03 12:40,LUNCH,,tofu_firm|Tofu (firm)|100 g;rice_noodles|Rice noodles|1 cup;zucchini|Zucchini|1/2 cup;garlic_infused_oil|Garlic-infused oil|1 tbsp
+53,1796301000000,2026-12-03 19:30,DINNER,,chicken_breast|Chicken breast|120 g;potato_white|Potato (white)|1 medium;zucchini|Zucchini|1 cup
+56,1796346600000,2026-12-04 08:10,BREAKFAST,,oats_rolled|Oats (rolled)|1/2 cup;lactose_free_milk|Lactose-free milk|1 cup;strawberries|Strawberries|6
+57,1796362800000,2026-12-04 12:40,LUNCH,,wheat_pasta|Wheat pasta|1 cup;tomato|Tomato;garlic|Garlic|2 cloves;onion_white|Onion|1/2
+58,1796387400000,2026-12-04 19:30,DINNER,,lentils|Lentils|1/2 cup;onion_white|Onion|1/2;garlic|Garlic|2 cloves;wheat_bread|Wheat bread|1 slice
+61,1796433000000,2026-12-05 08:10,BREAKFAST,,greek_yoghurt_lactose_free|Greek yoghurt (lactose-free)|170 g;strawberries|Strawberries|8;oats_rolled|Oats (rolled)|1/4 cup
+62,1796449200000,2026-12-05 12:40,LUNCH,,chicken_breast|Chicken breast|120 g;rice_white|Rice (white)|1 cup;carrot|Carrot;olive_oil|Olive oil|1 tbsp
+63,1796473800000,2026-12-05 19:30,DINNER,,salmon|Salmon|120 g;rice_white|Rice (white)|1 cup;spinach|Spinach|1 cup
+66,1796519400000,2026-12-06 08:10,BREAKFAST,,gluten_free_bread|Gluten-free bread|2 slices;egg|Egg|2;kiwi|Kiwi|1
+67,1796535600000,2026-12-06 12:40,LUNCH,,salmon|Salmon|120 g;potato_white|Potato (white)|1 medium;spinach|Spinach|1 cup
+
+[OUTCOMES]
+id,timestamp_epoch,timestamp,gas,bristol,mode,notes
+4,1795418100000,2026-11-23 14:15,1,4,COMBINED,
+5,1795445100000,2026-11-23 21:45,1,4,COMBINED,
+9,1795504500000,2026-11-24 14:15,3,6,COMBINED,
+10,1795531500000,2026-11-24 21:45,3,6,COMBINED,
+14,1795590900000,2026-11-25 14:15,1,4,COMBINED,
+15,1795617900000,2026-11-25 21:45,1,4,COMBINED,
+19,1795677300000,2026-11-26 14:15,1,4,COMBINED,
+20,1795704300000,2026-11-26 21:45,1,4,COMBINED,
+24,1795763700000,2026-11-27 14:15,3,6,COMBINED,
+25,1795790700000,2026-11-27 21:45,3,6,COMBINED,
+29,1795850100000,2026-11-28 14:15,1,4,COMBINED,
+30,1795877100000,2026-11-28 21:45,1,4,COMBINED,
+34,1795936500000,2026-11-29 14:15,1,4,COMBINED,
+35,1795963500000,2026-11-29 21:45,2,4,COMBINED,
+39,1796022900000,2026-11-30 14:15,1,4,COMBINED,
+40,1796049900000,2026-11-30 21:45,1,4,COMBINED,
+44,1796109300000,2026-12-01 14:15,3,6,COMBINED,
+45,1796136300000,2026-12-01 21:45,3,6,COMBINED,
+49,1796195700000,2026-12-02 14:15,1,4,COMBINED,
+50,1796222700000,2026-12-02 21:45,1,4,COMBINED,
+54,1796282100000,2026-12-03 14:15,1,4,COMBINED,
+55,1796309100000,2026-12-03 21:45,2,4,COMBINED,
+59,1796368500000,2026-12-04 14:15,3,6,COMBINED,
+60,1796395500000,2026-12-04 21:45,3,6,COMBINED,
+64,1796454900000,2026-12-05 14:15,1,4,COMBINED,
+65,1796481900000,2026-12-05 21:45,2,4,COMBINED,
+68,1796541300000,2026-12-06 14:15,1,4,COMBINED,
+
+[FODMAP_PROGRESS]
+step,started_at,onboarding_completed,eligibility_passed,first_line_completed,lactose_tolerance,excess_fructose_tolerance,sorbitol_tolerance,mannitol_tolerance,gos_tolerance,fructans_tolerance,last_retest_reminder_at
+STEP1_RESTRICTION,1795424400000,true,true,false,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,
