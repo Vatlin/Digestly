@@ -28,7 +28,6 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var activityRecreator: ActivityRecreator
 
     private val deepLink = mutableStateOf<DeepLink?>(null)
-    private var keepSplashOnScreen = true
 
     private fun isDarkAppearance(): Boolean = AppliedThemeState.resolvedDark
 
@@ -73,7 +72,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen().setKeepOnScreenCondition { keepSplashOnScreen }
+        // No keep-on-screen condition: it blocks every frame until released, which can leave the app on the icon.
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         LocaleHelper.applyProcessLocale(applicationContext, AppLocaleState.language)
         activityRecreator.register(this)
@@ -84,9 +84,6 @@ class MainActivity : AppCompatActivity() {
                 deepLink = deepLink.value,
                 onDeepLinkConsumed = {
                     deepLink.value = null
-                },
-                onContentReady = {
-                    keepSplashOnScreen = false
                 }
             )
         }

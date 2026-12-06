@@ -7,7 +7,6 @@ import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -90,7 +89,6 @@ class ThemeViewModel @Inject constructor(
 fun FodmapGuideThemeHost(
     deepLink: DeepLink? = null,
     onDeepLinkConsumed: () -> Unit = {},
-    onContentReady: () -> Unit = {},
     viewModel: ThemeViewModel = hiltViewModel(),
     content: @Composable () -> Unit = {
         FodmapGuideAppRoot(
@@ -107,9 +105,6 @@ fun FodmapGuideThemeHost(
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
         ThemeMode.SYSTEM -> systemDark
-    }
-    LaunchedEffect(Unit) {
-        onContentReady()
     }
     FodmapGuideTheme(darkTheme = darkTheme) {
         AppLocaleHost(content = content)
