@@ -73,6 +73,35 @@ Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de do
   4. Noter pour chacun : niveau, groupes FODMAP, portion, sources, accord ou désaccord. Fait : `scripts/data/common_ingredients_ratings.md` (56 nouvelles entrées, 12 synonymes, pâté et surimi écartés).
   5. Relu le 2026-12-06 : **seules les notes bien étayées sont intégrées** (37 entrées et 8 lignes de synonymes ; 254 ingrédients, seed 25). Restent en attente 19 entrées et 4 synonymes faibles ou contestés. À compiler et vérifier dans Android Studio. Sans source fiable, ne pas attribuer de niveau.
 
+## Publication sur le Play Store
+
+Liste établie le 2026-12-06. Le contrôle de l'origine des notes alimentaires (droits d'auteur, nom Monash) est déjà fait.
+
+### Dans le projet
+
+- [ ] **Fusionner `roadmap-lot-3` dans `main`** (S) : `push-release.ps1` ne publie que depuis `main`.
+- [ ] **Tester sur appareil réel** (M) : la plupart des points ci-dessus sont codés mais pas encore vérifiés.
+  - Écran de lancement en mode clair (démarrage à froid, téléphone en sombre).
+  - Petits écrans (320 à 360 dp), police à 130 % et 200 %, en français.
+  - Recherche sans accents (« oeuf » trouve « Œuf »).
+  - Nouveaux ingrédients après la hausse de la version du seed.
+- [ ] **Tester une mise à jour, pas seulement une installation neuve** (S) : installer la version déjà distribuée, saisir des repas, installer la nouvelle par-dessus. Vérifier la migration de la base et les ingrédients des repas enregistrés, y compris les identifiants renommés.
+- [ ] **Générer un AAB, pas un APK** (S) : Android Studio, Build → Generate Signed Bundle. Play n'accepte que les bundles.
+- [ ] **Sauvegarder le keystore et ses mots de passe** hors de ce PC (S) : sans eux, plus de mise à jour possible.
+
+### Dans la Play Console
+
+- [ ] **Héberger la politique de confidentialité** à une URL publique (S) : `store/privacy-policy/index.html`, par exemple avec GitHub Pages.
+- [ ] **Créer les visuels** (M) : icône 512×512, image de présentation 1024×500, au moins 2 captures de téléphone (de préférence en EN et en FR).
+- [ ] **Remplir les formulaires** (S) : réponses en partie rédigées dans `store/play-store-listing.md`.
+  - Sécurité des données : aucune donnée collectée.
+  - Classification du contenu.
+  - Public cible : 18 ans et plus.
+  - Déclaration « applications de santé » : pas un dispositif médical.
+  - Publicités : aucune.
+- [ ] **Test fermé, si le compte développeur est personnel** (L en délai) : au moins 12 testeurs inscrits pendant 14 jours d'affilée avant de pouvoir demander la production. À lancer tôt. Les comptes d'organisation ne sont pas concernés.
+- [ ] **Publication progressive** (S) : démarrer la production à 10–20 % des utilisateurs et surveiller les plantages (Android vitals) avant de passer à 100 %.
+
 ## Ordre conseillé
 
 1. Lot 1 (commencer par l'écran de lancement, déjà codé).
