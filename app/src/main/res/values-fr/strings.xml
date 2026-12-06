@@ -457,7 +457,7 @@
     <string name="export_csv">Exporter en CSV</string>
     <string name="export_pdf">Exporter le rapport PDF</string>
     <string name="share_export">Partager l\'export</string>
-    <string name="export_pdf_title">Rapport Guide FODMAP</string>
+    <string name="export_pdf_title">Rapport Digestly</string>
     <string name="export_generated">Généré le : %1$s</string>
     <string name="export_fodmap_phase">Phase FODMAP : %1$s</string>
     <string name="export_not_started">Non commencé</string>

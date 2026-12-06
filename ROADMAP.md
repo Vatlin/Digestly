@@ -1,4 +1,4 @@
-# Roadmap FodmapGuide
+# Roadmap Digestly
 
 Créée le 2026-12-05. Taille : **S** (petit), **M** (moyen), **L** (gros chantier).
 Les constats viennent d'une lecture du code ; rien n'a été testé sur appareil.
