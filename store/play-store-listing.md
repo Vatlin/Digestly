@@ -5,7 +5,7 @@ Host the privacy policy on a public URL (e.g. GitHub Pages) and paste that URL i
 ## Listing
 
 ### English
-**Title (≤30):** Digestly: FODMAP Diary
+**Title (≤30):** Digestly
 
 **Short description (≤80):** Track meals and symptoms and guide your low-FODMAP diet, privately.
 
@@ -25,7 +25,7 @@ Private by design: your data stays on your device. No account, no ads, no intern
 Digestly is an informational tool and does not provide medical advice, diagnosis or treatment. Consult a doctor or registered dietitian before changing your diet.
 
 ### Français
-**Titre (≤30) :** Digestly : journal FODMAP
+**Titre (≤30) :** Digestly
 
 **Description courte (≤80) :** Suivez repas et symptômes et guidez votre régime pauvre en FODMAP, en privé.
 
