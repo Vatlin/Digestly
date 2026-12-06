@@ -7,4 +7,4 @@ Examples:
 - Onion/garlic → garlic-infused oil, chives
 - Cow's milk → lactose-free milk or fortified alternatives
 
-**Sources:** Monash 3-step FODMAP Diet PDF; BDA IBS and diet food factsheet.
+**Sources:** BDA IBS and diet food factsheet.

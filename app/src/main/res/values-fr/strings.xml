@@ -382,7 +382,6 @@
     <string name="step1_card_title">Phase pauvre en FODMAP (2–6 semaines)</string>
     <string name="step1_day_hint">Jour %1$d · Utilisez surtout des ingrédients classés verts.</string>
     <string name="step1_substitution">C\'est un régime de substitution — remplacez les aliments riches en FODMAP par des alternatives pauvres en FODMAP.</string>
-    <string name="step1_source">Source : Régime FODMAP en 3 étapes de Monash</string>
     <string name="step1_intro">Suivez un régime pauvre en FODMAP pendant 2 à 6 semaines. Remplacez les aliments riches en FODMAP par des alternatives pauvres, puis réintroduisez les groupes à l\'étape 2 quand vos symptômes s\'améliorent.</string>
     <string name="step1_progress_caption">Jour %1$d sur %2$d · Utilisez surtout des ingrédients classés verts.</string>
     <string name="step1_proceed">Symptômes améliorés — passer à l\'étape 2</string>

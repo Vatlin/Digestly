@@ -1068,6 +1068,18 @@ EXTRA_SYNONYMS = {
 }
 
 
+def public_sources(sources: list[str]) -> list[str]:
+    """Source labels as shipped: the app does not name Monash (rights). Script data keeps full provenance."""
+    out = []
+    for source in sources:
+        if source.startswith("Monash"):
+            continue
+        label = re.sub(r",?\s*citing the Monash app", "", source).replace(" ()", "")
+        if label not in out:
+            out.append(label)
+    return out
+
+
 def append_added(items: list[dict]) -> None:
     taken = {i["id"] for i in items}
     retired = set(read_json(ALIAS_ASSET)["intentionalDrops"])
@@ -1316,11 +1328,15 @@ def main() -> None:
 
     append_added(out_list)
     check_variants(out_list)
+    for item in out_list:
+        item["sources"] = public_sources(item["sources"])
 
     payload = {"ingredients": out_list}
     OUT_EN.parent.mkdir(parents=True, exist_ok=True)
     OUT_FR.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    if "monash" in text.lower():
+        raise SystemExit("Shipped ingredient data must not mention Monash")
     OUT_EN.write_text(text, encoding="utf-8")
     fr_payload = {"ingredients": [localize_fr(i) for i in out_list]}
     OUT_FR.write_text(json.dumps(fr_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

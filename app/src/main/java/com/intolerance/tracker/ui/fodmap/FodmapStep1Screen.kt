@@ -180,13 +180,6 @@ fun FodmapStep1Screen(
                 }
             }
             item {
-                Text(
-                    text = stringResource(R.string.step1_source),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            item {
                 AppButton(
                     onClick = {
                         if (shouldWarn) {

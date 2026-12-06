@@ -7,4 +7,4 @@ Exemples :
 - Oignon/ail → huile infusée à l'ail, ciboulette
 - Lait de vache → lait sans lactose ou alternatives enrichies
 
-**Sources :** PDF Régime FODMAP en 3 étapes de Monash ; fiche alimentaire SII et régime de la BDA.
+**Sources :** Fiche alimentaire SII et régime de la BDA.

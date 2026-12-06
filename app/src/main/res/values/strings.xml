@@ -382,7 +382,6 @@
     <string name="step1_card_title">Low FODMAP phase (2–6 weeks)</string>
     <string name="step1_day_hint">Day %1$d · Use mostly green-rated ingredients.</string>
     <string name="step1_substitution">This is a substitution diet — swap high FODMAP foods for low alternatives.</string>
-    <string name="step1_source">Source: Monash 3-step FODMAP diet</string>
     <string name="step1_intro">Follow a low-FODMAP diet for 2–6 weeks. Swap high FODMAP foods for low alternatives, then reintroduce groups in Step 2 once your symptoms improve.</string>
     <string name="step1_progress_caption">Day %1$d of %2$d · Use mostly green-rated ingredients.</string>
     <string name="step1_proceed">Symptoms improved — proceed to Step 2</string>

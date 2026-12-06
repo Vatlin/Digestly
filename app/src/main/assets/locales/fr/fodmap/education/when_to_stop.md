@@ -4,4 +4,4 @@ Si les symptômes ne s'améliorent pas après **2 à 6 semaines** de restriction
 
 Arrêtez la phase de restriction et discutez d'autres approches avec votre clinicien : modification des fibres, gestion du stress ou médicaments.
 
-**Sources :** NICE CG61 ; PDF Régime FODMAP en 3 étapes de Monash ; Lignes directrices SII de la BSG 2021.
+**Sources :** NICE CG61 ; Lignes directrices SII de la BSG 2021.

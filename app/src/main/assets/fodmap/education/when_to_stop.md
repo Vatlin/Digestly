@@ -4,4 +4,4 @@ If symptoms do not improve after **2–6 weeks** of well-implemented low FODMAP 
 
 Stop the restriction phase and discuss other approaches with your clinician: fibre modification, stress management, or medications.
 
-**Sources:** NICE CG61; Monash 3-step FODMAP Diet PDF; BSG IBS Guidelines 2021.
+**Sources:** NICE CG61; BSG IBS Guidelines 2021.
