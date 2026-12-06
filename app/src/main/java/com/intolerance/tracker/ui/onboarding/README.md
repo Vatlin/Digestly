@@ -12,3 +12,4 @@ Skip / Get started -> `StartupViewModel.finishAppIntro()`.
 ## Key invariants
 - Existing installs never get the flag, so an update does not show the intro.
 - Slides follow the bottom bar (`AppIntroSlide.kt`); More is left out.
+- The bar stays visible and highlights the current slide's tab. Tapping a tab only changes slide.

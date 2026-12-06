@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -40,6 +42,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.intolerance.tracker.R
+import com.intolerance.tracker.ui.common.AppBottomBar
 import kotlinx.coroutines.launch
 
 private val MaxSlideWidth = 480.dp
@@ -59,9 +62,26 @@ fun AppIntroScreen(onFinish: () -> Unit) {
         }
     }
 
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        bottomBar = {
+            // The real tab bar, so each slide points at its icon. Tapping a tab jumps to its slide.
+            AppBottomBar(
+                currentRoute = slides[pagerState.currentPage].tab.route,
+                onNavigate = { route ->
+                    val page = slides.indexOfFirst { it.tab.route == route }
+                    if (page >= 0) scope.launch { pagerState.animateScrollToPage(page) }
+                },
+                emphasizeSelected = true
+            )
+        }
+    ) { padding ->
         Column(
-            modifier = Modifier.safeDrawingPadding().padding(vertical = 8.dp),
+            modifier = Modifier
+                .padding(padding)
+                .consumeWindowInsets(padding)
+                .safeDrawingPadding()
+                .padding(vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp), Alignment.CenterEnd) {
@@ -106,7 +126,7 @@ private fun SlideContent(slide: AppIntroSlide) {
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(slide.icon, contentDescription = null, modifier = Modifier.size(64.dp))
+                Icon(slide.tab.icon, contentDescription = null, modifier = Modifier.size(64.dp))
             }
         }
         Spacer(Modifier.height(32.dp))

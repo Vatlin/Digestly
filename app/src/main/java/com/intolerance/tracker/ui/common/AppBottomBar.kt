@@ -19,7 +19,9 @@ import com.intolerance.tracker.ui.navigation.TopLevelRoute
 @Composable
 fun AppBottomBar(
     currentRoute: String?,
-    onNavigate: (String) -> Unit
+    onNavigate: (String) -> Unit,
+    /** Puts a filled pill behind the selected icon, to point it out. */
+    emphasizeSelected: Boolean = false
 ) {
     val colorScheme = MaterialTheme.colorScheme
     NavigationBar(
@@ -59,9 +61,9 @@ fun AppBottomBar(
                     )
                 },
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = colorScheme.primary,
+                    selectedIconColor = if (emphasizeSelected) colorScheme.onPrimaryContainer else colorScheme.primary,
                     selectedTextColor = colorScheme.primary,
-                    indicatorColor = Color.Transparent,
+                    indicatorColor = if (emphasizeSelected) colorScheme.primaryContainer else Color.Transparent,
                     unselectedIconColor = colorScheme.onSurfaceVariant,
                     unselectedTextColor = colorScheme.onSurfaceVariant
                 )
