@@ -80,12 +80,14 @@ Liste établie le 2026-12-06. Le contrôle de l'origine des notes alimentaires (
 ### Dans le projet
 
 - [x] **Fusionner `roadmap-lot-3` dans `main`** (S) : fait, version 1.1.0 (`push-release.ps1` ne publie que depuis `main`).
-- [ ] **Tester sur appareil réel** (M) : la plupart des points ci-dessus sont codés mais pas encore vérifiés.
+- [x] **Tester sur appareil réel** (M) : la plupart des points ci-dessus sont codés mais pas encore vérifiés. Fait le 2026-12-06 par l'utilisateur : tout est bon.
   - Écran de lancement en mode clair (démarrage à froid, téléphone en sombre).
   - Petits écrans (320 à 360 dp), police à 130 % et 200 %, en français.
   - Recherche sans accents (« oeuf » trouve « Œuf »).
   - Nouveaux ingrédients après la hausse de la version du seed.
-- [ ] **Tester une mise à jour, pas seulement une installation neuve** (S) : installer la version déjà distribuée, saisir des repas, installer la nouvelle par-dessus. Vérifier la migration de la base et les ingrédients des repas enregistrés, y compris les identifiants renommés.
+- [x] **Tester une mise à jour, pas seulement une installation neuve** (S) : fait le 2026-12-06 sur l'émulateur, de 1.0.4 vers 1.1.0 sans désinstaller. Journal identique (6 repas, 4 symptômes, notes), ingrédient personnalisé, favori, langue et thème conservés, aucun plantage, pas de fenêtre de langue pour un utilisateur existant ; nouveaux ingrédients et recherche sans accents présents.
+  - La 1.0.0 (`FODMAP-Guide-1.0.0.apk`) est signée avec une autre clé que la clé d'envoi actuelle (`digestly-upload.jks`) : ses utilisateurs ne peuvent pas passer à 1.1.0 sans désinstaller. Leur faire exporter un CSV avant, puis importer. Sans effet sur le Play Store (première version envoyée).
+  - Le build 1.1.0 de l'émulateur a été re-signé avec la clé de debug pour correspondre au 1.0.4 lancé depuis Android Studio ; le code est identique au build de publication.
 - [ ] **Générer un AAB, pas un APK** (S) : Android Studio, Build → Generate Signed Bundle. Play n'accepte que les bundles.
 - [ ] **Sauvegarder le keystore et ses mots de passe** hors de ce PC (S) : sans eux, plus de mise à jour possible.
 
