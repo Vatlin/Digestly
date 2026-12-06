@@ -79,7 +79,7 @@ Liste établie le 2026-12-06. Le contrôle de l'origine des notes alimentaires (
 
 ### Dans le projet
 
-- [ ] **Fusionner `roadmap-lot-3` dans `main`** (S) : `push-release.ps1` ne publie que depuis `main`.
+- [x] **Fusionner `roadmap-lot-3` dans `main`** (S) : fait, version 1.1.0 (`push-release.ps1` ne publie que depuis `main`).
 - [ ] **Tester sur appareil réel** (M) : la plupart des points ci-dessus sont codés mais pas encore vérifiés.
   - Écran de lancement en mode clair (démarrage à froid, téléphone en sombre).
   - Petits écrans (320 à 360 dp), police à 130 % et 200 %, en français.
@@ -93,13 +93,22 @@ Liste établie le 2026-12-06. Le contrôle de l'origine des notes alimentaires (
 
 - [x] **Héberger la politique de confidentialité** à une URL publique (S) : https://vatlin.github.io/digestly-privacy/ (dépôt public `digestly-privacy`, à garder synchronisé avec `store/privacy-policy/index.html`).
 - [x] **Créer les visuels** (M) : icône, image de présentation et captures EN/FR faites le 2026-12-06 dans `store/graphics/` et `store/screenshots/`.
-- [ ] **Remplir les formulaires** (S) : réponses en partie rédigées dans `store/play-store-listing.md`.
+- [ ] **Remplir les formulaires** (S) : réponses en partie rédigées dans `store/play-store-listing.md`. Tant qu'ils ne sont pas remplis, les étapes du test fermé restent verrouillées dans la Play Console.
+  - Fiche Play Store : titre, descriptions, icône, image de présentation, captures.
+  - Règles de confidentialité : https://vatlin.github.io/digestly-privacy/
   - Sécurité des données : aucune donnée collectée.
   - Classification du contenu.
   - Public cible : 18 ans et plus.
   - Déclaration « applications de santé » : pas un dispositif médical.
   - Publicités : aucune.
-- [ ] **Test fermé, si le compte développeur est personnel** (L en délai) : au moins 12 testeurs inscrits pendant 14 jours d'affilée avant de pouvoir demander la production. À lancer tôt. Les comptes d'organisation ne sont pas concernés.
+- [ ] **Test fermé** (L en délai) : obligatoire, le compte développeur est personnel et date d'après le 13 novembre 2023. Il faut au moins 12 testeurs inscrits pendant 14 jours d'affilée avant de pouvoir demander la production. À lancer tôt.
+  1. Recruter les testeurs dès maintenant (famille, amis, groupes en ligne sur l'alimentation ou le FODMAP). En viser 15 à 20 pour garder de la marge : une désinscription en cours de route peut faire repartir le délai.
+  2. Facultatif, conseillé : test interne d'abord (Tester et publier → Tests → Tests internes). Il est possible avant la fin de la configuration, la version arrive en quelques secondes et permet de vérifier l'AAB sur son propre téléphone.
+  3. Configurer le canal de test fermé (Tableau de bord → Tests fermés → Afficher les tâches) : pays et régions, puis testeurs (liste d'adresses e-mail ou groupe Google).
+  4. Créer la release : importer l'AAB signé, rédiger les notes de version, prévisualiser et confirmer, puis envoyer la version à Google pour examen.
+  5. Une fois la version acceptée, envoyer le lien d'inscription aux testeurs. Chacun accepte l'invitation, installe l'appli depuis le Play Store et reste inscrit 14 jours sans interruption. Le nombre d'inscrits s'affiche sur le tableau de bord, dans la partie Production.
+  6. Pendant les 14 jours : lire les retours (Surveiller et améliorer → Notes et avis → Commentaires des testeurs), corriger, publier des mises à jour sur le canal fermé. Garder une trace des retours et des correctifs : le formulaire de production demande de les résumer.
+- [ ] **Demander l'accès en production** (S, puis environ une semaine d'examen) : Tableau de bord → « Demander à publier en production ». Le formulaire a trois parties : le test fermé, l'appli, sa capacité à passer en production. Si Google juge le test insuffisant (moins de 12 inscrits, testeurs peu actifs), il faut le prolonger.
 - [ ] **Publication progressive** (S) : démarrer la production à 10–20 % des utilisateurs et surveiller les plantages (Android vitals) avant de passer à 100 %.
 
 ## Ordre conseillé
