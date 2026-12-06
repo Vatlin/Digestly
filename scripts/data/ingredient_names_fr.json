@@ -17,7 +17,9 @@
  },
  "apple": {
   "name": "Pomme",
-  "synonyms": []
+  "synonyms": [
+   "Compote de pomme"
+  ]
  },
  "apple_juice": {
   "name": "Jus de pomme",
@@ -363,7 +365,10 @@
  },
  "hard_cheese_cheddar": {
   "name": "Fromage à pâte dure (cheddar)",
-  "synonyms": []
+  "synonyms": [
+   "Emmental",
+   "Comté"
+  ]
  },
  "hazelnuts": {
   "name": "Noisettes",
@@ -459,7 +464,9 @@
  },
  "natural_yoghurt_regular": {
   "name": "Yaourt nature",
-  "synonyms": []
+  "synonyms": [
+   "Yaourt grec"
+  ]
  },
  "nectarines": {
   "name": "Nectarines",
@@ -525,7 +532,9 @@
  },
  "peanuts": {
   "name": "Cacahuètes",
-  "synonyms": []
+  "synonyms": [
+   "Beurre de cacahuète"
+  ]
  },
  "pear": {
   "name": "Poire",
@@ -748,8 +757,9 @@
   "synonyms": []
  },
  "tamari": {
-  "name": "Tamari",
+  "name": "Sauce soja",
   "synonyms": [
+   "Tamari",
    "Sauce soja sans gluten"
   ]
  },
@@ -835,7 +845,12 @@
  },
  "wheat_bread": {
   "name": "Pain de blé",
-  "synonyms": []
+  "synonyms": [
+   "Pain blanc",
+   "Baguette",
+   "Pain complet",
+   "Pain de mie"
+  ]
  },
  "wheat_pasta": {
   "name": "Pâtes de blé",
@@ -858,13 +873,15 @@
    "Fromage frais",
    "Quark",
    "Ricotta",
-   "Cottage cheese"
+   "Cottage cheese",
+   "Fromage à tartiner"
   ]
  },
  "creme_fraiche": {
   "name": "Crème fraîche",
   "synonyms": [
-   "Crème aigre"
+   "Crème aigre",
+   "Crème liquide"
   ]
  },
  "tofu_silken": {
@@ -915,5 +932,176 @@
   "synonyms": [
    "Boisson à la noix de coco"
   ]
+ },
+ "arugula": {
+  "name": "Roquette",
+  "synonyms": []
+ },
+ "endive": {
+  "name": "Endive",
+  "synonyms": [
+   "Chicon"
+  ]
+ },
+ "olives": {
+  "name": "Olive",
+  "synonyms": [
+   "Olives vertes",
+   "Olives noires"
+  ]
+ },
+ "mandarin": {
+  "name": "Mandarine",
+  "synonyms": [
+   "Clémentine"
+  ]
+ },
+ "lemon": {
+  "name": "Citron",
+  "synonyms": [
+   "Jus de citron"
+  ]
+ },
+ "grapefruit": {
+  "name": "Pamplemousse",
+  "synonyms": []
+ },
+ "brioche": {
+  "name": "Brioche",
+  "synonyms": []
+ },
+ "croissant": {
+  "name": "Croissant",
+  "synonyms": []
+ },
+ "muesli_wheat": {
+  "name": "Muesli (au blé)",
+  "synonyms": [
+   "Granola"
+  ]
+ },
+ "puff_pastry": {
+  "name": "Pâte feuilletée",
+  "synonyms": []
+ },
+ "sweet_biscuit_wheat": {
+  "name": "Biscuit sec (blé)",
+  "synonyms": []
+ },
+ "potato_chips": {
+  "name": "Chips nature",
+  "synonyms": [
+   "Chips"
+  ]
+ },
+ "white_beans": {
+  "name": "Haricot blanc (sec)",
+  "synonyms": []
+ },
+ "goat_milk": {
+  "name": "Lait de chèvre",
+  "synonyms": []
+ },
+ "margarine": {
+  "name": "Margarine",
+  "synonyms": []
+ },
+ "ice_cream": {
+  "name": "Glace (au lait)",
+  "synonyms": [
+   "Crème glacée"
+  ]
+ },
+ "veal": {
+  "name": "Veau",
+  "synonyms": []
+ },
+ "duck": {
+  "name": "Canard",
+  "synonyms": []
+ },
+ "bacon": {
+  "name": "Lardons",
+  "synonyms": [
+   "Bacon"
+  ]
+ },
+ "sardine": {
+  "name": "Sardine",
+  "synonyms": []
+ },
+ "mussels": {
+  "name": "Moules",
+  "synonyms": []
+ },
+ "strawberry_raspberry_jam": {
+  "name": "Confiture de fraise ou framboise",
+  "synonyms": []
+ },
+ "dark_chocolate": {
+  "name": "Chocolat noir",
+  "synonyms": []
+ },
+ "milk_chocolate": {
+  "name": "Chocolat au lait",
+  "synonyms": []
+ },
+ "cocoa_powder": {
+  "name": "Cacao en poudre",
+  "synonyms": []
+ },
+ "vinegar": {
+  "name": "Vinaigre",
+  "synonyms": [
+   "Vinaigre de vin",
+   "Vinaigre de cidre",
+   "Vinaigre blanc"
+  ]
+ },
+ "mustard": {
+  "name": "Moutarde",
+  "synonyms": []
+ },
+ "mayonnaise": {
+  "name": "Mayonnaise",
+  "synonyms": []
+ },
+ "ketchup": {
+  "name": "Ketchup",
+  "synonyms": []
+ },
+ "stock_cube": {
+  "name": "Bouillon cube",
+  "synonyms": []
+ },
+ "cinnamon": {
+  "name": "Cannelle",
+  "synonyms": []
+ },
+ "vanilla": {
+  "name": "Vanille",
+  "synonyms": []
+ },
+ "bakers_yeast": {
+  "name": "Levure boulangère",
+  "synonyms": [
+   "Levure de boulanger"
+  ]
+ },
+ "red_wine": {
+  "name": "Vin rouge",
+  "synonyms": []
+ },
+ "white_wine": {
+  "name": "Vin blanc",
+  "synonyms": []
+ },
+ "beer": {
+  "name": "Bière",
+  "synonyms": []
+ },
+ "whisky": {
+  "name": "Whisky",
+  "synonyms": []
  }
 }

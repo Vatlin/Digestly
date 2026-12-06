@@ -1,6 +1,6 @@
 # Notes proposées pour les ingrédients courants
 
-Recherche du 2026-12-06. **Rien de ce tableau n'est dans l'application** : il attend validation.
+Recherche du 2026-12-06. Décision du 2026-12-06 : **seules les lignes de confiance B sont dans l'application** (37 entrées, 8 lignes de synonymes, seed 25). Les lignes C et F attendent une meilleure source.
 
 Niveau = pour une portion habituelle ; « portion basse » = quantité qui reste faible.
 

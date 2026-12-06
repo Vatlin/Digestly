@@ -323,7 +323,7 @@ class IngredientRepository @Inject constructor(
 
     private companion object {
         const val TAG = "IngredientRepository"
-        const val INGREDIENT_SEED_VERSION = 24
+        const val INGREDIENT_SEED_VERSION = 25
         const val V5_ID_ORDER_ASSET = "migrations/ingredient_id_order_v5.json"
         // Hand-maintained. AliasAssetTest fails if a target id does not exist in ingredients.json.
         const val V11_ALIAS_ASSET = "migrations/ingredient_external_id_aliases_v11.json"

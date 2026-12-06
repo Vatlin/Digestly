@@ -67,7 +67,9 @@
     {
       "id": "apple",
       "name": "Pomme",
-      "synonyms": [],
+      "synonyms": [
+        "Compote de pomme"
+      ],
       "category": "fruit",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
@@ -1755,7 +1757,10 @@
     {
       "id": "hard_cheese_cheddar",
       "name": "Fromage à pâte dure (cheddar)",
-      "synonyms": [],
+      "synonyms": [
+        "Emmental",
+        "Comté"
+      ],
       "category": "dairy",
       "fodmapLevel": "LOW",
       "fodmapGroups": [],
@@ -2196,7 +2201,9 @@
     {
       "id": "natural_yoghurt_regular",
       "name": "Yaourt nature",
-      "synonyms": [],
+      "synonyms": [
+        "Yaourt grec"
+      ],
       "category": "dairy",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
@@ -2526,7 +2533,9 @@
     {
       "id": "peanuts",
       "name": "Cacahuètes",
-      "synonyms": [],
+      "synonyms": [
+        "Beurre de cacahuète"
+      ],
       "category": "legume",
       "fodmapLevel": "LOW",
       "fodmapGroups": [],
@@ -3516,8 +3525,9 @@
     },
     {
       "id": "tamari",
-      "name": "Tamari",
+      "name": "Sauce soja",
       "synonyms": [
+        "Tamari",
         "Sauce soja sans gluten"
       ],
       "category": "condiment",
@@ -3873,7 +3883,12 @@
     {
       "id": "wheat_bread",
       "name": "Pain de blé",
-      "synonyms": [],
+      "synonyms": [
+        "Pain blanc",
+        "Baguette",
+        "Pain complet",
+        "Pain de mie"
+      ],
       "category": "grain",
       "fodmapLevel": "HIGH",
       "fodmapGroups": [
@@ -3948,7 +3963,8 @@
         "Fromage frais",
         "Quark",
         "Ricotta",
-        "Cottage cheese"
+        "Cottage cheese",
+        "Fromage à tartiner"
       ],
       "category": "dairy",
       "fodmapLevel": "HIGH",
@@ -3969,7 +3985,8 @@
       "id": "creme_fraiche",
       "name": "Crème fraîche",
       "synonyms": [
-        "Crème aigre"
+        "Crème aigre",
+        "Crème liquide"
       ],
       "category": "dairy",
       "fodmapLevel": "MODERATE",
@@ -4151,6 +4168,693 @@
       "sources": [
         "Lauren Renlund RD chart (2023, citing the Monash app)",
         "Healthy Gut drinks"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "arugula",
+      "name": "Roquette",
+      "synonyms": [],
+      "category": "vegetable",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "endive",
+      "name": "Endive",
+      "synonyms": [
+        "Chicon"
+      ],
+      "category": "vegetable",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "75 g (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "Fédération Française des Diabétiques (2021)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "olives",
+      "name": "Olive",
+      "synonyms": [
+        "Olives vertes",
+        "Olives noires"
+      ],
+      "category": "vegetable",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "mandarin",
+      "name": "Mandarine",
+      "synonyms": [
+        "Clémentine"
+      ],
+      "category": "fruit",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "2 fruits (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "Fédération Française des Diabétiques (2021)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "lemon",
+      "name": "Citron",
+      "synonyms": [
+        "Jus de citron"
+      ],
+      "category": "fruit",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "Fédération Française des Diabétiques (2021)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "grapefruit",
+      "name": "Pamplemousse",
+      "synonyms": [],
+      "category": "fruit",
+      "fodmapLevel": "MODERATE",
+      "fodmapGroups": [
+        "fructans"
+      ],
+      "servingNote": "80 g (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "brioche",
+      "name": "Brioche",
+      "synonyms": [],
+      "category": "grain",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "fructans"
+      ],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "croissant",
+      "name": "Croissant",
+      "synonyms": [],
+      "category": "grain",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "fructans"
+      ],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "muesli_wheat",
+      "name": "Muesli (au blé)",
+      "synonyms": [
+        "Granola"
+      ],
+      "category": "grain",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "fructans"
+      ],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "Monash University food list",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "puff_pastry",
+      "name": "Pâte feuilletée",
+      "synonyms": [],
+      "category": "grain",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "fructans"
+      ],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "sweet_biscuit_wheat",
+      "name": "Biscuit sec (blé)",
+      "synonyms": [],
+      "category": "grain",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "fructans"
+      ],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Monash University food list"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "potato_chips",
+      "name": "Chips nature",
+      "synonyms": [
+        "Chips"
+      ],
+      "category": "vegetable",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "30 g (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "white_beans",
+      "name": "Haricot blanc (sec)",
+      "synonyms": [],
+      "category": "legume",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "GOS"
+      ],
+      "servingNote": "",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "antimauxdeventre.com",
+        "Gloucestershire Hospitals NHS diet sheet (2023)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "goat_milk",
+      "name": "Lait de chèvre",
+      "synonyms": [],
+      "category": "dairy",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "lactose"
+      ],
+      "servingNote": "1 c. à soupe (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com",
+        "FODMAP Guide (fodmapguide.fr)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "margarine",
+      "name": "Margarine",
+      "synonyms": [],
+      "category": "condiment",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "FODMAP Guide (fodmapguide.fr)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "ice_cream",
+      "name": "Glace (au lait)",
+      "synonyms": [
+        "Crème glacée"
+      ],
+      "category": "dairy",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "lactose"
+      ],
+      "servingNote": "",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "Monash University food list",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "veal",
+      "name": "Veau",
+      "synonyms": [],
+      "category": "animal",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "duck",
+      "name": "Canard",
+      "synonyms": [],
+      "category": "animal",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "bacon",
+      "name": "Lardons",
+      "synonyms": [
+        "Bacon"
+      ],
+      "category": "animal",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "FODMAP Guide (fodmapguide.fr)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "sardine",
+      "name": "Sardine",
+      "synonyms": [],
+      "category": "animal",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "mussels",
+      "name": "Moules",
+      "synonyms": [],
+      "category": "animal",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Monash University food list"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "strawberry_raspberry_jam",
+      "name": "Confiture de fraise ou framboise",
+      "synonyms": [],
+      "category": "condiment",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "2 c. à soupe (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com",
+        "FODMAP Guide (fodmapguide.fr)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "dark_chocolate",
+      "name": "Chocolat noir",
+      "synonyms": [],
+      "category": "condiment",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "30 g (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com",
+        "Monash University food list"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "milk_chocolate",
+      "name": "Chocolat au lait",
+      "synonyms": [],
+      "category": "condiment",
+      "fodmapLevel": "MODERATE",
+      "fodmapGroups": [
+        "lactose"
+      ],
+      "servingNote": "20 g (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "antimauxdeventre.com",
+        "Gloucestershire Hospitals NHS diet sheet (2023)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "cocoa_powder",
+      "name": "Cacao en poudre",
+      "synonyms": [],
+      "category": "condiment",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [
+        "GOS"
+      ],
+      "servingNote": "2 c. à café (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "vinegar",
+      "name": "Vinaigre",
+      "synonyms": [
+        "Vinaigre de vin",
+        "Vinaigre de cidre",
+        "Vinaigre blanc"
+      ],
+      "category": "condiment",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "2 c. à soupe (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "mustard",
+      "name": "Moutarde",
+      "synonyms": [],
+      "category": "condiment",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "1 c. à soupe (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "mayonnaise",
+      "name": "Mayonnaise",
+      "synonyms": [],
+      "category": "condiment",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "2 c. à soupe (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "Monash University food list",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "synonyms": [],
+      "category": "condiment",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [
+        "fructose"
+      ],
+      "servingNote": "1 c. à soupe (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "stock_cube",
+      "name": "Bouillon cube",
+      "synonyms": [],
+      "category": "condiment",
+      "fodmapLevel": "HIGH",
+      "fodmapGroups": [
+        "fructans"
+      ],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com",
+        "FODMAP Guide (fodmapguide.fr)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "cinnamon",
+      "name": "Cannelle",
+      "synonyms": [],
+      "category": "condiment",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "Diet vs Disease list (2021)",
+        "Lauren Renlund RD chart (2023, citing the Monash app)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "vanilla",
+      "name": "Vanille",
+      "synonyms": [],
+      "category": "condiment",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "FODMAP Guide (fodmapguide.fr)"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "bakers_yeast",
+      "name": "Levure boulangère",
+      "synonyms": [
+        "Levure de boulanger"
+      ],
+      "category": "condiment",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "",
+      "sources": [
+        "Gloucestershire Hospitals NHS diet sheet (2023)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "red_wine",
+      "name": "Vin rouge",
+      "synonyms": [],
+      "category": "beverage",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "150 ml (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "white_wine",
+      "name": "Vin blanc",
+      "synonyms": [],
+      "category": "beverage",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "150 ml (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "beer",
+      "name": "Bière",
+      "synonyms": [],
+      "category": "beverage",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "375 ml (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "antimauxdeventre.com"
+      ],
+      "confidence": "moderate",
+      "ratingAgreement": "",
+      "listClassifications": []
+    },
+    {
+      "id": "whisky",
+      "name": "Whisky",
+      "synonyms": [],
+      "category": "beverage",
+      "fodmapLevel": "LOW",
+      "fodmapGroups": [],
+      "servingNote": "30 ml (FAIBLE)",
+      "sources": [
+        "Lauren Renlund RD chart (2023, citing the Monash app)",
+        "Diet vs Disease list (2021)",
+        "antimauxdeventre.com"
       ],
       "confidence": "moderate",
       "ratingAgreement": "",

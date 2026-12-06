@@ -412,6 +412,14 @@ VARIANTS = {
     "semolina": ("wheat", "legacy"),
     "bulgur_wheat": ("wheat", "legacy"),
     "spelt_sourdough_bread": ("farro", "level"),
+    "potato_chips": ("potato_white", "portion"),
+    "strawberry_raspberry_jam": ("strawberries", "exception"),
+    "ice_cream": ("cow_s_milk", "exception"),
+    "muesli_wheat": ("wheat", "exception"),
+    "brioche": ("wheat", "exception"),
+    "croissant": ("wheat", "exception"),
+    "puff_pastry": ("wheat", "exception"),
+    "sweet_biscuit_wheat": ("wheat", "exception"),
 }
 
 # Ratings checked online against published pages; applied last, so they win over the
@@ -525,6 +533,7 @@ NAME_OVERRIDES = {
     "soy_milk_soy_protein": "Soy milk (from soy protein)",
     "onion_white": "Onion",
     "coconut_milk": "Coconut milk (canned)",
+    "tamari": "Soy sauce",
 }
 
 # Category fixes that should survive research overlays.
@@ -1048,6 +1057,14 @@ EXTRA_SYNONYMS = {
     "pumpkin": ["Red kuri squash", "Potimarron"],
     "farro": ["Spelt"],
     "brie_cheese": ["Camembert"],
+    "tamari": ["Tamari"],
+    "wheat_bread": ["White bread", "Baguette", "Wholemeal bread", "Sandwich bread"],
+    "fromage_blanc": ["Cream cheese"],
+    "creme_fraiche": ["Pouring cream"],
+    "hard_cheese_cheddar": ["Emmental", "Comté"],
+    "natural_yoghurt_regular": ["Greek yoghurt"],
+    "apple": ["Apple sauce"],
+    "peanuts": ["Peanut butter"],
 }
 
 

@@ -5,7 +5,7 @@
 
 ## Executive summary
 
-**Digestly** (FODMAP Guide, `com.intolerance.tracker`) is a local-first Android app for food intolerance tracking (especially IBS): diary logging, local correlation analysis, 217 bundled ingredients, and a Monash-style 3-step FODMAP protocol. Offline only (no INTERNET). Locales: English + French.
+**Digestly** (FODMAP Guide, `com.intolerance.tracker`) is a local-first Android app for food intolerance tracking (especially IBS): diary logging, local correlation analysis, 254 bundled ingredients, and a Monash-style 3-step FODMAP protocol. Offline only (no INTERNET). Locales: English + French.
 
 | Field | Value |
 |-------|-------|

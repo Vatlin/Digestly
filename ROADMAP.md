@@ -51,7 +51,7 @@ Les constats viennent d'une lecture du code ; rien n'a été testé sur appareil
 
 ## Lot 3 : données ingrédients
 
-Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de données demande : nom français dans `scripts/data/ingredient_names_fr.json`, hausse de `INGREDIENT_SEED_VERSION` (24 aujourd'hui), et ajout à `added_ingredients.json` (ou `KEPT_RESEARCH_IDS`).
+Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de données demande : nom français dans `scripts/data/ingredient_names_fr.json`, hausse de `INGREDIENT_SEED_VERSION` (25 aujourd'hui), et ajout à `added_ingredients.json` (ou `KEPT_RESEARCH_IDS`).
 
 - [x] **Décider la règle « brut / transformé »** (S, à faire en premier)
   - **Règle (2026-12-06)** : un produit brut ; un produit transformé n'a sa propre entrée que si son niveau FODMAP diffère, ou si la portion est nettement différente (facteur 2 ou plus). Sinon c'est un synonyme. Les identifiants existants sont conservés.
@@ -71,7 +71,7 @@ Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de do
   2. La comparer aux 217 ingrédients actuels : fait (126 présents, 9 synonymes, 65 absents).
   3. Rechercher chaque manquant individuellement. Priorité aux sources de référence (université Monash, FODMAP Friendly, publications), et pas au premier résultat Google : les listes se contredisent souvent.
   4. Noter pour chacun : niveau, groupes FODMAP, portion, sources, accord ou désaccord. Fait : `scripts/data/common_ingredients_ratings.md` (56 nouvelles entrées, 12 synonymes, pâté et surimi écartés).
-  5. **À relire par toi** avant intégration. Sans source fiable, ne pas attribuer de niveau.
+  5. Relu le 2026-12-06 : **seules les notes bien étayées sont intégrées** (37 entrées et 8 lignes de synonymes ; 254 ingrédients, seed 25). Restent en attente 19 entrées et 4 synonymes faibles ou contestés. À compiler et vérifier dans Android Studio. Sans source fiable, ne pas attribuer de niveau.
 
 ## Ordre conseillé
 

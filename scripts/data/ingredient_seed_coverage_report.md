@@ -1,6 +1,6 @@
 # Ingredient seed coverage report
 
-- Production count: **217**
+- Production count: **254**
 - Legacy seed count: 183
 - Research rows kept (pre-merge): 257; dropped junk: 143
 - Enriched legacy ids from research: 71
@@ -11,15 +11,15 @@
 
 ## Categories
 
-- vegetable: 53
-- fruit: 41
-- grain: 31
-- condiment: 27
-- beverage: 15
-- legume: 14
+- vegetable: 57
+- fruit: 44
+- condiment: 40
+- grain: 36
+- beverage: 19
+- animal: 15
+- legume: 15
+- dairy: 15
 - nut_seed: 13
-- dairy: 13
-- animal: 10
 
 ## Missing chart ids
 

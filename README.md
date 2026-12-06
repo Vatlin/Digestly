@@ -6,7 +6,7 @@ Local-only Android app to track meals by ingredient, log gas (**1–3**) and Bri
 
 - **Diary** — log meals with ingredients; combined or separate gas/Bristol entries
 - **FODMAP Advisor** — eligibility check, education hub, 3-step protocol with reintroduction challenges
-- **Ingredient database** — 217 curated ingredients with FODMAP traffic-light estimates
+- **Ingredient database** — 254 curated ingredients with FODMAP traffic-light estimates
 - **Analysis** — with-vs-without symptom rates per ingredient, per FODMAP group and per ingredient pair, labelled by evidence level (no numeric score); onset histogram; weekly share of logged days with symptoms; gas default band 3–12h; Bristol bands per stool type (types 1–2 or ≥ threshold count as symptoms)
 - **Export** — CSV and PDF via Android share sheet
 
