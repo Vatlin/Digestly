@@ -89,7 +89,7 @@ Liste établie le 2026-12-06. Le contrôle de l'origine des notes alimentaires (
   - La 1.0.0 (`FODMAP-Guide-1.0.0.apk`) est signée avec une autre clé que la clé d'envoi actuelle (`digestly-upload.jks`) : ses utilisateurs ne peuvent pas passer à 1.1.0 sans désinstaller. Leur faire exporter un CSV avant, puis importer. Sans effet sur le Play Store (première version envoyée).
   - Le build 1.1.0 de l'émulateur a été re-signé avec la clé de debug pour correspondre au 1.0.4 lancé depuis Android Studio ; le code est identique au build de publication.
 - [x] **Générer un AAB, pas un APK** (S) : fait le 2026-12-06, `app/release/app-release.aab` (1.1.0, versionCode 6, signé avec la clé d'envoi).
-- [ ] **Sauvegarder le keystore et ses mots de passe** hors de ce PC (S) : sans eux, plus de mise à jour possible.
+- [x] **Sauvegarder le keystore et ses mots de passe** hors de ce PC (S) : fait le 2026-12-06.
 
 ### Dans la Play Console
 
