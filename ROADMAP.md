@@ -86,7 +86,7 @@ Liste établie le 2026-12-06. Le contrôle de l'origine des notes alimentaires (
   - Recherche sans accents (« oeuf » trouve « Œuf »).
   - Nouveaux ingrédients après la hausse de la version du seed.
 - [x] **Tester une mise à jour, pas seulement une installation neuve** (S) : fait le 2026-12-06 sur l'émulateur, de 1.0.4 vers 1.1.0 sans désinstaller. Journal identique (6 repas, 4 symptômes, notes), ingrédient personnalisé, favori, langue et thème conservés, aucun plantage, pas de fenêtre de langue pour un utilisateur existant ; nouveaux ingrédients et recherche sans accents présents.
-  - La 1.0.0 (`FODMAP-Guide-1.0.0.apk`) est signée avec une autre clé que la clé d'envoi actuelle (`digestly-upload.jks`) : ses utilisateurs ne peuvent pas passer à 1.1.0 sans désinstaller. Leur faire exporter un CSV avant, puis importer. Sans effet sur le Play Store (première version envoyée).
+  - La 1.0.0 (`FODMAP-Guide-1.0.0.apk`) est signée avec une autre clé que la clé d'envoi actuelle (`digestly-upload.jks`) : ses utilisateurs ne peuvent pas passer à 1.1.0 sans désinstaller. Leur faire exporter un CSV avant, puis importer. Sans effet sur le Play Store : l'appli y existe déjà (test interne, 1.0.4 envoyée le 30 oct. avec la même clé d'envoi), la 1.1.0 s'y installe comme une mise à jour.
   - Le build 1.1.0 de l'émulateur a été re-signé avec la clé de debug pour correspondre au 1.0.4 lancé depuis Android Studio ; le code est identique au build de publication.
 - [x] **Générer un AAB, pas un APK** (S) : fait le 2026-12-06, `app/release/app-release.aab` (1.1.0, versionCode 6, signé avec la clé d'envoi).
 - [x] **Sauvegarder le keystore et ses mots de passe** hors de ce PC (S) : fait le 2026-12-06.
