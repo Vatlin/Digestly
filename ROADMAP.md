@@ -95,7 +95,7 @@ Liste établie le 2026-12-06. Le contrôle de l'origine des notes alimentaires (
 
 - [x] **Héberger la politique de confidentialité** à une URL publique (S) : https://vatlin.github.io/digestly-privacy/ (dépôt public `digestly-privacy`, à garder synchronisé avec `store/privacy-policy/index.html`).
 - [x] **Créer les visuels** (M) : icône, image de présentation et captures EN/FR faites le 2026-12-06 dans `store/graphics/` et `store/screenshots/`.
-- [ ] **Remplir les formulaires** (S) : réponses en partie rédigées dans `store/play-store-listing.md`. Tant qu'ils ne sont pas remplis, les étapes du test fermé restent verrouillées dans la Play Console.
+- [x] **Remplir les formulaires** (S) : faits le 2026-12-06/07 (fiche EN/FR, tags, contenu de l'appli, santé, identifiant publicitaire : non).
   - Fiche Play Store : titre, descriptions, icône, image de présentation, captures.
   - Règles de confidentialité : https://vatlin.github.io/digestly-privacy/
   - Sécurité des données : aucune donnée collectée.
@@ -104,6 +104,7 @@ Liste établie le 2026-12-06. Le contrôle de l'origine des notes alimentaires (
   - Déclaration « applications de santé » : pas un dispositif médical.
   - Publicités : aucune.
 - [ ] **Test fermé** (L en délai) : obligatoire, le compte développeur est personnel et date d'après le 13 novembre 2023. Il faut au moins 12 testeurs inscrits pendant 14 jours d'affilée avant de pouvoir demander la production. À lancer tôt.
+  - 2026-12-07 : release 1.1.0 (code 6) envoyée pour examen sur le canal de test fermé, avec 15 modifications (fiche, formulaires). Reste : recruter les testeurs, partager le lien une fois la version acceptée.
   1. Recruter les testeurs dès maintenant (famille, amis, groupes en ligne sur l'alimentation ou le FODMAP). En viser 15 à 20 pour garder de la marge : une désinscription en cours de route peut faire repartir le délai.
   2. Facultatif, conseillé : test interne d'abord (Tester et publier → Tests → Tests internes). Il est possible avant la fin de la configuration, la version arrive en quelques secondes et permet de vérifier l'AAB sur son propre téléphone.
   3. Configurer le canal de test fermé (Tableau de bord → Tests fermés → Afficher les tâches) : pays et régions, puis testeurs (liste d'adresses e-mail ou groupe Google).
