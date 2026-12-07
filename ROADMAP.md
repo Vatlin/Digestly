@@ -104,7 +104,8 @@ Liste établie le 2026-12-06. Le contrôle de l'origine des notes alimentaires (
   - Déclaration « applications de santé » : pas un dispositif médical.
   - Publicités : aucune.
 - [ ] **Test fermé** (L en délai) : obligatoire, le compte développeur est personnel et date d'après le 13 novembre 2023. Il faut au moins 12 testeurs inscrits pendant 14 jours d'affilée avant de pouvoir demander la production. À lancer tôt.
-  - 2026-12-07 : release 1.1.0 (code 6) envoyée pour examen sur le canal de test fermé, avec 15 modifications (fiche, formulaires). Reste : recruter les testeurs, partager le lien une fois la version acceptée.
+  - 2026-12-07 : release 1.1.0 (code 6) envoyée pour examen sur le canal de test fermé, avec 15 modifications (fiche, formulaires).
+  - 2026-12-07 : envoi 1 (8 h 20) refusé, « Exigences de Play Console : compte organisation requis » ; avec un compte personnel, ne cocher aucune case de la partie Médecine de la déclaration « applis de santé » (seulement « Nutrition et gestion du poids ») et garder la catégorie Santé et remise en forme. Envoi 2 (8 h 54) publié à 9 h 03 : canal Alpha actif, 1.1.0 « disponible pour certains testeurs », 8 pays, testeurs via le groupe Google testers-community. Reste : recruter les testeurs et leur envoyer le lien d'inscription (onglet Testeurs).
   1. Recruter les testeurs dès maintenant (famille, amis, groupes en ligne sur l'alimentation ou le FODMAP). En viser 15 à 20 pour garder de la marge : une désinscription en cours de route peut faire repartir le délai.
   2. Facultatif, conseillé : test interne d'abord (Tester et publier → Tests → Tests internes). Il est possible avant la fin de la configuration, la version arrive en quelques secondes et permet de vérifier l'AAB sur son propre téléphone.
   3. Configurer le canal de test fermé (Tableau de bord → Tests fermés → Afficher les tâches) : pays et régions, puis testeurs (liste d'adresses e-mail ou groupe Google).
