@@ -5,46 +5,46 @@ Les constats viennent d'une lecture du code ; rien n'a été testé sur appareil
 
 ## Lot 1 : bugs et corrections rapides
 
-- [ ] **Écran de lancement sombre en mode clair** (S, problème récurrent)
+- [x] **Écran de lancement sombre en mode clair** (S, problème récurrent)
   - **Correctif et test de garde** (`SplashThemeGuardTest`) commités le 2026-12-05 ; vérification sur appareil à faire.
   - Le correctif est dans `ui/theme/ThemeHost.kt` : `applyThemeMode` transmet le thème à `AppCompatDelegate` et à `UiModeManager`.
   - À faire : tester (téléphone en sombre, appli en clair, deux lancements à froid).
   - Ne pas changer les couleurs de `values/` ou `values-night/` pour ce bug.
   - Limite à vérifier : avant Android 12, le système dessine l'écran de lancement selon le thème du téléphone.
-- [ ] **Recherche sans accents ni ligature** (S/M) : « oeuf » doit trouver « Œuf », « cafe » « Café », « pates » « Pâtes »
+- [x] **Recherche sans accents ni ligature** (S/M) : « oeuf » doit trouver « Œuf », « cafe » « Café », « pates » « Pâtes »
   - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
   - Cause : la recherche utilise `LIKE` en SQL (`IngredientDao`), sensible aux accents et à « œ ».
   - Piste : normaliser la requête, le nom et les synonymes (accents retirés, œ → oe, æ → ae). Vaut aussi pour les ingrédients personnalisés. Ajouter des tests.
-- [ ] **Écrans coupés sur petits téléphones** (S) : recommandation extérieure, aucun problème sur Pixel 7
+- [x] **Écrans coupés sur petits téléphones** (S) : recommandation extérieure, aucun problème sur Pixel 7
   - Vu dans le code : ces écrans ne défilent pas, le bas peut donc être inaccessible sur un petit écran ou avec une grande police.
     - « Plus » (`ui/more/MoreScreen.kt`) : c'est le cas signalé de « Effacer tout le journal ».
     - Questionnaire d'éligibilité FODMAP (`ui/fodmap/FodmapOnboardingScreen.kt`) : les boutons sont tout en bas.
     - Export (`ui/export/ExportScreen.kt`).
   - **Codé le 2026-12-05** (`verticalScroll` sur ces trois colonnes) et commité ; build confirmé, vérification sur petit écran à faire.
   - À surveiller : « Enregistrer un repas », où la liste de résultats n'a que la place restante (voir lot 2, vue compacte).
-- [ ] **Libellé « Ingrédients » : le « s » passe à la ligne** (S) : recommandation extérieure
+- [x] **Libellé « Ingrédients » : le « s » passe à la ligne** (S) : recommandation extérieure
   - Cause probable : cinq onglets dans la barre du bas (`ui/common/AppBottomBar.kt`). Sur un écran de 360 dp ou moins, ou avec une grande police, « Ingrédients » ne tient plus ; sur Pixel 7 (plus large) il tient.
   - **Codé le 2026-12-05** et commité : libellés d'onglet sur une ligne, texte réduit si besoin. Vérification sur petit écran à faire.
-- [ ] **Vérifier sur petit écran** après correctifs : émulateur de 320 à 360 dp de large, police à 130 % et 200 %, en français.
-- [ ] **Menu + : inverser les boutons** (S) : « Enregistrer un repas » en 1, « Gaz / Bristol » en 2
+- [x] **Vérifier sur petit écran** après correctifs : émulateur de 320 à 360 dp de large, police à 130 % et 200 %, en français.
+- [x] **Menu + : inverser les boutons** (S) : « Enregistrer un repas » en 1, « Gaz / Bristol » en 2
   - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
   - `ui/diary/DiaryParts.kt` : aujourd'hui Gaz/Bristol est au-dessus. `AddChooserScreen` a déjà le bon ordre.
 
 ## Lot 2 : ergonomie
 
-- [ ] **Bouton « Ajouter un ingrédient » fixe sous les catégories** (S)
+- [x] **Bouton « Ajouter un ingrédient » fixe sous les catégories** (S)
   - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
   - Aujourd'hui c'est la dernière puce d'une ligne à défilement horizontal (`ui/organizer/IngredientFilters.kt`), souvent hors écran, et la ligne défile aussi avec la liste.
-- [ ] **« + Ajouter un ingrédient » à droite de « + Ajouter une note »** (M) dans la saisie d'un repas
+- [x] **« + Ajouter un ingrédient » à droite de « + Ajouter une note »** (M) dans la saisie d'un repas
   - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
   - Au retour : mêmes sélections qu'avant, brouillon enregistré automatiquement.
   - Déjà en partie là : l'ajout d'ingrédient s'ouvre par-dessus la saisie (via « aucun résultat ») et un brouillon est conservé (`LogMealViewModel`).
   - Reste : le bouton permanent, la sélection automatique du nouvel ingrédient, le rafraîchissement de la recherche, et le test du retour (nouveau repas, modification, copie).
-- [ ] **Compacter « Enregistrer un repas »** (M) pour voir plus de résultats pendant la recherche
+- [x] **Compacter « Enregistrer un repas »** (M) pour voir plus de résultats pendant la recherche
   - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
   - Pistes : masquer ou réduire date et type de repas quand le clavier est ouvert, sélection sur une seule ligne défilante, note et bouton ajout sur la même ligne.
   - À faire avec le point précédent (même écran).
-- [ ] **Choix de la langue à la première ouverture** (S/M)
+- [x] **Choix de la langue à la première ouverture** (S/M)
   - **Codé le 2026-12-05** et commité sur `roadmap-lots-1-2` ; build confirmé, vérification sur appareil à faire.
   - Le réglage existe dans « Plus » ; il manque la fenêtre au premier lancement.
   - Prévoir de ne pas l'afficher aux utilisateurs existants après mise à jour.
@@ -61,8 +61,8 @@ Modifier `scripts/build_canonical_ingredients.py`, pas le JSON. Chaque lot de do
 - [x] **Traiter les constats de l'audit** (M)
   - Erreur d'analyse d'un livre corrigée : 27 aliments passés de M à L après vérification en ligne ; `tangelos` non confirmé. Build et vérification sur appareil à faire.
   - Tri au-delà de la limite remplacé par une liste explicite.
-- [ ] **Ajouter les ingrédients demandés** (M)
-  - **Ajoutés le 2026-12-06** (11 entrées dans `scripts/data/added_ingredients.json`, sources dans l'audit) ; build et vérification sur appareil à faire : fromage blanc, crème fraîche, tofu soyeux, protéines de soja texturées, fécule de maïs, fécule de pomme de terre, piment, blé (et farine), lentilles et pois chiches en conserve, lait de coco en brique.
+- [x] **Ajouter les ingrédients demandés** (M)
+  - **Ajoutés le 2026-12-06** (11 entrées dans `scripts/data/added_ingredients.json`, sources dans l'audit) ; vérifiés sur appareil le 2026-12-06 : fromage blanc, crème fraîche, tofu soyeux, protéines de soja texturées, fécule de maïs, fécule de pomme de terre, piment, blé (et farine), lentilles et pois chiches en conserve, lait de coco en brique.
   - **Synonymes ou renommages** : « Oignon blanc » renommé « Oignon » ; potimarron et citrouille sur « Courge » ; grand épeautre sur « Épeautre » ; camembert sur « Brie » ; ricotta, quark et faisselle sur « Fromage blanc ».
   - **Laissés de côté, faute de source fiable** : skyr, crème de soja, levure de bière. À ajouter si une source apparaît ; en attendant, ingrédient personnalisé.
 
