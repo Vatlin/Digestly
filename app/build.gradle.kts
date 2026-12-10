@@ -22,8 +22,8 @@ android {
         applicationId = "com.intolerance.tracker"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "1.1.0"
+        versionCode = 7
+        versionName = "1.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -70,15 +70,6 @@ android {
 
     sourceSets {
         getByName("androidTest").assets.directories.add("$projectDir/schemas")
-    }
-}
-
-gradle.taskGraph.whenReady {
-    val releasing = allTasks.any {
-        it.name.contains("Release") && (it.name.startsWith("assemble") || it.name.startsWith("bundle"))
-    }
-    if (releasing && !keystoreProperties.containsKey("storeFile")) {
-        throw GradleException("Release build requires keystore.properties (see .gitignore)")
     }
 }
 
@@ -154,10 +145,12 @@ detekt {
 
 // A release build without signing keys used to come out unsigned without a word. Fail up front instead.
 // Only the packaging tasks are guarded, so debug builds, unit tests and lint work without keys.
-val hasReleaseSigning = keystoreProperties.containsKey("storeFile")
+// -PunsignedRelease asks for an unsigned build on purpose (F-Droid signs or verifies it itself).
+val releaseSigningSatisfied =
+    keystoreProperties.containsKey("storeFile") || providers.gradleProperty("unsignedRelease").isPresent
 val requireReleaseSigning = tasks.register("requireReleaseSigning") {
     // Copied into a local so the action does not hold the script object (configuration cache).
-    val signingConfigured = hasReleaseSigning
+    val signingConfigured = releaseSigningSatisfied
     doFirst {
         if (!signingConfigured) {
             throw GradleException(

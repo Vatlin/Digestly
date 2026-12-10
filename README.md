@@ -28,6 +28,12 @@ Or from terminal (after SDK/JDK installed):
 ./gradlew assembleDebug
 ```
 
+A release build needs `keystore.properties`. To build an unsigned release without it:
+
+```bash
+./gradlew assembleRelease -PunsignedRelease
+```
+
 Generate/regenerate ingredient database:
 
 ```powershell
@@ -43,6 +49,10 @@ powershell -ExecutionPolicy Bypass -File scripts/generate_ingredients.ps1
 - No network permission — fully offline
 
 AI assistants: see [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) and always-on rules in [`.cursor/rules/`](.cursor/rules/) (`core-constraints.mdc`, `workflow.mdc`).
+
+## License
+
+Copyright (C) 2026 Vatlin. Digestly is free software, licensed under the GNU General Public License, version 3 or (at your option) any later version. It comes with no warranty. See [LICENSE](LICENSE).
 
 ## Medical disclaimer
 
