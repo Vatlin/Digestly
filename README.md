@@ -34,6 +34,8 @@ A release build needs `keystore.properties`. To build an unsigned release withou
 ./gradlew assembleRelease -PunsignedRelease
 ```
 
+The F-Droid build recipe submitted to [fdroiddata](https://gitlab.com/fdroid/fdroiddata) is kept in [store/fdroid/](store/fdroid/). Store texts and screenshots for F-Droid are in `fastlane/metadata/android/`. Each release needs a `vX.Y.Z` tag and a `changelogs/<versionCode>.txt` file per language.
+
 Generate/regenerate ingredient database:
 
 ```powershell
