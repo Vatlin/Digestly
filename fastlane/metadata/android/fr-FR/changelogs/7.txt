@@ -1,0 +1,1 @@
+Digestly est désormais un logiciel libre, sous licence GPL-3.0.

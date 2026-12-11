@@ -1,0 +1,1 @@
+Digestly is now free software, licensed under GPL-3.0.
