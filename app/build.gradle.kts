@@ -62,6 +62,13 @@ android {
         compose = true
     }
 
+    // Leave out Google's encrypted dependency list from signed APKs: F-Droid rejects it.
+    // The Play bundle keeps it.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = true
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
