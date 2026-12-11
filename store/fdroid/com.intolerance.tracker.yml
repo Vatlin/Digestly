@@ -10,6 +10,7 @@ AutoName: Digestly
 
 RepoType: git
 Repo: https://github.com/Vatlin/Digestly.git
+Binaries: https://github.com/Vatlin/Digestly/releases/download/v%v/Digestly-%v.apk
 
 Builds:
   - versionName: 1.1.2
@@ -20,6 +21,8 @@ Builds:
       - yes
     gradleprops:
       - unsignedRelease
+
+AllowedAPKSigningKeys: 03df40b6a2ba5d9bc79881fac3ab699c3fb3bc14ad0fa8daf79e2d14f20893f4
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
