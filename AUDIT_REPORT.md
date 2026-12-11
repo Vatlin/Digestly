@@ -9,7 +9,7 @@ Seven batches were applied, one commit each (see `git log`). Nothing was built o
 | Finding | Status | Where |
 |---|---|---|
 | N0 untracked build files | fixed | commit "track build-critical sources"; `app/release/`, `scripts/__pycache__/` ignored |
-| N11 the personal notes file | fixed going forward | untracked + ignored. It is still in the already-pushed git history (history was not rewritten) |
+| N11 personal notes file | fixed | untracked, ignored, and removed from the git history (2026-12-11) |
 | `CONTACT_EMAIL` placeholders | fixed | `store/` now uses digestly.public504@passmail.net |
 | N3 corrupt DataStore crash / meals wipe | fixed | `ReplaceFileCorruptionHandler`; the "clear meals" startup step is removed |
 | N4 + M2 silent link loss | fixed | alias loading throws on a bad asset; drops are logged; 5 retired ids listed as `intentionalDrops`; `AliasAssetTest` checks all 183 released ids |
@@ -33,7 +33,7 @@ Seven batches were applied, one commit each (see `git log`). Nothing was built o
 - **Nothing here was built or run.** `:app:detekt` is the only task executed (it passes with no findings and no baseline). Run `testDebugUnitTest` and `connectedDebugAndroidTest` in Android Studio; the instrumented tests (`IngredientReseedTest`, `LogViewModelsTest`, `ImportRepositoryTest`, `FodmapProgramTest`, `ChartAccessibilityTest`, `MigrationTest`) have never been executed and may need small fixes.
 - **detekt** is strict (`ignoreFailures = false`). It was tuned rather than only fixed: Compose functions are exempt from LongMethod / LongParameterList / CyclomaticComplexMethod, `ReturnCount` allows 4 (guard clauses excluded), `TooManyFunctions` allows 35 per class, tests are excluded from complexity rules. Real extractions: CSV section writers, `PdfTextWriter`, import helpers, reseed link helpers.
 - **Needs a release smoke test:** the R8 build after removing the Vico keep rule, and the new signing guard.
-- **Git history:** the personal notes file was untracked but left in the already-pushed history on purpose (no rewrite).
+- **Git history:** the personal notes file was removed from the history on 2026-12-11.
 - **Still open from the Low list:** `daysInStep` counts 24h blocks; Android 16 JobScheduler quotas for `DailyReminderWorker` unverified; verbatim book prose in assets unverified; the FODMAP alarm test relies on the Step 2 board having no time-gated doses.
 - The sections below are the original findings, kept for reference.
 
@@ -92,7 +92,7 @@ Seven batches were applied, one commit each (see `git log`). Nothing was built o
 - **N8** No `<plurals>` in `strings.xml` (0 found): "%1$d hours", "Imported %1$d meals", "meal(s)" etc. give "1 heures"/"1 meals". Fix: convert count strings to plurals in EN and FR.
 - **N9** Contrast (reviewer-computed): `ui/theme/SemanticColors.kt:46,50,65` warning `#A86200`, success `#1B7F5C`, stoolAccent `#8A6D3B` as 12sp badge text on `surfaceContainer #F0F0F0` (`ui/common/ListRowCard.kt:47`) are ~4.2–4.35:1, below WCAG AA 4.5. Fix: darken (~`#8F5300`, `#176B4D`, `#765C30`) and re-check.
 - **N10** `ui/common/ChartComponents.kt:103-115,121,173` — Vico charts expose no semantics; TalkBack users get nothing from analysis trends. Fix: `contentDescription` summary (min/max/latest).
-- **N11** the personal notes file is tracked and pushed to GitHub; line 4 contains another person's Windows user path. Fix: untrack, add to `.gitignore`, consider history.
+- **N11** a personal notes file is tracked and pushed to GitHub. Fix: untrack, add to `.gitignore`, consider history.
 
 ### Low
 - `ui/fodmap/FodmapViewModel.kt:90` `FodmapStep.valueOf` unguarded (scheduler/repo already guard); `LogOutcomeViewModel.kt:74` `OutcomeLogMode.valueOf` inside `onSuccess` outside `runCatching`.
